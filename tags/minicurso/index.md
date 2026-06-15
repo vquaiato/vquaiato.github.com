@@ -20,13 +20,13 @@ keywords: [minicurso]
 <li>
 <p>
 <span class="date">28/10/2010</span> &raquo;
-<a href="/blog/minicurso-testes-em-net-na-globalcode-gratuito">Minicurso Testes em .NET na Globalcode: gratuito!</a>
+<a href="/blog/minicurso-asp-net-mvc-3-na-globalcode-gratuito">Minicurso ASP.NET MVC 3 na Globalcode: gratuito!</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">28/10/2010</span> &raquo;
-<a href="/blog/minicurso-asp-net-mvc-3-na-globalcode-gratuito">Minicurso ASP.NET MVC 3 na Globalcode: gratuito!</a>
+<a href="/blog/minicurso-testes-em-net-na-globalcode-gratuito">Minicurso Testes em .NET na Globalcode: gratuito!</a>
 </p>
 </li>
 </ul>

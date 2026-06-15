@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged asp-net-mvc-3
-keywords: [ASP.NET MVC,Razor,Templates,asp-net-mvc-3]
+keywords: [asp-net-mvc-3,ASP.NET MVC,Razor,Templates]
 ---
 <h2 class="category">ASP.NET MVC 3</h2>
 <ul class="posts">
@@ -20,19 +20,13 @@ keywords: [ASP.NET MVC,Razor,Templates,asp-net-mvc-3]
 <li>
 <p>
 <span class="date">12/11/2010</span> &raquo;
-<a href="/blog/curso-asp-net-mvc-3-slides-e-demos">Curso ASP.NET MVC 3 slides e demos</a>
-</p>
-</li>
-<li>
-<p>
-<span class="date">12/11/2010</span> &raquo;
 <a href="/blog/output-cache-para-child-actions-no-asp-net-mvc-3-rc">Output Cache para child actions no ASP.NET MVC 3 RC</a>
 </p>
 </li>
 <li>
 <p>
-<span class="date">11/11/2010</span> &raquo;
-<a href="/blog/helpers-no-asp-net-mvc-3-rc">Helpers no ASP.NET MVC 3 RC</a>
+<span class="date">12/11/2010</span> &raquo;
+<a href="/blog/curso-asp-net-mvc-3-slides-e-demos">Curso ASP.NET MVC 3 slides e demos</a>
 </p>
 </li>
 <li>
@@ -43,14 +37,14 @@ keywords: [ASP.NET MVC,Razor,Templates,asp-net-mvc-3]
 </li>
 <li>
 <p>
-<span class="date">10/11/2010</span> &raquo;
-<a href="/blog/razor-intellisense-no-asp-net-mvc-3-rc">Razor Intellisense no ASP.NET MVC 3 RC</a>
+<span class="date">11/11/2010</span> &raquo;
+<a href="/blog/helpers-no-asp-net-mvc-3-rc">Helpers no ASP.NET MVC 3 RC</a>
 </p>
 </li>
 <li>
 <p>
-<span class="date">09/11/2010</span> &raquo;
-<a href="/blog/asp-net-mvc-3-rc-download">ASP.NET MVC 3 RC Download</a>
+<span class="date">10/11/2010</span> &raquo;
+<a href="/blog/razor-intellisense-no-asp-net-mvc-3-rc">Razor Intellisense no ASP.NET MVC 3 RC</a>
 </p>
 </li>
 <li>
@@ -63,6 +57,12 @@ keywords: [ASP.NET MVC,Razor,Templates,asp-net-mvc-3]
 <p>
 <span class="date">09/11/2010</span> &raquo;
 <a href="/blog/global-filters-no-asp-net-mvc-3">Global Filters no ASP.NET MVC 3</a>
+</p>
+</li>
+<li>
+<p>
+<span class="date">09/11/2010</span> &raquo;
+<a href="/blog/asp-net-mvc-3-rc-download">ASP.NET MVC 3 RC Download</a>
 </p>
 </li>
 <li>
@@ -98,13 +98,13 @@ keywords: [ASP.NET MVC,Razor,Templates,asp-net-mvc-3]
 <li>
 <p>
 <span class="date">18/10/2010</span> &raquo;
-<a href="/blog/asp-net-mvc-3-razor-syntax-highlighter">ASP.NET MVC 3: Razor Syntax Highlighter</a>
+<a href="/blog/asp-net-mvc-3-razor-templates-parte-ii">ASP.NET MVC 3 â Razor templates parte II</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">18/10/2010</span> &raquo;
-<a href="/blog/asp-net-mvc-3-razor-templates-parte-ii">ASP.NET MVC 3 â Razor templates parte II</a>
+<a href="/blog/asp-net-mvc-3-razor-syntax-highlighter">ASP.NET MVC 3: Razor Syntax Highlighter</a>
 </p>
 </li>
 <li>

@@ -8,7 +8,7 @@ keywords: [visual-studio]
 <li>
 <p>
 <span class="date">12/11/2009</span> &raquo;
-<a href="/blog/visual-studio-2010-novas-features-parallel-for">Visual Studio 2010 - Novas Features - Parallel For</a>
+<a href="/blog/visual-studio-2010-novas-features-docking-janelas">Visual Studio 2010 - Novas Features - Docking Janelas</a>
 </p>
 </li>
 <li>
@@ -20,7 +20,7 @@ keywords: [visual-studio]
 <li>
 <p>
 <span class="date">12/11/2009</span> &raquo;
-<a href="/blog/visual-studio-2010-novas-features-docking-janelas">Visual Studio 2010 - Novas Features - Docking Janelas</a>
+<a href="/blog/visual-studio-2010-novas-features-parallel-for">Visual Studio 2010 - Novas Features - Parallel For</a>
 </p>
 </li>
 </ul>

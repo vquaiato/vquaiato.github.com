@@ -44,49 +44,58 @@ private static IEnumerable<TwitterStatus> Obter10UltimosTweets()
 Por utilizar [interfaces fluentes](http://en.wikipedia.org/wiki/Fluent_interface) O código fica bem simples e legível. Na **_linha 4_** criamos um request utilizando a api do TweetSharp. Na **_linha 5_** dizemos quais credenciais devem ser utilizadas. Na **_linha 6_** informamos que queremos trabalhar com os "statuses" ou seja, os tweets. Na **_linha 7_** dizemos que queremos os tweets que aparecem na nossa home, ou seja, de quem seguimos e os nossos também. Já na **_linha 8_** pegamos apenas 10 destes tweets e os formatamos em Json na **_linha 9_**.O código em si é realmente bastante legível.E o nosso método main fica assim:
 {% highlight csharp %}
 
-static void Main(string[] args){
-var tweets = Obter10ultimosTweets();
-foreach(var tweet in tweets)    {        Console.WriteLine("@{
-}
- {
-}
-\n\n", tweet.User.ScreenName, tweet.Text);
+static void Main(string[] args)
+{
+    var tweets = Obter10ultimosTweets();
+
+    foreach(var tweet in tweets)
+    {
+        Console.WriteLine("@{0} {1}\n\n", tweet.User.ScreenName, tweet.Text);
     }
+
     Console.ReadKey();
-    }
+}
 
 {% endhighlight %}
 Este método é bem simples, apenas itera os elementos retornados pelo método anterior. As propriedades do objeto TwitterStatus podem ser conferidas com ajuda do intellisense ou então pressionado F12 sobre a classe.O resultado pode ser visto na imagem abaixo:[10 Últimos Tweets com TweetSharp](/images_posts/10UltimosTweets.jpg "10 Últimos Tweets com TweetSharp")Para exibir a lista de amigos vou utilizar o método abaixo:
 {% highlight csharp %}
 
-public
-static IEnumerable<twitteruser> ObterListaDeAmigos(){
-var search = FluentTwitter                    .CreateRequest()                    .AuthenticateAs("seuLogin", "suaSenha")                    .Users()                    .GetFriends()                    .AsJson();
-var result = search.Request();
-return result.AsUsers();
-    }
-</twitteruser>
+public static IEnumerable<TwitterUser> ObterListaDeAmigos()
+{
+    var search = FluentTwitter
+        .CreateRequest()
+        .AuthenticateAs("seuLogin", "suaSenha")
+        .Users()
+        .GetFriends()
+        .AsJson();
+
+    var result = search.Request();
+    return result.AsUsers();
+}
 {% endhighlight %}
 A diferença neste código para o anterior está na **_linha 6_** onde informamos que queremos trabalhar com os usuários, e na **_linha 7_** onde dizemos que queremos obter os friends, ou seja, as pessoas que estamos seguindo.E alteramos o código do método main de forma que fique assim;
 
 {% highlight csharp %}
 
-static void Main(string[] args){
-var tweets = Obter10ultimosTweets();
-foreach(var tweet in tweets)    {        Console.WriteLine("@{
-}
- {
-}
-\n\n", tweet.User.ScreenName, tweet.Text);
+static void Main(string[] args)
+{
+    var tweets = Obter10ultimosTweets();
+
+    foreach(var tweet in tweets)
+    {
+        Console.WriteLine("@{0} {1}\n\n", tweet.User.ScreenName, tweet.Text);
     }
+
     Console.WriteLine("\n\nLISTA DE AMIGOS\n\n");
-var amigos = ObterListaDeAmigos();
-foreach(var amigo in amigos)    {        Console.WriteLine("@{
-}
-", amigo.ScreenName);
+    var amigos = ObterListaDeAmigos();
+
+    foreach(var amigo in amigos)
+    {
+        Console.WriteLine("@{0}", amigo.ScreenName);
     }
+
     Console.ReadKey();
-    }
+}
 
 {% endhighlight %}
 O resultado pode ser conferido na imagem abaixo:[Lista de amigos com TweetSharp](/images_posts/lista-de-amigos.jpg "Lista de amigos com TweetSharp")Bom pessoal, é basicamente isso. A biblioteca TweetSharp oferece ainda diversos outros recursos, tudo que é necessário para se fazer um bom trabalho com o twitter.Dúvidas, sugestões, reclamações: os comentários estão aí pra isso.

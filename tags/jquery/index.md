@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged jquery
-keywords: [ASP.NET MVC,Assíncrono,JCrop,Jquery,Upload,jquery]
+keywords: [jquery,Jquery,ASP.NET MVC,JCrop,Upload,Assíncrono]
 ---
 <h2 class="category">Jquery</h2>
 <ul class="posts">

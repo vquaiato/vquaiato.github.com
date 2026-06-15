@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged asp-net-mvc
-keywords: [ASP.NET MVC,ASP.NET MVC 3,Assíncrono,Boas Pr\xC3\xA1ticas,DependencyResolver,JCrop,Jquery,LabelFor,LabelForModel,MVC 3,Patterns,Upload,ViewModel,asp-net-mvc]
+keywords: [asp-net-mvc,Jquery,ASP.NET MVC,JCrop,Upload,Assíncrono,ASP.NET MVC 3,DependencyResolver,MVC 3,LabelFor,LabelForModel,Patterns,Boas Pr\xC3\xA1ticas,ViewModel]
 ---
 <h2 class="category">ASP.NET MVC</h2>
 <ul class="posts">
@@ -32,13 +32,13 @@ keywords: [ASP.NET MVC,ASP.NET MVC 3,Assíncrono,Boas Pr\xC3\xA1ticas,Dependency
 <li>
 <p>
 <span class="date">17/02/2011</span> &raquo;
-<a href="/blog/asp-net-mvc-ajaxoptions-loadingelementid">ASP.NET MVC AjaxOptions: LoadingElementId</a>
+<a href="/blog/asp-net-mvc-ajaxoptions-onbegin-e-oncomplete">ASP.NET MVC AjaxOptions: OnBegin e OnComplete</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">17/02/2011</span> &raquo;
-<a href="/blog/asp-net-mvc-ajaxoptions-onbegin-e-oncomplete">ASP.NET MVC AjaxOptions: OnBegin e OnComplete</a>
+<a href="/blog/asp-net-mvc-ajaxoptions-loadingelementid">ASP.NET MVC AjaxOptions: LoadingElementId</a>
 </p>
 </li>
 <li>
@@ -128,13 +128,13 @@ keywords: [ASP.NET MVC,ASP.NET MVC 3,Assíncrono,Boas Pr\xC3\xA1ticas,Dependency
 <li>
 <p>
 <span class="date">06/01/2011</span> &raquo;
-<a href="/blog/asp-net-mvc-3-na-capa-da-net-magazine-81">ASP.NET MVC 3 na capa da .NET Magazine #81</a>
+<a href="/blog/windows-azure-rodando-asp-net-mvc-3">Windows Azure: rodando ASP.NET MVC 3</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">06/01/2011</span> &raquo;
-<a href="/blog/windows-azure-rodando-asp-net-mvc-3">Windows Azure: rodando ASP.NET MVC 3</a>
+<a href="/blog/asp-net-mvc-3-na-capa-da-net-magazine-81">ASP.NET MVC 3 na capa da .NET Magazine #81</a>
 </p>
 </li>
 <li>
@@ -146,13 +146,13 @@ keywords: [ASP.NET MVC,ASP.NET MVC 3,Assíncrono,Boas Pr\xC3\xA1ticas,Dependency
 <li>
 <p>
 <span class="date">28/12/2010</span> &raquo;
-<a href="/blog/livros-asp-net-mvc-2-in-action">[Livros] ASP.NET MVC 2 in Action</a>
+<a href="/blog/asp-net-mvc-controlando-a-ordem-dos-action-filters">ASP.NET MVC controlando a ordem dos action filters</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">28/12/2010</span> &raquo;
-<a href="/blog/asp-net-mvc-controlando-a-ordem-dos-action-filters">ASP.NET MVC controlando a ordem dos action filters</a>
+<a href="/blog/livros-asp-net-mvc-2-in-action">[Livros] ASP.NET MVC 2 in Action</a>
 </p>
 </li>
 <li>
@@ -170,13 +170,13 @@ keywords: [ASP.NET MVC,ASP.NET MVC 3,Assíncrono,Boas Pr\xC3\xA1ticas,Dependency
 <li>
 <p>
 <span class="date">22/12/2010</span> &raquo;
-<a href="/blog/asp-net-mvc-retornando-dados-json-via-get-com-jquery">ASP.NET MVC retornando dados Json via Get com Jquery</a>
+<a href="/blog/instalando-asp-net-mvc-3-rc-2">Instalando ASP.NET MVC 3 RC 2</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">22/12/2010</span> &raquo;
-<a href="/blog/instalando-asp-net-mvc-3-rc-2">Instalando ASP.NET MVC 3 RC 2</a>
+<a href="/blog/asp-net-mvc-retornando-dados-json-via-get-com-jquery">ASP.NET MVC retornando dados Json via Get com Jquery</a>
 </p>
 </li>
 <li>

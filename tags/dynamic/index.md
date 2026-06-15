@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged dynamic
-keywords: [.NET 4.0,IronRuby,Novidades,dynamic,script]
+keywords: [dynamic,.NET 4.0,IronRuby,Novidades,script]
 ---
 <h2 class="category">dynamic</h2>
 <ul class="posts">

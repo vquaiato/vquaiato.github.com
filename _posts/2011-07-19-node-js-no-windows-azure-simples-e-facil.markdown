@@ -88,30 +88,35 @@ Tudo que precisamos agora é executar o Node.js de dentro do nosso Worker Role. 
 {% highlight csharp %}
 
 private string roleIP = RoleEnvironment.CurrentRoleInstance.InstanceEndpoints["NodeEndpoint"].IPEndpoint.Address.ToString();
-    
 private string rolePort = RoleEnvironment.CurrentRoleInstance.InstanceEndpoints["NodeEndpoint"].IPEndpoint.Port.ToString();
-while(true) {
-var nodeProcess = new Process();
-    try {        nodeProcess.StartInfo.UseShellExecute = false;
+
+while (true)
+{
+    var nodeProcess = new Process();
+
+    try
+    {
+        nodeProcess.StartInfo.UseShellExecute = false;
     nodeProcess.StartInfo.RedirectStandardOutput = false;
     nodeProcess.StartInfo.FileName = Path.Combine(localStorageRootPath, "node.exe");
     nodeProcess.StartInfo.WorkingDirectory = localStorageRootPath;
-    nodeProcess.StartInfo.Arguments = String.Format("nodeazure.js {
-}
- {
-}
-", rolePort, roleIP);
+        nodeProcess.StartInfo.Arguments = string.Format(
+            "nodeazure.js {0} {1}",
+            rolePort,
+            roleIP);
+
     nodeProcess.EnableRaisingEvents = false;
     nodeProcess.Start();
     nodeProcess.WaitForExit();
     }
-    catch (Exception e) {        Trace.WriteLine(string.Format("Error: {
-}
-", e.Message), "Error");
+    catch (Exception e)
+    {
+        Trace.WriteLine(string.Format("Error: {0}", e.Message), "Error");
     }
+
     Thread.Sleep(10000);
     Trace.WriteLine("Working", "Information");
-    }
+}
 
 {% endhighlight %}
 Easy! Basicamente o que este código faz é criar um processo com o node.exe passando como argumentos o arquivo js a ser executado, o ip e a porta do servidor no Windows Azure. Reparem que eu coloquei isso dentro do laço

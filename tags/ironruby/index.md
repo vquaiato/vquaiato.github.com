@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged ironruby
-keywords: [.NET 4.0,IronRuby,Novidades,Proc,block,delegate,ironruby,script]
+keywords: [ironruby,.NET 4.0,IronRuby,Proc,delegate,block,Novidades,script]
 ---
 <h2 class="category">IronRuby</h2>
 <ul class="posts">

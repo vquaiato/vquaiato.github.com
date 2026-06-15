@@ -34,27 +34,18 @@ Feito isso vamos criar uma associação entre nossas entidades, como pode ser vi
 Feito isso basta salvarmos nosso modelo e gerar o banco de dados. Lembrando de desmarcar a opção de geração de código no modelo ([veja aqui como fazer isso](http://viniciusquaiato.com/blog/entity-framework-4-model-first-com-pocos/)).Nossas classes ficarão simples, como não poderia deixar de ser.Abaixo vemos a classe Produto, que como pode-se notar não possui nenhuma dependência do entity Framework e nem conhece nada relacionado com banco de dados:
 {% highlight csharp %}
 
-public class Produto{
+public class Produto
+{
+    public virtual int Id { get; set; }
+    public virtual string Nome { get; set; }
+    public virtual decimal ValorSugerido { get; set; }
 
-public virtual int Id { get;
-    set;
-    }
+    private IList<Loja> lojasOndeVende = new List<Loja>();
 
-public virtual string Nome { get;
-    set;
-    }
-
-public virtual decimal ValorSugerido { get;
-    set;
-    }
-
-private IList<loja> lojasOndeVende = new List<loja>();
-
-public virtual IList<loja> LojasOndeVende    {        get        {
-return this.lojasOndeVende;
-    }
-        set        {            this.lojasOndeVende = value;
-    }
+    public virtual IList<Loja> LojasOndeVende
+    {
+        get { return this.lojasOndeVende; }
+        set { this.lojasOndeVende = value; }
     }
 }
 {% endhighlight %}

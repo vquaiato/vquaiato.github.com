@@ -100,30 +100,47 @@ return RubyObject.Potencia(num1, num2);
 
 {% endhighlight %}
 Este código é ainda mais simples. Utilizando dynamic obtemos a instância da classe IronRuby e então chamamos os métodos contra este objeto dynamic. Se você não sabe o que [dynamic](http://www.hanselman.com/blog/C4AndTheDynamicKeywordWhirlwindTourAroundNET4AndVisualStudio2010Beta1.aspx) no .NET 4.0 dê uma olhada neste artigos: <a href="http://viniciusquaiato.com/blog/expandoobject-dinamismo-dotnet-4/" target+"_blank">aqui, [aqui](http://viniciusquaiato.com/blog/dynamicobject-dinamismo-no-net-4-0/) e [aqui](http://viniciusquaiato.com/blog/apresentacao-dynamic-types-no-net-4/).Aqui segue a classe Ruby/IronRuby que contém os métodos:
-{% highlight csharp %}
-class Calculadora    def Somar(n1, n2)        n1 + n2    end    def Subtrair(n1, n2)        n1 - n2    end    def Dividir(n1, n2)        n1 / n2    end    def Multiplicar(n1, n2)        n1 * n2    end    def Fatorial(n)
-if(n > 0)            return n * Fatorial(n - 1)        end        return 1    end    def Potencia(n, p)        n**p    endend
+{% highlight ruby %}
+class Calculadora
+  def Somar(n1, n2)
+    n1 + n2
+  end
+
+  def Subtrair(n1, n2)
+    n1 - n2
+  end
+
+  def Dividir(n1, n2)
+    n1 / n2
+  end
+
+  def Multiplicar(n1, n2)
+    n1 * n2
+  end
+
+  def Fatorial(n)
+    return n * Fatorial(n - 1) if n > 0
+
+    1
+  end
+
+  def Potencia(n, p)
+    n**p
+  end
+end
 {% endhighlight %}
 Pronto! tudo que precisamos é que o arquivo Calculadora.rb esteja na pasta do nosso projeto(na pasta bin, neste caso).Abaixo segue o código que consome a calculadora, e uma imagem do resultado das operações:
 {% highlight csharp %}
 
-static void Main(string[] args){    Console.WriteLine("Somando 2 + 2 = {
-}
-", Calculadora.Somar(2, 2));
-    Console.WriteLine("\n\nSubtraindo 4 - 2 = {
-}
-", Calculadora.Subtrair(4, 2));
-    Console.WriteLine("\n\nDividindo 10 / 2 = {
-}
-", Calculadora.Dividir(10, 2));
-    Console.WriteLine("\n\nFatorial 5 = {
-}
-", Calculadora.Fatorial(5));
-    Console.WriteLine("\n\nPotencia 3^3 = {
-}
-", Calculadora.Potencia(3, 3));
+static void Main(string[] args)
+{
+    Console.WriteLine("Somando 2 + 2 = {0}", Calculadora.Somar(2, 2));
+    Console.WriteLine("\n\nSubtraindo 4 - 2 = {0}", Calculadora.Subtrair(4, 2));
+    Console.WriteLine("\n\nDividindo 10 / 2 = {0}", Calculadora.Dividir(10, 2));
+    Console.WriteLine("\n\nFatorial 5 = {0}", Calculadora.Fatorial(5));
+    Console.WriteLine("\n\nPotencia 3^3 = {0}", Calculadora.Potencia(3, 3));
     Console.ReadKey();
-    }
+}
 
 
 

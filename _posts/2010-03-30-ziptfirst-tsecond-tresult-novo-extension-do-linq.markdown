@@ -25,8 +25,10 @@ O Linq no .NET 4 traz uma nova extension: Zip. Ao contrário do que possa parece
 
 
 
-public
-static IEnumerable<tresult> Zip<TFirst, TSecond, TResult>(this IEnumerable<tfirst> first,IEnumerable<tsecond> second,Func<TFirst, TSecond, TResult> resultSelector)
+public static IEnumerable<TResult> Zip<TFirst, TSecond, TResult>(
+    this IEnumerable<TFirst> first,
+    IEnumerable<TSecond> second,
+    Func<TFirst, TSecond, TResult> resultSelector)
 
 {% endhighlight %}
 
@@ -35,10 +37,8 @@ Imaginem o seguinte caso:
 
 {% highlight csharp %}
 
-string[] times = { "Santos", "Santo André", "Grêmio Prudente", "São Paulo", "Corinthians" }
-;
-    int[] classifica = { 1, 2, 3, 4 }
-;
+string[] times = { "Santos", "Santo André", "Grêmio Prudente", "São Paulo", "Corinthians" };
+int[] classifica = { 1, 2, 3, 4 };
 
 {% endhighlight %}
 
@@ -46,10 +46,8 @@ Queremos que os 4 primeiros times se classifiquem, e queremos obter a posição 
 
 {% highlight csharp %}
 
-string[] times = { "Santos", "Santo André", "Grêmio Prudente", "São Paulo", "Corinthians" }
-;
-    int[] classifica = { 1, 2, 3, 4 }
-;
+string[] times = { "Santos", "Santo André", "Grêmio Prudente", "São Paulo", "Corinthians" };
+int[] classifica = { 1, 2, 3, 4 };
 var timesClassificados = times.Zip(classifica, (t, c) => Tuple.Create(t, c));
 
 {% endhighlight %}
@@ -64,11 +62,7 @@ Eu poderia não criar uma Tuple, poderia criar uma string simplesmente:
 
 {% highlight csharp %}
 
-var timesClassificados = times.Zip(classifica, (t, c) => string.Format("{
-}
- - {
-}
-", c, t));
+var timesClassificados = times.Zip(classifica, (t, c) => string.Format("{0} - {1}", c, t));
 
 {% endhighlight %}
 

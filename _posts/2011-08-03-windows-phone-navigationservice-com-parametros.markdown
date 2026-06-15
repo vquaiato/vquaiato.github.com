@@ -27,20 +27,24 @@ Como estamos trabalhando com URIs podemos passar os parâmetros em formato de qu
 O evento click do botão desta página executa o código abaixo:
 {% highlight csharp %}
 
-private void Button_Click(object sender, RoutedEventArgs e){    NavigationService.Navigate(new Uri(string.Format("/BarPage.xaml?valor={
+private void Button_Click(object sender, RoutedEventArgs e)
+{
+    NavigationService.Navigate(
+        new Uri(string.Format("/BarPage.xaml?valor={0}", valor.Text), UriKind.Relative));
 }
-", valor.Text), UriKind.Relative));
-    }
 
 {% endhighlight %}
 Tudo o que precisamos fazer é colocar o o parâmetro na querystring na nossa URI do método Navigate.Para recuperar isso na BarPage.xaml é bastante simples também:
 {% highlight csharp %}
-void BarPage_Loaded(object sender, RoutedEventArgs e){
-var valor = "<nenhum valor>";
-if(!string.IsNullOrWhiteSpace(NavigationContext.QueryString["valor"]))        valor = NavigationContext.QueryString["valor"].ToString();
+void BarPage_Loaded(object sender, RoutedEventArgs e)
+{
+    var valor = "<nenhum valor>";
+
+    if(!string.IsNullOrWhiteSpace(NavigationContext.QueryString["valor"]))
+        valor = NavigationContext.QueryString["valor"].ToString();
+
     this.valorRecebido.Text = valor;
-    }
-</nenhum>
+}
 {% endhighlight %}
 Feito isso teremos nossa página sendo chamada e o parâmetro sendo recuperado:<object width="400" height="750"><param name="allowfullscreen" value="true" /><param name="allowscriptaccess" value="always" /><param name="movie" value="http://vimeo.com/moogaloop.swf?clip_id=27168277&amp;
     server=vimeo.com&amp;

@@ -20,13 +20,13 @@ keywords: [tdc2010]
 <li>
 <p>
 <span class="date">20/08/2010</span> &raquo;
-<a href="/blog/tdc2010-ladob-feedy">TDC2010 LadoB: Feedy</a>
+<a href="/blog/tdc-2010-eu-vou-voce-deveria-ir">TDC 2010 - Eu vou, você deveria ir!</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">20/08/2010</span> &raquo;
-<a href="/blog/tdc-2010-eu-vou-voce-deveria-ir">TDC 2010 - Eu vou, você deveria ir!</a>
+<a href="/blog/tdc2010-ladob-feedy">TDC2010 LadoB: Feedy</a>
 </p>
 </li>
 <li>

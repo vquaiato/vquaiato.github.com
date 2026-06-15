@@ -1,9 +1,11 @@
+require 'shellwords'
+
 def aggregate_keywords(category,posts)
-  keywords = SortedSet.new()
+  keywords = Set.new()
   keywords << category
   posts.each do |post|
-    post_data = post.to_liquid
-    if post_data.has_key? 'keywords'
+    post_data = post.data
+    if post_data.key? 'keywords'
       post_data['keywords'].each do |word|
         keywords << word
       end
@@ -60,11 +62,12 @@ namespace :tags do
     puts 'gerando tags...'
     require 'rubygems'
     require 'jekyll'
+    require 'set'
     include Jekyll::Filters
 
     options = Jekyll.configuration({})
     site = Jekyll::Site.new(options)
-    site.read_posts('')
+    site.read
     site.tags.each do |kategory, posts|
       category = kategory["slug"]
       ordered_posts = posts.sort_by{|p| p.to_liquid["date"]}.reverse
@@ -105,12 +108,18 @@ end
 desc "publica o site, gerando as categorias, commitando e dando push no github"
 task :publish, [:arg1] => ["tags:generate"] do |t, args|
   puts "publicando"
-  message = args[:arg1]
+  message = args[:arg1] || "Publish site"
 
-  %x{git add -A}
-  %x{git commit -am "#{message}"}
-  %x{git pp}
+  sh "git add -A"
+
+  if `git diff --cached --quiet; echo $?`.strip != "0"
+    sh "git commit -m #{message.shellescape}"
+  else
+    puts "nenhuma alteração para commitar"
+  end
+
+  branch = `git rev-parse --abbrev-ref HEAD`.strip
+  sh "git push origin #{branch.shellescape}"
 
   puts "publicado"
 end
-

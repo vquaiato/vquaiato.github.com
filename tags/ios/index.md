@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged iOS
-keywords: [AppDelegate,Classes,Cocoa Touch,Collection operators,IBAction,IBOutlet,Keyboard,Model,NSDecimalNumber,NSLocale,NSMutableArray,NSNumberFormatter,Single View Application,UILabel,UITableView,UITableViewDataSource,UITableViewDelegate,UITapGestureRecognizer,UITextField,UITextFieldDelegateProtocol,UIViewController,ViewController,XCode,iOS,iPhone,locales,objective-c,presentViewController,reais,resignFirstResponder,touchesBegan]
+keywords: [iOS,UITableView,ViewController,presentViewController,UITableViewDelegate,UITableViewDataSource,touchesBegan,UITapGestureRecognizer,resignFirstResponder,UITextFieldDelegateProtocol,Keyboard,UITextField,NSLocale,locales,reais,NSNumberFormatter,Model,Classes,NSDecimalNumber,NSMutableArray,Collection operators,IBAction,IBOutlet,UILabel,iPhone,Single View Application,AppDelegate,UIViewController,XCode,objective-c,Cocoa Touch]
 ---
 <h2 class="category">iOS</h2>
 <ul class="posts">

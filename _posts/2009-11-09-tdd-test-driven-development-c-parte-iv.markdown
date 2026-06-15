@@ -49,12 +49,12 @@ using Moq;
 e
 {% highlight csharp %}
 [TestMethod]
-public void Deve_Realizar_Deposito_10_E_Chamar_WebService(){
-var mockWebService = new Mock<iwebservicecontas>();
-var conta = new ContaBancaria(10);
+public void Deve_Realizar_Deposito_10_E_Chamar_WebService()
+{
+    var mockWebService = new Mock<IWebServiceContas>();
+    var conta = new ContaBancaria(10);
     conta.Depositar(10);
-    }
-</iwebservicecontas>
+}
 {% endhighlight %}
 Podemos perceber que, agora, estamos com um problema. Nossa classe de contas não possui uma instância de IWebServiceContas, e não me parece uma boa solução passar esta instância para o método Depositar. Sendo assim, vamos deixar este teste "pausado" por enquanto.Para fazermos isso basta colocarmos o[ Attribute [Ignore]](http://msdn.microsoft.com/pt-br/library/microsoft.visualstudio.testtools.unittesting.ignoreattribute%28VS.80%29.aspx) antes do teste e ele não será executado:
 {% highlight csharp %}
@@ -89,14 +89,16 @@ public ContaBancaria(decimal depositoInicial, IWebServiceContas webservice)
 Comos todos os nossos testes criam instâncias de contas, vamos atualizá-los para que compilem e então vamos executar todos os testes:[Executando todos os testes](/images_posts/Executando_todos_os_testes.jpg "Executando todos os testes")Agora podemos voltar ao teste que estávamos escrevendo, afinal nossa alteração não quebrou nada.Para que configuremos nosso mock para atuar como o webservice precisamos fazer seu setup (linhas 5 e 6), e depois verificamos se tudo ocorreu como esperado (linha 11):
 {% highlight csharp %}
 [TestMethod]
-public void Deve_Realizar_Deposito_10_E_Chamar_WebService(){
-var mockWebService = new Mock<iwebservicecontas>();
-    mockWebService        .Setup(ws => ws.RegistrarOperacaoEmConta("Depósito", 10));
-var conta = new ContaBancaria(10, mockWebService.Object);
+public void Deve_Realizar_Deposito_10_E_Chamar_WebService()
+{
+    var mockWebService = new Mock<IWebServiceContas>();
+    mockWebService.Setup(ws => ws.RegistrarOperacaoEmConta("Depósito", 10));
+
+    var conta = new ContaBancaria(10, mockWebService.Object);
     conta.Depositar(10);
+
     mockWebService.VerifyAll();
-    }
-</iwebservicecontas>
+}
 {% endhighlight %}
 O que fizemos nas linhas 5 e 6 foi dizer ao mock **_"hey mock! Espero que o método RegistrarOperacaoEmConta seja chamado com os argumentos "Depósito" e 10"_**.Depois na linha 11 dizemos para ele **_"hey! Verifique se tudo o que eu configurei aconteceu aê!"_**.Desta forma nosso mock se comporta como se fosse o webservice, ele está imitando o comportamento do webservice através de sua interface IWebServiceContas, com a enorme vantagem de que temos total controle sobre o mock e não estamos dependentes do webservice e nem de uma implementação concreta para testar.Se rodarmos nossos testes teremos:[Executand teste com Mock do Moq](/images_posts/Moq_verificando_setup1.jpg "Executand teste com Mock do Moq")É bem simples o que aconteceu, configuramos nosso mock dizendo que o método RegistrarOperacaoEmConta seria chamado, no entanto esse método não foi chamado. Para isso precisamos alterar nossa classe conta, para que de fato ela chame o método do webservice (ou melhor, do objeto que implementa a interface do webservice).Porém quando passamos o parâmetro no construtor da nossa classe de ContaBancaria não armazenamos este objeto em um campo da classe. Vamos então criar uma propriedade privada deste tipo na classe conta bancária(linhas 5 e 9):
 {% highlight csharp %}
@@ -151,14 +153,16 @@ if(webservice == null)        throw new ArgumentException("Serviço de Contas n�
 E rodando os testes vamos ver que só falharam os lugares onde eu mantive o construtor passando _null_, ou seja, sem respeitar a regra, desta forma vou atualizar os testes para respeitar.Agora vou executar novamente todos os testes e ver o que aconteceu:[Rodando Todos Testes e Teste Mock](/images_posts/Rodando_Todos_Testes_e_Teste_Mock.jpg "Rodando Todos Testes e Teste Mock")Pronto agora podemos ver que até mesmo nosso teste com o mock está funcionando!O que isso quer dizer? Quer dizer que a nossa classe ContaBancaria está se comportando como esperado. Está está enviando uma chamada para o objeto webservice, passando os parâmetros corretamente no momento em que é feito um depósito.Para garantir isso, vamos escrever mais um teste, passando outros valores:
 {% highlight csharp %}
 [TestMethod]
-public void Deve_Realizar_Deposito_15_E_Chamar_WebService_Passando_Deposito_E_Valor_15(){
-var mockWebService = new Mock<iwebservicecontas>();
-    mockWebService        .Setup(ws => ws.RegistrarOperacaoEmConta("Depósito", 15));
-var conta = new ContaBancaria(10, mockWebService.Object);
+public void Deve_Realizar_Deposito_15_E_Chamar_WebService_Passando_Deposito_E_Valor_15()
+{
+    var mockWebService = new Mock<IWebServiceContas>();
+    mockWebService.Setup(ws => ws.RegistrarOperacaoEmConta("Depósito", 15));
+
+    var conta = new ContaBancaria(10, mockWebService.Object);
     conta.Depositar(15);
+
     mockWebService.VerifyAll();
-    }
-</iwebservicecontas>
+}
 {% endhighlight %}
 Este teste irá falhar, pois eu deixei hardcoded a chamada para o webservice dentro do método, para isso vamos alterar a chamada do método:
 {% highlight csharp %}

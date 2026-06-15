@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged nuget
-keywords: [Mono,Monodevelop,Nuget,nuget]
+keywords: [nuget,Mono,Monodevelop,Nuget]
 ---
 <h2 class="category">Nuget</h2>
 <ul class="posts">

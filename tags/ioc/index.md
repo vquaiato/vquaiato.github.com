@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged ioc
-keywords: [.NET,Boas Prá1ticas,Injeção de Dependência,Inversão de Controle,Patterns,ioc]
+keywords: [ioc,.NET,Patterns,Boas Prá1ticas,Inversão de Controle,Injeção de Dependência]
 ---
 <h2 class="category">IoC</h2>
 <ul class="posts">

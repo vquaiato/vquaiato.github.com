@@ -56,12 +56,12 @@ Nas **_linhas 7 e 8_** pedimos para que uma sessão seja criada à partir da nos
 ### Mapeando as entidades e suas associações
 Imaginando que meu sistema faz vendas vou utilizar as seguintes entidades:
 {% highlight csharp linenos %}
-public class Venda{
+public class Venda {
   public virtual int Id { get; set; }
-  public virtual IList<linhavenda> Linhas { get; set; }
+  public virtual IList<LinhaVenda> Linhas { get; set; }
 }
 
-public class LinhaVenda{
+public class LinhaVenda {
   public virtual int Id { get; set; }
   public virtual string Produto { get; set; }
   public virtual Venda Venda { get; set; }
@@ -72,15 +72,15 @@ public class LinhaVenda{
 
 Bastante simples, nada que precise ser comentado. Agora o mapeamento feito com Fluent NHibernate utiliza uma classe que herda de [ClassMap&lt;T&gt;](http://wiki.fluentnhibernate.org/Fluent_mapping#ClassMap). Para cada classe que queremos mapear, precisamos criar uma classe que herda de ClassMap, veja abaixo o mapeamento para nossas 3 entidades:
 {% highlight csharp linenos %}
-public class VendaMap : ClassMap<Venda>{
-  public VendaMap()    {
+public class VendaMap : ClassMap<Venda> {
+  public VendaMap() {
     Id(v => v.Id);
     HasMany(v => v.Linhas).Cascade.All();
   }
 }
 
-public class LinhaVendaMap : ClassMap<LinhaVenda>{
-  public LinhaVendaMap()    {
+public class LinhaVendaMap : ClassMap<LinhaVenda> {
+  public LinhaVendaMap() {
     Id(l => l.Id);
     References(l => l.Venda);
     Map(l => l.Produto);
@@ -101,10 +101,10 @@ Depois nas **_linhas 12, 13 e 14_** mapeamos as propriedades simples utilizando 
 ### Utilizando
 Feito isso podemos executar nosso programa e brincar um pouco. Eu utilizei o seguinte código abaixo para criar uma venda com 3 linhas de venda:
 {% highlight csharp linenos %}
-static void Main(string[] args){
+static void Main(string[] args) {
   var session = SessaoNHibernate.ObterSessao();
   var venda = new Venda();
-  venda.Linhas = new List<linhavenda>();
+  venda.Linhas = new List<LinhaVenda>();
 
   var linha = new LinhaVenda();
   linha.Preco = 102;

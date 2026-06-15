@@ -38,81 +38,89 @@ A motivação por detrás do OCP é justamente prover software reutilizável, ro
 Confuso? Vamos ver um pequeno exemplo:
 {% highlight csharp %}
 enum TipoDePagamento { A_VISTA, PARCELADO }
-class ItemDeCompra{    
 
-public string Produto { get;
-    set;
+class ItemDeCompra
+{
+    public string Produto { get; set; }
+    public int Quantidade { get; set; }
+    public decimal ValorUnitario { get; set; }
+}
+
+class Compra
+{
+    private TipoDePagamento tipoDePagamento;
+    private IList<ItemDeCompra> itensDeCompra { get; set; }
+
+    public IEnumerable<ItemDeCompra> Itens
+    {
+        get
+        {
+            return this.itensDeCompra;
+        }
     }
-    
-public int Quantidade { get;
-    set;
+
+    public void AdicionarItemNaCompra(ItemDeCompra novoItem)
+    {
+        this.itensDeCompra.Add(novoItem);
     }
-    
-public decimal ValorUnitario { get;
-    set;
+
+    public decimal ValorDoDesconto()
+    {
+        decimal valorDoDesconto = 0;
+
+        switch (tipoDePagamento)
+        {
+            case TipoDePagamento.A_VISTA:
+                valorDoDesconto = 0.15m * this.itensDeCompra.Sum(i => i.Quantidade * i.ValorUnitario);
+                break;
+            case TipoDePagamento.PARCELADO:
+                break;
+        }
+
+        return valorDoDesconto;
     }
 }
-class Compra{    
-
-private TipoDePagamento tipoDePagamento;
-    
-private IList<itemdecompra> itensDeCompra { get;
-    set;
-    }
-    
-public IEnumerable<itemdecompra> Itens    {        get {
-return this.itensDeCompra;
-    }
-    }
-    
-public bool AdicionarItemNaCompra(ItemDeCompra novoItem)    {        this.itensDeCompra.Add(novoItem);
-    }
-    
-public decimal ValorDoDesconto()    {
-decimal valorDoDesconto = 0;
-    switch (tipoDePagamento)        {            case TipoDePagamento.A_VISTA:                valorDoDesconto = 0.15m * this.itensDeCompra.Sum(i => i.Quantidade * i.ValorUnitario);
-    break;
-    case TipoDePagamento.PARCELADO:                break;
-    }
-return valorDoDesconto;
-    }
-}
-</itemdecompra></itemdecompra>
 {% endhighlight %}
 O código acima retrata uma classe Compra, em um sistema qualquer de compras. O código até parece bem feito, os nomes bem definidos e claros. Simples de entender. O problema mora no método _ValorDoDesconto_, na _**linha 22**_. Esse método não só não está de acordo com OCP como faz a classe Compra não estar de acordo com OCP. O que acontece é que quando um tipo de pagamento novo estiver disponível, talvez um "financiamento" ou então "débito em conta", sei lá qualquer coisa do tipo, esta classe terá que mudar. E a verdade é que esta classe não parece nem estar de acordo com o [SRP](http://viniciusquaiato.com/blog/srp-single-responsibility-principle/).Vamos tentar adequar esta classe ao OCP.
 
 ### Adequando ao OCP
 Observando um pouco nossas classes e as necessidades de negócio, e o modelo que fizemos e temos em mãos, podemos chegar a um desenho de classes parecido com este:
 {% highlight csharp %}
-abstract class CompraBase{    
+abstract class CompraBase
+{
+    protected IList<ItemDeCompra> itensDeCompra { get; set; }
 
-protected IList<itemdecompra> itensDeCompra { get;
-    set;
+    public IEnumerable<ItemDeCompra> Itens
+    {
+        get
+        {
+            return this.itensDeCompra;
+        }
     }
-    
-public IEnumerable<itemdecompra> Itens    {        get {
-return this.itensDeCompra;
-    }
-    }
-    
-public void AdicionarItemNaCompra(ItemDeCompra novoItem)    {        this.itensDeCompra.Add(novoItem);
-    }
-    
-public abstract decimal ValorDoDesconto();
-    }
-class CompraParcelada : CompraBase{    
 
-public override decimal ValorDoDesconto()    {
-return 0;
+    public void AdicionarItemNaCompra(ItemDeCompra novoItem)
+    {
+        this.itensDeCompra.Add(novoItem);
+    }
+
+    public abstract decimal ValorDoDesconto();
+}
+
+class CompraParcelada : CompraBase
+{
+    public override decimal ValorDoDesconto()
+    {
+        return 0;
     }
 }
-class CompraAVista : CompraBase{    
 
-public override decimal ValorDoDesconto()    {
-return 0.15m * this.itensDeCompra.Sum(item => item.Quantidade*item.ValorUnitario);
+class CompraAVista : CompraBase
+{
+    public override decimal ValorDoDesconto()
+    {
+        return 0.15m * this.itensDeCompra.Sum(item => item.Quantidade * item.ValorUnitario);
     }
 }
-</itemdecompra></itemdecompra>
 {% endhighlight %}
  
 

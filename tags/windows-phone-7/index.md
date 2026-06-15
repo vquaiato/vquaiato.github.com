@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged windows-phone-7
-keywords: [Expression Blend,Windows Phone 7,windows-phone-7]
+keywords: [windows-phone-7,Windows Phone 7,Expression Blend]
 ---
 <h2 class="category">Windows Phone 7</h2>
 <ul class="posts">
@@ -44,13 +44,13 @@ keywords: [Expression Blend,Windows Phone 7,windows-phone-7]
 <li>
 <p>
 <span class="date">13/07/2011</span> &raquo;
-<a href="/blog/tdc2011-palestra-sobre-windows-phone-e-windows-azure">TDC2011 palestra sobre Windows Phone e Windows Azure</a>
+<a href="/blog/windows-phone-7-longlistselector-jump-list">Windows Phone 7 LongListSelector / Jump List</a>
 </p>
 </li>
 <li>
 <p>
 <span class="date">13/07/2011</span> &raquo;
-<a href="/blog/windows-phone-7-longlistselector-jump-list">Windows Phone 7 LongListSelector / Jump List</a>
+<a href="/blog/tdc2011-palestra-sobre-windows-phone-e-windows-azure">TDC2011 palestra sobre Windows Phone e Windows Azure</a>
 </p>
 </li>
 <li>

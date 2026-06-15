@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Posts tagged silverlight
-keywords: [.NET,Dicas,Estudos,Links,MVVM,ModelView,Silverlight,silverlight]
+keywords: [silverlight,.NET,Silverlight,MVVM,ModelView,Dicas,Estudos,Links]
 ---
 <h2 class="category">Silverlight</h2>
 <ul class="posts">

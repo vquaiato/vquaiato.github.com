@@ -82,16 +82,22 @@ public virtual Pedido Pedido { get;
 Os virtuais que usamos nas nossas classes são para que o Entity Framework possa fazer o "tracking" dos nossos objetos. Internamente ele criará proxies para nossas classes. Em um primeiro momento basta colocarmos as propriedades como virtual e ele se encarregará de tudo, isso ainda ajudará no Lazy Loading.Agora, como desabilitamos a geração de código, precisamos também criar o nosso contexto do EF. Isso é bastante simples, e neste cenário nos obrigará a escrever apenas umas 10 linhas de código, como pode ser visto abaixo:
 {% highlight csharp %}
 
-public class EF4Context : ObjectContext{
+public class EF4Context : ObjectContext {
 
-public EF4Context()        : base("name=EF4Container", "EF4Container") { }
+    public EF4Context()
+        : base("name=EF4Container", "EF4Container") { }
 
-private IObjectSet<pedido> pedidos;
+    private IObjectSet<Pedido> pedidos;
 
-public IObjectSet<pedido> Pedidos    {        get        {
-if(pedidos == null)                pedidos = CreateObjectSet<pedido>();
-return pedidos;
-    }
+    public IObjectSet<Pedido> Pedidos
+    {
+        get
+        {
+            if (pedidos == null)
+                pedidos = CreateObjectSet<Pedido>();
+
+            return pedidos;
+        }
     }
 }
 
