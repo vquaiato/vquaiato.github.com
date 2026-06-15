@@ -46,28 +46,43 @@ Código é código, seja ele código de produção, aquele que implementa o neg�
 Bem, abaixo segue uma série de exemplos de como utilizar a biblioteca. Não vou detalhar cada um dos testes, pois na verdade eles são muito explicativos. A leitura é bastante simples.
 {% highlight csharp %}
 [TestClass]
-public class Dado_Um_Novo_Pedido{    [TestMethod]    
-public void Items_Deve_Conter_Zero_Elementos()    {
-var pedido = new Pedido();
-    pedido.Items.Count            .Should()            .Be            .EqualTo(0);
+public class Dado_Um_Novo_Pedido
+{
+    [TestMethod]
+    public void Items_Deve_Conter_Zero_Elementos()
+    {
+        var pedido = new Pedido();
+
+        pedido.Items.Count.Should().Be.EqualTo(0);
     }
-    [TestMethod]    
-public void Quando_Adiciono_Item_Ao_Pedido_Deve_Conter_Mais_que_Zero_Elementos()    {
-var pedido = new Pedido();
-    pedido.AddItem(new ItemPedido(new Produto("prod")));
-    pedido.Items.Count            .Should()            .Be            .GreaterThan(0);
+
+    [TestMethod]
+    public void Quando_Adiciono_Item_Ao_Pedido_Deve_Conter_Mais_que_Zero_Elementos()
+    {
+        var pedido = new Pedido();
+
+        pedido.AddItem(new ItemPedido(new Produto("prod")));
+
+        pedido.Items.Count.Should().Be.GreaterThan(0);
     }
-    [TestMethod]    
-public void EstaFaturado_Deve_Ser_Falso()    {
-var pedido = new Pedido();
-    pedido.EstaFaturado            .Should()            .Be            .False();
+
+    [TestMethod]
+    public void EstaFaturado_Deve_Ser_Falso()
+    {
+        var pedido = new Pedido();
+
+        pedido.EstaFaturado.Should().Be.False();
     }
-    [TestMethod]    
-public void Quando_Adiciono_Produto_Bola_Deve_Conter_Produto_Bola()    {
-var pedido = new Pedido();
-var bola = new Produto("Bola");
-    pedido.AddItem(new ItemPedido(bola));
-    pedido.Produtos            .Should()            .Contain(bola);
+
+    [TestMethod]
+    public void Quando_Adiciono_Produto_Bola_Deve_Conter_Produto_Bola()
+    {
+        var pedido = new Pedido();
+        var bola = new Produto("Bola");
+
+        pedido.AddItem(new ItemPedido(bola));
+
+        pedido.Produtos.Should().Contain(bola);
     }
 }
 

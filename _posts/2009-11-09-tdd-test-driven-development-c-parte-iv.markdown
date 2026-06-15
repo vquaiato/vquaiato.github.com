@@ -130,24 +130,31 @@ public void Depositar(decimal valorDoDeposito)
 {% endhighlight %}
 E quando rodamos os testes obtivemos vários erros:[Rodando Teste Mock](/images_posts/Rodando_Teste_Mock.jpg "Rodando Teste Mock")Isso ocorreu pois eu alterei meus testes passando _null_ para o parâmetro do IWebServiceContas, desta forma vou acrescentar uma validação extra ao meu construtor, garantindo que o serviço esteja presente na construção da conta (vamos imaginar que é uma regra):
 {% highlight csharp %}
-[TestMethod][ExpectedException(typeof(ArgumentException))]
-public void Deve_Lancar_Excecao_Deposito_Inicial_Valido_E_Servico_Nulo(){    ContaBancaria conta = new ContaBancaria(10, null);
-    }
+[TestMethod]
+[ExpectedException(typeof(ArgumentException))]
+public void Deve_Lancar_Excecao_Deposito_Inicial_Valido_E_Servico_Nulo()
+{
+    ContaBancaria conta = new ContaBancaria(10, null);
+}
 
 {% endhighlight %}
 E agora altero o construtor para respeitar a regra:
 {% highlight csharp %}
 
-public ContaBancaria(decimal depositoInicial, IWebServiceContas webservice){    Validar(depositoInicial);
+public ContaBancaria(decimal depositoInicial, IWebServiceContas webservice)
+{
+    Validar(depositoInicial);
     Validar(webservice);
+
     this.webServiceContas = webservice;
     this.SaldoAtual += depositoInicial;
-    }
+}
 
-
-private void Validar(IWebServiceContas webservice){
-if(webservice == null)        throw new ArgumentException("Serviço de Contas não pode ser nulo!");
-    }
+private void Validar(IWebServiceContas webservice)
+{
+    if (webservice == null)
+        throw new ArgumentException("Serviço de Contas não pode ser nulo!");
+}
 
 {% endhighlight %}
 E rodando os testes vamos ver que só falharam os lugares onde eu mantive o construtor passando _null_, ou seja, sem respeitar a regra, desta forma vou atualizar os testes para respeitar.Agora vou executar novamente todos os testes e ver o que aconteceu:[Rodando Todos Testes e Teste Mock](/images_posts/Rodando_Todos_Testes_e_Teste_Mock.jpg "Rodando Todos Testes e Teste Mock")Pronto agora podemos ver que até mesmo nosso teste com o mock está funcionando!O que isso quer dizer? Quer dizer que a nossa classe ContaBancaria está se comportando como esperado. Está está enviando uma chamada para o objeto webservice, passando os parâmetros corretamente no momento em que é feito um depósito.Para garantir isso, vamos escrever mais um teste, passando outros valores:
@@ -167,9 +174,11 @@ public void Deve_Realizar_Deposito_15_E_Chamar_WebService_Passando_Deposito_E_Va
 Este teste irá falhar, pois eu deixei hardcoded a chamada para o webservice dentro do método, para isso vamos alterar a chamada do método:
 {% highlight csharp %}
 
-public void Depositar(decimal valorDoDeposito){    this.SaldoAtual += valorDoDeposito;
+public void Depositar(decimal valorDoDeposito)
+{
+    this.SaldoAtual += valorDoDeposito;
     this.webServiceContas.RegistrarOperacaoEmConta("Depósito", valorDoDeposito);
-    }
+}
 
 {% endhighlight %}
 E finalmente, rodando nossos testes:[Rodando Todos Testes e Testes com Mocks passando](/images_posts/Rodando_Todos_Testes_e_Testes_com_mocks_passando.jpg "Rodando Todos Testes e Testes com Mocks passando")Bom galera é isso.Sei que existe muito mais complexidade em realizar testes, usar mocks, etc. E sei também que TDD não é algo que podemos sair aplicando da noite para o dia. É preciso maturidade. No entanto a maturidae só virá com a prática e a utilização.Corroborando o [Giovanni Bassi](http://unplugged.giggio.net/): "Testar é caro, não testar é mais caro ainda!".Neste post vimos como usar mocks, e também vimos como os testes nos ajudaram a encontrar erros, afinal, fizemos algumas alterações no código e alguns testes pararam de rodar. É disso que eu estou falando! É para isso que os testes servem!Qualquer dúvida podem entrar em [contato comigo](http://viniciusquaiato.com/blog/about/).

@@ -30,21 +30,22 @@ tags:
 [TDD_criando_projeto_testes](/images_posts/TDD_criando_projeto_testes.jpg "TDD - criando projeto de testes")Agora que estamos com o projeto criado, vamos escrever nosso primeiro teste. Vocês vão perceber que a prática do TDD nos leva a pensar melhor em nossas classes. Vamos ver.Bom, em nosso primeiro teste vamos nos assegurar de que quando uma conta seja criada ela obrigatóriamente necessite de um depósito inicial:
 {% highlight csharp %}
 [TestMethod]
-public void Deve_Criar_Conta_Com_Deposito_Inicial(){    ContaBancaria conta = new ContaBancaria(50.0m);
+public void Deve_Criar_Conta_Com_Deposito_Inicial()
+{
+    ContaBancaria conta = new ContaBancaria(50.0m);
+
     Assert.AreEqual(50, conta.SaldoAtual);
-    }
+}
 
 {% endhighlight %}
 Como podemos ver, este teste nem irá compilar, afinal, estamos criando o teste antes mesmo de criarmos a classe ContaBancaria.
 {% highlight csharp %}
 
-public class ContaBancaria{
+public class ContaBancaria
+{
+    public decimal SaldoAtual { get; set; }
 
-public decimal SaldoAtual { get;
-    set;
-    }
-
-public ContaBancaria(decimal depositoInicial) { }
+    public ContaBancaria(decimal depositoInicial) { }
 }
 
 {% endhighlight %}
@@ -52,13 +53,13 @@ Assi podemos executar nosso teste. Eu gosto de utilizar dois atalhos CTRL + R + 
     ">red</span> e sabemos que estamos no caminho certo. Aconteceu que estávamos esperando um saldo de 50 e o saldo obtido foi 0.Agora devemos voltar ao código e fazer o teste passar:
 {% highlight csharp %}
 
-public class ContaBancaria{
+public class ContaBancaria
+{
+    public decimal SaldoAtual { get; set; }
 
-public decimal SaldoAtual { get;
-    set;
-    }
-
-public ContaBancaria(decimal depositoInicial)    {        this.SaldoAtual += depositoInicial;
+    public ContaBancaria(decimal depositoInicial)
+    {
+        this.SaldoAtual += depositoInicial;
     }
 }
 
@@ -67,14 +68,13 @@ Neste caso nossa mudança é bem pequena. Agora vamos executar o mesmo teste e v
     ">verde</span>, e isso quer dizer que podemos prosseguir, escrevendo os próximos testes. Antes disso acontecer, devemos lembrar do próximo passo: refactoring!Vamos voltar ao nosso código e entender o que pode ser refatorado.Me parece que a propriedade SaldoAtual não deveria ter um setter público, desta forma vamos torná-lo privado:
 {% highlight csharp %}
 
-public class ContaBancaria{
+public class ContaBancaria
+{
+    public decimal SaldoAtual { get; private set; }
 
-public decimal SaldoAtual { get;
-
-private set;
-    }
-
-public ContaBancaria(decimal depositoInicial)    {        this.SaldoAtual += depositoInicial;
+    public ContaBancaria(decimal depositoInicial)
+    {
+        this.SaldoAtual += depositoInicial;
     }
 }
 
@@ -82,41 +82,49 @@ public ContaBancaria(decimal depositoInicial)    {        this.SaldoAtual += dep
 Agora devemos novamente executar nossos testes, para termos certeza de que não acabamos estragando nada.Agora precisamos garantir que o depósito inicial seja um depósito válido. Ou seja, o que acontece com um depósito inicial igual a 0? E se for menor que 0?De acordo com a regra de negócio que eu inventei, uma conta sempre deve ser criada com um depósito inicial. Quando quisermos carregar uma conta específica, utilizaremos outra notina e não o construtor público.Assim, vamos criar um deste que garanta que o depósito inicial seja válido.Vamos usar um atributo(attribute) do framework de testes do visual studio que nos permite testar se um determinado teste lança uma exceção - ExpectedException:
 {% highlight csharp %}
 [TestMethod][ExpectedException(typeof(DepositoInicialInvalidoException))]
-public void Deve_Lancar_Excecao_Deposito_Inicial_Invalido(){    ContaBancaria conta = new ContaBancaria(0);
-    }
+public void Deve_Lancar_Excecao_Deposito_Inicial_Invalido()
+{
+    ContaBancaria conta = new ContaBancaria(0);
+}
 
 {% endhighlight %}
 Para que este teste compile, vamos criar uma Exception:
 {% highlight csharp %}
 
-public class DepositoInicialInvalidoException : Exception{
-
-public DepositoInicialInvalidoException()        : base("Depósito inicial deve ser um valor maior que 0(Zero)!") { }
+public class DepositoInicialInvalidoException : Exception
+{
+    public DepositoInicialInvalidoException()
+        : base("Depósito inicial deve ser um valor maior que 0(Zero)!") { }
 }
 
 {% endhighlight %}
 Agora vamos rodar nosso test. Pumba! Obtivemos um red. Afinal, não estamos validando o depósito inicial. Vamos fazer o código passar:
 {% highlight csharp %}
 
-public ContaBancaria(decimal depositoInicial){
-if(depositoInicial &lt;
-    = 0)        throw new DepositoInicialInvalidoException();
+public ContaBancaria(decimal depositoInicial)
+{
+    if (depositoInicial <= 0)
+        throw new DepositoInicialInvalidoException();
+
     this.SaldoAtual += depositoInicial;
-    }
+}
 
 {% endhighlight %}
 Agora já podemos executar nossos testes (sim, devemos executar todos os testes, para ter certeza que nada quebrou no meio do caminho). Pronto, temos um verde. Vamos para o refactoring. A validação dentro do construtor não ficou muito elegante. Afinal, no futuro podemos ter outros tipos de validações, desta forma vamos refatorar:[TDD - refatorando](/images_posts/TDD_refatorando.jpg "TDD - refatorando")Assim o visual studio criará para nós um método, e ficaremos com a seguinte estrutura:
 {% highlight csharp %}
 
-public ContaBancaria(decimal depositoInicial){    Validar(depositoInicial);
+public ContaBancaria(decimal depositoInicial)
+{
+    Validar(depositoInicial);
+
     this.SaldoAtual += depositoInicial;
-    }
+}
 
-
-private void Validar(decimal depositoInicial){
-if(depositoInicial &lt;
-    = 0)        throw new DepositoInicialInvalidoException();
-    }
+private void Validar(decimal depositoInicial)
+{
+    if (depositoInicial <= 0)
+        throw new DepositoInicialInvalidoException();
+}
 
 {% endhighlight %}
 É importante que a cada refatoring, cada mudança de código, executemos novamente os testes. Mesmo que achemos que a mudança é pouca e pequena, isso nos fará ter o hábito de sempre executar os testes, e no futuro faremos isso para mudanças mais drásticas e severas.Bom pessoal, nesta segunda parte espero ter mostrado o início do TDD utilizando C# + Visual Studio.Na próxima parte deste artigo criaremos os testes para depósitos e saques.
