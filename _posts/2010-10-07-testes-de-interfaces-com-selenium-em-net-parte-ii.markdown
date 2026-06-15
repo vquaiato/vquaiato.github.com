@@ -31,9 +31,21 @@ Fala galera, continuando a falar de testes automatizados de interface com Seleni
 
 ### O exemplo
 Neste primeiro exemplo estou trabalhando com uma "calculadora" em ASP.NET MVC.Criei uma view bem simples que pode ser vista na listagem abaixo:
-{% highlight csharp %}
-    <title>Calculadora</title></head><body>    <div>        # Calculadora
-        <%: Html.TextBox("numero1") %>        <%: Html.TextBox("numero2") %>        <input type="button" value="Calcular" id="calcular" />        <span id="resultado"></span>    </div></body>
+{% highlight html %}
+<html>
+<head>
+    <title>Calculadora</title>
+</head>
+<body>
+    <div>
+        <h1>Calculadora</h1>
+        <%: Html.TextBox("numero1") %>
+        <%: Html.TextBox("numero2") %>
+        <input type="button" value="Calcular" id="calcular" />
+        <span id="resultado"></span>
+    </div>
+</body>
+</html>
 {% endhighlight %}
 
 

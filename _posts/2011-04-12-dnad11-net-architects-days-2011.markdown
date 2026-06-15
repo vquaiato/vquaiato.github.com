@@ -20,7 +20,7 @@ tags:
 ---
 
 
-[![DNAD11 - .NET Architects Days 2011](http://viniciusquaiato.com/images_posts/site-300x176.png "DNAD11 - .NET Architects Days 2011")](http://viniciusquaiato.com/images_posts/site.png)
+[![DNAD11 - .NET Architects Days 2011](/images_posts/site-300x176.png "DNAD11 - .NET Architects Days 2011")](/images_posts/site.png)
 
 Fala galera!Quero compartilhar com vocês um pouco sobre o evento [DNAD11](http://dnad.dotnetarchitects.net/dnad/2011/).# O DNAD
 [DNAD](http://dnad.dotnetarchitects.net/dnad/2011/), uma abreviação de [.NET Architects Day](http://dnad.dotnetarchitects.net/dnad/2011/), é o evento anual da [comunidade .NET Architects](http://dotnetarchitects.net/). Eu faço parte do DNA(.NET Architects) há mais de um ano e assim como no ano passado estou participando da organização do evento este ano também.Diferentemente das edições anteriores(2009 e 2010) este ano o evento tem um foco totalmente em arquitetura e design de software tendo como uso de tecnologias e ferramentas apenas para dar <i>suporte</i> às decisões e práticas de arquitetura e design.O evento possui um foco único, sem igual no calendário técnico nacional.# O que vai ter no DNAD este ano?

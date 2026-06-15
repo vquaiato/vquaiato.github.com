@@ -29,7 +29,9 @@ tags:
 ---
 
 
-Além do lançamento da Enterprise Library 5.0 que [comentei aqui](http://viniciusquaiato.com/blog/enterprise-library-5-0-lancada/), também está disponível um documento (quase um livro) sobre as boas práticas para se trabalhar com os Application Blocks, ou seja, com cada conjunto de soluções presente na EntLib.[![Guia para Enterprise Library 5.0](http://viniciusquaiato.com/images_posts/DevGuide_PDC_Preview_CSharp_Edition_small-150x150.png "Guia para Enterprise Library 5.0")](http://viniciusquaiato.com/images_posts/DevGuide_PDC_Preview_CSharp_Edition_small.png)
+Além do lançamento da Enterprise Library 5.0 que [comentei aqui](http://viniciusquaiato.com/blog/enterprise-library-5-0-lancada/), também está disponível um documento (quase um livro) sobre as boas práticas para se trabalhar com os Application Blocks, ou seja, com cada conjunto de soluções presente na EntLib.
+
+[![Guia para Enterprise Library 5.0](/images_posts/DevGuide_PDC_Preview_CSharp_Edition_small-150x150.png "Guia para Enterprise Library 5.0")](/images_posts/DevGuide_PDC_Preview_CSharp_Edition_small.png)
 
 No momento é ainda um preview deste guia, já contando com 88 páginas, exemplos de código e explicações, disponibilizado pelo próprio pessoal do [Patterns & Practices](http://msdn.microsoft.com/en-us/practices/default.aspx).
 

@@ -20,11 +20,15 @@ tags:
 ---
 
 
-Fala galera, beleza?Dia 18 a Microsoft anunciou o Silverlight 4 beta, no [PDC09](http://microsoftpdc.com/). De fato existem muitas features novas nesta versão do [Silverlight ](http://silverlight.net/)e uma destas novas features é a captura de Webcam (todas as informações podem ser vistas [aqui](http://silverlight.net/getstarted/silverlight-4-beta/#tools)), e vamos realizar aqui um exemplo básico, baseado no vídeo do [Tim Heuer](http://timheuer.com/blog/) que pode ser visto [aqui](http://silverlight.net/learn/videos/all/access-web-camera-microphone/).Antes de começarmos vamos instalar as ferramentas necessárias:Visual Studio 2010 beta 2 -[ http://msdn.microsoft.com/en-us/vstudio/dd582936.aspx](http://msdn.microsoft.com/en-us/vstudio/dd582936.aspx)ouVisual Web Developer Express beta 2 - [http://go.microsoft.com/fwlink/?LinkID=167874](http://go.microsoft.com/fwlink/?LinkID=167874)Microsoft Expression Blend para .NET 4 - [http://go.microsoft.com/fwlink/?LinkId=169446](http://go.microsoft.com/fwlink/?LinkId=169446)Silverlight Beta Tools para Visual Studio 2010 - [http://go.microsoft.com/fwlink/?LinkID=177508](http://go.microsoft.com/fwlink/?LinkID=177508)Vamos lá pessoal, vamos começar.Primeiro vou abrir o Blend e então criar um novo projeto silverlight, como mostra a figura abaixo:[![Criando projeto Silverlight Blend 4](http://viniciusquaiato.com/images_posts/Criando-projeto-Silverlight-Blend-42.jpg "Criando projeto Silverlight Blend 4")](http://viniciusquaiato.com/images_posts/Criando-projeto-Silverlight-Blend-42.jpg)
+Fala galera, beleza?Dia 18 a Microsoft anunciou o Silverlight 4 beta, no [PDC09](http://microsoftpdc.com/). De fato existem muitas features novas nesta versão do [Silverlight ](http://silverlight.net/)e uma destas novas features é a captura de Webcam (todas as informações podem ser vistas [aqui](http://silverlight.net/getstarted/silverlight-4-beta/#tools)), e vamos realizar aqui um exemplo básico, baseado no vídeo do [Tim Heuer](http://timheuer.com/blog/) que pode ser visto [aqui](http://silverlight.net/learn/videos/all/access-web-camera-microphone/).Antes de começarmos vamos instalar as ferramentas necessárias:Visual Studio 2010 beta 2 -[ http://msdn.microsoft.com/en-us/vstudio/dd582936.aspx](http://msdn.microsoft.com/en-us/vstudio/dd582936.aspx)ouVisual Web Developer Express beta 2 - [http://go.microsoft.com/fwlink/?LinkID=167874](http://go.microsoft.com/fwlink/?LinkID=167874)Microsoft Expression Blend para .NET 4 - [http://go.microsoft.com/fwlink/?LinkId=169446](http://go.microsoft.com/fwlink/?LinkId=169446)Silverlight Beta Tools para Visual Studio 2010 - [http://go.microsoft.com/fwlink/?LinkID=177508](http://go.microsoft.com/fwlink/?LinkID=177508)Vamos lá pessoal, vamos começar.Primeiro vou abrir o Blend e então criar um novo projeto silverlight, como mostra a figura abaixo:
+
+[![Criando projeto Silverlight Blend 4](/images_posts/Criando-projeto-Silverlight-Blend-42.jpg "Criando projeto Silverlight Blend 4")](/images_posts/Criando-projeto-Silverlight-Blend-42.jpg)
 
 
 
-Agora vamos criar uma página bem simples, o resultado pode ser visto na imagem abaixo e logo em seguida o código XAML necessário:[![Resultado da pagina XAML](http://viniciusquaiato.com/images_posts/Resultado-da-pagina-XAML1.jpg "Resultado da pagina XAML")](http://viniciusquaiato.com/images_posts/Resultado-da-pagina-XAML1.jpg)
+Agora vamos criar uma página bem simples, o resultado pode ser visto na imagem abaixo e logo em seguida o código XAML necessário:
+
+[![Resultado da pagina XAML](/images_posts/Resultado-da-pagina-XAML1.jpg "Resultado da pagina XAML")](/images_posts/Resultado-da-pagina-XAML1.jpg)
 
 
 
@@ -32,7 +36,9 @@ Agora vamos criar uma página bem simples, o resultado pode ser visto na imagem 
 {% highlight csharp %}
 </button>
 {% endhighlight %}
-Agora podemos abrir o projeto silverlight no Visual Studio 2010 para que possamos editar o código, conforme mostra a figura abaixo:[![Abrir projeto Silverlight no Visual Studio](http://viniciusquaiato.com/images_posts/Abrir-projeto-Silverlight-no-Visual-Studio1.jpg "Abrir projeto Silverlight no Visual Studio")](http://viniciusquaiato.com/images_posts/Abrir-projeto-Silverlight-no-Visual-Studio1.jpg)
+Agora podemos abrir o projeto silverlight no Visual Studio 2010 para que possamos editar o código, conforme mostra a figura abaixo:
+
+[![Abrir projeto Silverlight no Visual Studio](/images_posts/Abrir-projeto-Silverlight-no-Visual-Studio1.jpg "Abrir projeto Silverlight no Visual Studio")](/images_posts/Abrir-projeto-Silverlight-no-Visual-Studio1.jpg)
 
 Agora vamos adicionar o código necessário para que nossa webcam seja capturada. Vamos abrir o arquivo MainPage.xaml.cs e então criar o seguinte código:
 {% highlight csharp %}
@@ -79,11 +85,13 @@ void btnStart_Click(object sender, RoutedEventArgs e){    Initialize();
 
 
 {% endhighlight %}
-E podemos ver o resultado nas imagens abaixo:[![Silverlight pedindo permissao para usar webcam](http://viniciusquaiato.com/images_posts/Silverlight-pedindo-permissao-para-usar-wecam1.jpg "Silverlight pedindo permissao para usar webcam")](http://viniciusquaiato.com/images_posts/Silverlight-pedindo-permissao-para-usar-wecam1.jpg)
+E podemos ver o resultado nas imagens abaixo:
+
+[![Silverlight pedindo permissao para usar webcam](/images_posts/Silverlight-pedindo-permissao-para-usar-wecam1.jpg "Silverlight pedindo permissao para usar webcam")](/images_posts/Silverlight-pedindo-permissao-para-usar-wecam1.jpg)
 
 
 
-[![Resultado Webcam com silverlight 4](http://viniciusquaiato.com/images_posts/Resultado-Webcam-com-silverlight-41.jpg "Resultado Webcam com silverlight 4")](http://viniciusquaiato.com/images_posts/Resultado-Webcam-com-silverlight-41.jpg)
+[![Resultado Webcam com silverlight 4](/images_posts/Resultado-Webcam-com-silverlight-41.jpg "Resultado Webcam com silverlight 4")](/images_posts/Resultado-Webcam-com-silverlight-41.jpg)
 
 É isso aê pessoal, qualquer dúvida é só entrar em contato.Em breve postarei mais informações sobre a nova versão do silverlight.
 

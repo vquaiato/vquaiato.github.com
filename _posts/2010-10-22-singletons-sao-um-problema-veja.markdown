@@ -26,7 +26,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/singletons-evil.jpg "singletons are evil")](http://viniciusquaiato.com/images_posts/singletons-evil.jpg)
+[![](/images_posts/singletons-evil.jpg "singletons are evil")](/images_posts/singletons-evil.jpg)
 
 Semana passada ocorreu uma discussão até que acalorada sobre Singletons no grupo .NET Architects ([veja aqui a thread](http://groups.google.com/group/dotnetarchitects/browse_thread/thread/379192a5e97b6597)). E [aqui temos um post](http://blog.caelum.com.br/2006/08/08/singletons-e-static-perigo-a-vista/) sobre isso no blog da Caelum também.Foram levantados lá alguns pontos justificando a afirmação: "Singletons são um problema!", e eu concordo com isso. A idéia que eu tenho é que o [padrão Singleton](http://pt.wikipedia.org/wiki/Singleton) traz consigo, de maneira inerente, alguns design issues, ou seja, alguns problemas e pontos de atenção no design do seu software. Vamos analisar um pouco estes pontos.
 

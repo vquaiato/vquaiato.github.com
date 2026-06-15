@@ -35,7 +35,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/computer-monkey-210.jpg "computer-monkey-210")](http://viniciusquaiato.com/images_posts/computer-monkey-210.jpg)
+[![](/images_posts/computer-monkey-210.jpg "computer-monkey-210")](/images_posts/computer-monkey-210.jpg)
 
 Testar software é importante - fato! Existem algumas maneiras de testar software. Se podemos automatizar algum tipo de teste isso quer dizer que teremos algum tipo de economia, seja em tempo, dinheiro ou mão de obra (que também significa dinheiro). Pagar um testador não é barato, e a quantidade de testes que ele pode executar é BEM inferior a uma quantidade de testes automatizados a serem executados, devemos então empregar bem este testador e não fazê-lo testar o que pode ser automtizado.Testes de interface gráfica podem ser automatizados, isso significa que tarefas "simples" na interface gráfica de nossas aplicações podem e devem ser automatizadas.
 
@@ -54,14 +54,18 @@ Esta é uma ferramenta Java que precisamos iniciar. Basicamente o Selenium RC (a
 ### Instalando Selenium IDE
 
 
-Para este pequeno exemplo utilizarei o google.com mesmo. [Baixe o Selenium IDE aqui](http://release.seleniumhq.org/selenium-ide/1.0.7/selenium-ide-1.0.7.xpi).Instale o Selenium IDE como plugin do Firefox. Se não souber como fazer, apenas peça para abrir o arquivo .xpi com o Firefox e pronto, ele instalará.Feito isso, o IDE já deve estar lá: [![Selenium IDE instalado](http://viniciusquaiato.com/images_posts/Selenium-IDE-instalado-249x300.png "Selenium IDE instalado")](http://viniciusquaiato.com/images_posts/Selenium-IDE-instalado.png)
+Para este pequeno exemplo utilizarei o google.com mesmo. [Baixe o Selenium IDE aqui](http://release.seleniumhq.org/selenium-ide/1.0.7/selenium-ide-1.0.7.xpi).Instale o Selenium IDE como plugin do Firefox. Se não souber como fazer, apenas peça para abrir o arquivo .xpi com o Firefox e pronto, ele instalará.Feito isso, o IDE já deve estar lá:
+
+[![Selenium IDE instalado](/images_posts/Selenium-IDE-instalado-249x300.png "Selenium IDE instalado")](/images_posts/Selenium-IDE-instalado.png)
 
 
 
 ### Instalando Selenium RC
 
 
-O Selenium RC é na verdade um conjunto de bibliotecas que você utiliza com sua linguagem de programação preferida. No caso do .NET é um conjunto de Dlls. Além disso há um programa Java que é o Selenium Server, sem o qual o Selenium RC não funciona!Faça o [download do Selenium RC aqui](http://selenium.googlecode.com/files/selenium-remote-control-1.0.3.zip) e descompacte o arquivo .zip para um local de sua preferência.[![Selenium RC e Server](http://viniciusquaiato.com/images_posts/Selenium-RC-300x221.png "Selenium RC e Server")](http://viniciusquaiato.com/images_posts/Selenium-RC.png)
+O Selenium RC é na verdade um conjunto de bibliotecas que você utiliza com sua linguagem de programação preferida. No caso do .NET é um conjunto de Dlls. Além disso há um programa Java que é o Selenium Server, sem o qual o Selenium RC não funciona!Faça o [download do Selenium RC aqui](http://selenium.googlecode.com/files/selenium-remote-control-1.0.3.zip) e descompacte o arquivo .zip para um local de sua preferência.
+
+[![Selenium RC e Server](/images_posts/Selenium-RC-300x221.png "Selenium RC e Server")](/images_posts/Selenium-RC.png)
 
 
 
@@ -69,7 +73,9 @@ Para que possamos executar o Selenium Server precisamos do JDK instalado. Caso v
 {% highlight csharp %}
 java -jar LOCAL_DOWNLOAD_SELENIUM\selenium-server1.versao\selenium-server.jar
 {% endhighlight %}
-Você deve obter uma tela parecida com esta:[![Selenium server running](http://viniciusquaiato.com/images_posts/Selenium-server-running-300x83.png "Selenium server running")](http://viniciusquaiato.com/images_posts/Selenium-server-running.png)
+Você deve obter uma tela parecida com esta:
+
+[![Selenium server running](/images_posts/Selenium-server-running-300x83.png "Selenium server running")](/images_posts/Selenium-server-running.png)
 
 Para nos auxiliar com esta última etapa, vamos criar um arquivo .bat que fará o start do Selenium Server de forma mais automatizada. Crie um arquivo no notepad com o seguinte conteúdo e salve como selenium-server.bat:
 {% highlight csharp %}

@@ -35,7 +35,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/MonsterBook.jpg "MonsterBook")](http://viniciusquaiato.com/images_posts/MonsterBook.jpg)
+[![](/images_posts/MonsterBook.jpg "MonsterBook")](/images_posts/MonsterBook.jpg)
 
 Código é código, seja ele código de produção, aquele que implementa o negócio a qual o software se propõe a atender, ou o código de testes. Tudo isso faz parte do software, e desta maneira deve ser tratado com carinho igual.Clareza no código, legibilidade, flexibilidade não devem ser considerados apenas em código de produção, devemos considerar com muito cuidado em nossos testes também. Testes são código executável, ou melhor, são documentações e especificações executáveis, sendo assim precisamos que eles sejam claros e simples, fácil de ler, entender e modificar. Deve ser um livro fácil de ler e entender.
 
@@ -75,31 +75,44 @@ var bola = new Produto("Bola");
 Veja que o código fica mais fluido e legível. Achei bastante interessante.Outra detalhe bacana é o trabalho com coleções, como pode ser visto no exemplo abaixo:
 {% highlight csharp %}
 [TestMethod]
-public void Os5_primeiros_impares_devem_ser_1_3_5_7_9(){
-var impares = ObterImpares();
-    impares.Should()        .Have        .SameSequenceAs(new List<int> { 1, 3, 5, 7, 9 }
-);
-    }
+public void Os5_primeiros_impares_devem_ser_1_3_5_7_9() {
+    var impares = ObterImpares();
+    impares.Should()
+        .Have
+        .SameSequenceAs(new List<int> { 1, 3, 5, 7, 9 });
+}
+
 [TestMethod]
-public void Os5_primeiros_impares_nao_devem_ser_3_5_7_9_11(){
-var impares = ObterImpares();
-    impares.Should()        .Not        .Have        .SameSequenceAs(new List<int> { 3, 5, 7, 9, 11 }
-);
-    }
+public void Os5_primeiros_impares_nao_devem_ser_3_5_7_9_11() {
+    var impares = ObterImpares();
+    impares.Should()
+        .Not
+        .Have
+        .SameSequenceAs(new List<int> { 3, 5, 7, 9, 11 });
+}
+
 [TestMethod]
-public void Os5_primeiros_primos_nao_devem_ser_1_3_5_7_9(){
-var primos = ObterPrimos();
-    primos.Should()        .Not        .Have        .SameSequenceAs(ObterImpares());
-    }
-</int></int>
+public void Os5_primeiros_primos_nao_devem_ser_1_3_5_7_9() {
+    var primos = ObterPrimos();
+    primos.Should()
+        .Not
+        .Have
+        .SameSequenceAs(ObterImpares());
+}
 {% endhighlight %}
 Vejam como é simples e interessante trabalhar com coleções. Verificar os valores que devem ou não estar presentes em uma coleção, etc.Outro exemplo de trabalho com coleções pode ser visto abaixo, onde verificamos que um valor deve estar presente e outro não:
 {% highlight csharp %}
 [TestMethod]
-public void Divisiveis_por_3_impares_menores_que_15(){
-var multiplos = ObterDivisiveisPor3ImparesMenoresQue15();
-    multiplos.Should()        .Contain(3)        .And        .Contain(9)        .And        .Not        .Contain(6);
-    }
+public void Divisiveis_por_3_impares_menores_que_15() {
+    var multiplos = ObterDivisiveisPor3ImparesMenoresQue15();
+    multiplos.Should()
+        .Contain(3)
+        .And
+        .Contain(9)
+        .And
+        .Not
+        .Contain(6);
+}
 
 {% endhighlight %}
 Bastante interessante não? Podemos dizer "Essa coleção deve conter 3 e deve conter 9 e não deve conter 6". Isso fica bastante legível hein.É isso galera. A dica desta biblioteca me foi passada pelo Juan Lopes ([@juanplopes](http://twitter.com/juanplopes)).[Baixe a solution completa aqui](http://viniciusquaiato.com/files/codesamples/TDD/TDDWithSharpTestsEx.zip).

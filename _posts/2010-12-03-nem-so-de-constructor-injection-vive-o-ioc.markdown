@@ -23,7 +23,7 @@ tags:
 ---
 
 
-[![Inversion of Control](http://viniciusquaiato.com/images_posts/Tony-Hawk_Looping-150x150.jpg "Inversion of Control")](http://viniciusquaiato.com/images_posts/Tony-Hawk_Looping.jpg)
+[![Inversion of Control](/images_posts/Tony-Hawk_Looping-150x150.jpg "Inversion of Control")](/images_posts/Tony-Hawk_Looping.jpg)
 
 Esta semana começou uma [thread no .NET Architects](http://groups.google.com/group/dotnetarchitects/browse_thread/thread/22cbe4cf05c2ad46#) a respeito de MEF. Não sei bem como mas a discussão caiu em "Service Locator é ruim!" beirando a algo como "Service Locator é a razão de toda a fome mundial!".Sempre ouvimos falar sobre "ter cuidado pois cada caso é um caso" ou "não há verdade absoluta".As pessoas falam também em "the best tool for the job". Mas quantos experimentam mais do que um martelo para usar com parafuso? Quantos experimentam e se perguntam os "porquês" por detrás de algumas afirmações e opiniões?Foi dito por lá:<blockquote>Service Locator fere a IoC e fere SoC.</blockquote>Talvez esse post o ofenda de alguma maneira. Fira seus princípios e suas crenças. Então se quiser pare por aqui.
 

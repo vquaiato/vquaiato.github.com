@@ -20,45 +20,61 @@ Fala galera, não sei se todos acompanharam mas a [NuGet Gallery](http://nuget.o
 ## NuGet Gallery - nuget.org
 
 
-[![NuGet Gallery home](http://viniciusquaiato.com/images_posts/NuGet-Gallery-home-300x223.png "NuGet Gallery home")](http://viniciusquaiato.com/images_posts/NuGet-Gallery-home.png)
+[![NuGet Gallery home](/images_posts/NuGet-Gallery-home-300x223.png "NuGet Gallery home")](/images_posts/NuGet-Gallery-home.png)
 
 
 
-No site é possível ver todos os pacotes disponíveis e realizar uma pesquisa dentre eles:[![NuGet Gallery listagem de pacotes](http://viniciusquaiato.com/images_posts/Listagem-pacotes-300x223.png "NuGet Gallery listagem de pacotes")](http://viniciusquaiato.com/images_posts/Listagem-pacotes.png)
+No site é possível ver todos os pacotes disponíveis e realizar uma pesquisa dentre eles:
+
+[![NuGet Gallery listagem de pacotes](/images_posts/Listagem-pacotes-300x223.png "NuGet Gallery listagem de pacotes")](/images_posts/Listagem-pacotes.png)
 
 
 
 ## Cadastro NuGet Gallery
 
 
-Desta forma a contribuição com pacotes para o [NuGet](http://nuget.codeplex.com) ficou muito mais simples.Para enviar um pacote é preciso realizar um cadastro no portal:[![NuGet Gallery registro](http://viniciusquaiato.com/images_posts/NuGet-Gallery-registro-300x223.png "NuGet Gallery registro")](http://viniciusquaiato.com/images_posts/NuGet-Gallery-registro.png)
+Desta forma a contribuição com pacotes para o [NuGet](http://nuget.codeplex.com) ficou muito mais simples.Para enviar um pacote é preciso realizar um cadastro no portal:
+
+[![NuGet Gallery registro](/images_posts/NuGet-Gallery-registro-300x223.png "NuGet Gallery registro")](/images_posts/NuGet-Gallery-registro.png)
 
 
 
-Você receberá um email de confirmação.**Atenção!** Apenas realizar o cadastro não é suficiente! Você precisará responder o email de confirmação dizendo qual ou quais projetos você quer submeter para o NuGet Gallery, veja abaixo:[![Verificacao Email NuGet Gallery](http://viniciusquaiato.com/images_posts/Verificacao-Email-300x166.png "Verificacao Email NuGet Gallery")](http://viniciusquaiato.com/images_posts/Verificacao-Email.png)
+Você receberá um email de confirmação.**Atenção!** Apenas realizar o cadastro não é suficiente! Você precisará responder o email de confirmação dizendo qual ou quais projetos você quer submeter para o NuGet Gallery, veja abaixo:
+
+[![Verificacao Email NuGet Gallery](/images_posts/Verificacao-Email-300x166.png "Verificacao Email NuGet Gallery")](/images_posts/Verificacao-Email.png)
 
 Como a própria mensagem diz, você só precisa de um login se for submeter um pacote, caso contrário pode usar a galeria sem um.
 
 ## Contribuindo NuGet Gallery
 
 
-Após termos sido aprovados e nosso login liberado podemos acessar a aba contribute sem problemas.[![NuGet Gallery Contribute](http://viniciusquaiato.com/images_posts/NuGet-Gallery-Contribute-300x208.png "NuGet Gallery Contribute")](http://viniciusquaiato.com/images_posts/NuGet-Gallery-Contribute.png)
+Após termos sido aprovados e nosso login liberado podemos acessar a aba contribute sem problemas.
+
+[![NuGet Gallery Contribute](/images_posts/NuGet-Gallery-Contribute-300x208.png "NuGet Gallery Contribute")](/images_posts/NuGet-Gallery-Contribute.png)
 
 
 
-Aqui podemo enviar um novo pacote, gerenciar nossos pacotes ou ainda reservar um nome para um pacote futuro.Quando vamos enviar um pacote(escreverei um próximo post mostrando como criar pacotes NuGet) podemos escolher um pacote para upload ou informar um url para um pacote que esteja na web:[![NuGet Gallery enviando pacote](http://viniciusquaiato.com/images_posts/NuGet-Gallery-enviando-pacote-300x208.png "NuGet Gallery enviando pacote")](http://viniciusquaiato.com/images_posts/NuGet-Gallery-enviando-pacote.png)
+Aqui podemo enviar um novo pacote, gerenciar nossos pacotes ou ainda reservar um nome para um pacote futuro.Quando vamos enviar um pacote(escreverei um próximo post mostrando como criar pacotes NuGet) podemos escolher um pacote para upload ou informar um url para um pacote que esteja na web:
+
+[![NuGet Gallery enviando pacote](/images_posts/NuGet-Gallery-enviando-pacote-300x208.png "NuGet Gallery enviando pacote")](/images_posts/NuGet-Gallery-enviando-pacote.png)
 
 
 
-Após enviar um arquivo do tipo .nupkg(que veremos em um próximo post) uma tela para edição dos detalhes do pacote é exibida.[![NuGet Gallery editando detalhes do pacote enviado](http://viniciusquaiato.com/images_posts/NuGet-Gallery-editando-detalhes-do-pacote-enviado-300x208.png "NuGet Gallery editando detalhes do pacote enviado")](http://viniciusquaiato.com/images_posts/NuGet-Gallery-editando-detalhes-do-pacote-enviado.png)
+Após enviar um arquivo do tipo .nupkg(que veremos em um próximo post) uma tela para edição dos detalhes do pacote é exibida.
+
+[![NuGet Gallery editando detalhes do pacote enviado](/images_posts/NuGet-Gallery-editando-detalhes-do-pacote-enviado-300x208.png "NuGet Gallery editando detalhes do pacote enviado")](/images_posts/NuGet-Gallery-editando-detalhes-do-pacote-enviado.png)
 
 
 
-O passo final é selecionar uma imagem, uma espécie de ícone, para o pacote. Após este último passo em algum tempo o pacote deve estar disponível na galeria.[![NuGet Gallery escolhendo imagem para o pacote](http://viniciusquaiato.com/images_posts/NuGet-Gallery-escolhendo-imagem-para-o-pacote-300x208.png "NuGet Gallery escolhendo imagem para o pacote")](http://viniciusquaiato.com/images_posts/NuGet-Gallery-escolhendo-imagem-para-o-pacote.png)
+O passo final é selecionar uma imagem, uma espécie de ícone, para o pacote. Após este último passo em algum tempo o pacote deve estar disponível na galeria.
+
+[![NuGet Gallery escolhendo imagem para o pacote](/images_posts/NuGet-Gallery-escolhendo-imagem-para-o-pacote-300x208.png "NuGet Gallery escolhendo imagem para o pacote")](/images_posts/NuGet-Gallery-escolhendo-imagem-para-o-pacote.png)
 
 
 
-Se fizermos a pesquisa na galeria, poderemos ver nosso pacote:[![Pacote aparecendo na NuGet Gallery](http://viniciusquaiato.com/images_posts/Pacote-aparecendo-na-NuGet-Gallery-300x208.png "Pacote aparecendo na NuGet Gallery")](http://viniciusquaiato.com/images_posts/Pacote-aparecendo-na-NuGet-Gallery.png)
+Se fizermos a pesquisa na galeria, poderemos ver nosso pacote:
+
+[![Pacote aparecendo na NuGet Gallery](/images_posts/Pacote-aparecendo-na-NuGet-Gallery-300x208.png "Pacote aparecendo na NuGet Gallery")](/images_posts/Pacote-aparecendo-na-NuGet-Gallery.png)
 
 
 

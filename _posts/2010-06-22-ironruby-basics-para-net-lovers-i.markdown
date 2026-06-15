@@ -20,7 +20,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/ruby.png "ruby")](http://viniciusquaiato.com/images_posts/ruby.png)
+[![](/images_posts/ruby.png "ruby")](/images_posts/ruby.png)
 
 Há algum tempo decidi deixar o preconceito de lado e resolvi me aventurar no mundo Ruby, principalmente motivado pelo [IronRuby](http://ironruby.codeplex.com).Eu sou apaixonado por C#, e não nego isso. Acho a sintaxe atraente, ele é elegante, tem um quê de beleza. No entanto qualquer código Ruby que você veja é também muito elegante, bonito e ainda mais: é sucinto!Minha intenção aqui não é comparar o C# com o Ruby, não farei isso, mas mostrarei como fazer algumas coisas que frequentemente utilizamos em C# mas no [Ruby](http://ruby-br.org/) /[IronRuby](http://viniciusquaiato.com/blog/category/ironruby/).Não abordarei tudo de uma só vez, pois seria muito extenso. Vamos lá.**Para executar estes códigos, veja este post: [aqui](http://viniciusquaiato.com/blog/ironruby-rodando-ruby-dentro-do-net/)**
 

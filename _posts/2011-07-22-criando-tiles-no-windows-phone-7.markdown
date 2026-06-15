@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/Tile-criado-no-Windows-Phone-71-165x300.png "Tile criado no Windows Phone 7")](http://viniciusquaiato.com/images_posts/Tile-criado-no-Windows-Phone-71.png)
+[![](/images_posts/Tile-criado-no-Windows-Phone-71-165x300.png "Tile criado no Windows Phone 7")](/images_posts/Tile-criado-no-Windows-Phone-71.png)
 
 Fala galera, beleza? Uma das coisas bacanas do [Windows Phone 7 é a idéia de "Live Tiles"](http://www.microsoft.com/windowsphone/en-gb/features/default.aspx#start-screen-live-tiles) que nada mais são do que informações sobre nossas apps na home do aparelho. O conceito de live/vivo vem da idéia de que podemos manter os Tiles atualizados, exibindo informações, mesmo se nossa app estiver fechada. Cool hã?(se você ainda não sabe nada do [Windows Phone 7 leia estes posts](http://viniciusquaiato.com/blog/category/windows-phone-7/), e [visite esta página no MSDN](http://msdn.microsoft.com/en-us/library/hh202948(v=VS.92).aspx))
 
@@ -27,35 +27,47 @@ Primeiro vamos criar uma imagem para o nosso tile. As imagens para [tiles devem 
 ### Criando Tiles via C#
 
 
-Agora vamos criar uma app para Windows Phone 7 no Visual Studio.Primeiro adicione sua imagem ao projeto e marque suas propriedades como abaixo:[![Configurando background tile no projeto WP7](http://viniciusquaiato.com/images_posts/Configurando-background-tile-no-projeto-300x264.png "Configurando background tile no projeto WP7")](http://viniciusquaiato.com/images_posts/Configurando-background-tile-no-projeto.png)
+Agora vamos criar uma app para Windows Phone 7 no Visual Studio.Primeiro adicione sua imagem ao projeto e marque suas propriedades como abaixo:
+
+[![Configurando background tile no projeto WP7](/images_posts/Configurando-background-tile-no-projeto-300x264.png "Configurando background tile no projeto WP7")](/images_posts/Configurando-background-tile-no-projeto.png)
 
 Feito isso só nos resta criar o código para configurar nosso tile. Insira o código abaixo no construtor da sua MainPage por exemplo:
 {% highlight csharp %}
 
 public void CreateApplicationTile() {
-var meuTile= ShellTile.ActiveTiles.First();
-if(meuTile!= null)    {
-var standardTile = new StandardTileData                                {                                    Title = "Título Tile",                                    BackgroundImage = new Uri("arroba.png", UriKind.Relative),                                    Count = 7        }
-;
-    meuTile.Update(standardTile);
+    var meuTile = ShellTile.ActiveTiles.First();
+    if(meuTile != null) {
+        var standardTile = new StandardTileData {
+            Title = "Título Tile",
+            BackgroundImage = new Uri("arroba.png", UriKind.Relative),
+            Count = 7
+        };
+
+        meuTile.Update(standardTile);
     }
 }
 
 
 
 {% endhighlight %}
-Explicando: na **_linha 2_** obtemos um objeto do tipo [ShellTile](http://msdn.microsoft.com/en-us/library/microsoft.phone.shell.shelltile_members(v=VS.92).aspx). Sempre existirá um tile para nossa aplicação, por isso podemos pegar o first neste caso.Na **_linha 5_** criamos um objeto do tipo [StandardTileData](http://msdn.microsoft.com/en-us/library/microsoft.phone.shell.standardtiledata_members(v=VS.92).aspx) que é responsável por armazenar as informações de um Tile, ou seja é o ViewModel do tile.Neste caso estamos configurando 3 propriedades do nosso tile: Title, BackgroundImage e Count.[![Propriedades de um tile no Windows Phone 7](http://viniciusquaiato.com/images_posts/Propriedades-de-um-tile-no-Windows-Phone-7.png "Propriedades de um tile no Windows Phone 7")](http://viniciusquaiato.com/images_posts/Propriedades-de-um-tile-no-Windows-Phone-7.png)
+Explicando: na **_linha 2_** obtemos um objeto do tipo [ShellTile](http://msdn.microsoft.com/en-us/library/microsoft.phone.shell.shelltile_members(v=VS.92).aspx). Sempre existirá um tile para nossa aplicação, por isso podemos pegar o first neste caso.Na **_linha 5_** criamos um objeto do tipo [StandardTileData](http://msdn.microsoft.com/en-us/library/microsoft.phone.shell.standardtiledata_members(v=VS.92).aspx) que é responsável por armazenar as informações de um Tile, ou seja é o ViewModel do tile.Neste caso estamos configurando 3 propriedades do nosso tile: Title, BackgroundImage e Count.
+
+[![Propriedades de um tile no Windows Phone 7](/images_posts/Propriedades-de-um-tile-no-Windows-Phone-7.png "Propriedades de um tile no Windows Phone 7")](/images_posts/Propriedades-de-um-tile-no-Windows-Phone-7.png)
 
 Se sua aplicação não faz uso de informações como Count basta deixar seu valor como 0 e então esta informação não será exibida.
 
 ### Pin to Start
 
 
-Como nós não somos intrusos, o tile está definido mas falta fixá-lo na home do nosso device. Para fazer isso basta pressionarmos o ícone da nossa app no Windows Phone e escolher a opção "pin to start":[![Pin tile do start page Windows Phone 7](http://viniciusquaiato.com/images_posts/Pin-tile-do-start-page-Windows-Phone-7-165x300.png "Pin tile do start page Windows Phone 7")](http://viniciusquaiato.com/images_posts/Pin-tile-do-start-page-Windows-Phone-7.png)
+Como nós não somos intrusos, o tile está definido mas falta fixá-lo na home do nosso device. Para fazer isso basta pressionarmos o ícone da nossa app no Windows Phone e escolher a opção "pin to start":
+
+[![Pin tile do start page Windows Phone 7](/images_posts/Pin-tile-do-start-page-Windows-Phone-7-165x300.png "Pin tile do start page Windows Phone 7")](/images_posts/Pin-tile-do-start-page-Windows-Phone-7.png)
 
 
 
-E lá está nosso tile criado e na start page do Windows Phone 7:[![Tile criado no Windows Phone 7](http://viniciusquaiato.com/images_posts/Tile-criado-no-Windows-Phone-7.png "Tile criado no Windows Phone 7")](http://viniciusquaiato.com/images_posts/Tile-criado-no-Windows-Phone-7.png)
+E lá está nosso tile criado e na start page do Windows Phone 7:
+
+[![Tile criado no Windows Phone 7](/images_posts/Tile-criado-no-Windows-Phone-7.png "Tile criado no Windows Phone 7")](/images_posts/Tile-criado-no-Windows-Phone-7.png)
 
 
 

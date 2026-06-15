@@ -26,7 +26,7 @@ tags:
 ---
 
 
-[![REPL Feedback](http://viniciusquaiato.com/images_posts/feedback_repl-e1286637912523.png "feedback_repl")](http://viniciusquaiato.com/images_posts/feedback_repl-e1286637912523.png)
+[![REPL Feedback](/images_posts/feedback_repl-e1286637912523.png "feedback_repl")](/images_posts/feedback_repl-e1286637912523.png)
 
 Uma das coisas que me fascinaram logo no VB6 foi o Immediate. Foi bem legal descobrir que poderia executar alguns comandos, criar e inspecionar valores, executar operações, etc, em uma janela de comando.No .NET isso continuou, e temos o Immediate Windows no Visual Studio. Uma das coisas que mais me frustraram foi a incapacidade de utilizar o Immediate sem estar em debug de uma aplicação(acho que hoje isso já é possível). Ainda assim o Immediate possui algumas limitações, não avalia query expression por exemplo:
 {% highlight csharp %}
@@ -43,30 +43,42 @@ Para utilizarmos o CSharpREPL precisamos instalar o Mono. Faça o [download do M
 ### Abrindo o Console Mono
 
 
-Execute então o console do Mono:[![Mono-Console CSharpREPL](http://viniciusquaiato.com/images_posts/Mono-Console-259x300.png "Mono-Console CSharpREPL")](http://viniciusquaiato.com/images_posts/Mono-Console.png)
+Execute então o console do Mono:
+
+[![Mono-Console CSharpREPL](/images_posts/Mono-Console-259x300.png "Mono-Console CSharpREPL")](/images_posts/Mono-Console.png)
 
 
 
-A seguinte tela será exibida:[![Mono CSharpREPL](http://viniciusquaiato.com/images_posts/CSharpREPL-300x173.png "Mono CSharpREPL")](http://viniciusquaiato.com/images_posts/CSharpREPL.png)
+A seguinte tela será exibida:
+
+[![Mono CSharpREPL](/images_posts/CSharpREPL-300x173.png "Mono CSharpREPL")](/images_posts/CSharpREPL.png)
 
 
 
-Digite então "csharp", e o REPL será aberto:[![Executando CSharpREPL](http://viniciusquaiato.com/images_posts/Executando-CSharpREPL-300x173.png "Executando CSharpREPL")](http://viniciusquaiato.com/images_posts/Executando-CSharpREPL.png)
+Digite então "csharp", e o REPL será aberto:
+
+[![Executando CSharpREPL](/images_posts/Executando-CSharpREPL-300x173.png "Executando CSharpREPL")](/images_posts/Executando-CSharpREPL.png)
 
 
 
 ### Executando comando C# no REPL
 
 
-Agora podemos executar comando C# diretamente no console.Executando Linq no REPL do C#:[![Linq no CSharpREPL](http://viniciusquaiato.com/images_posts/pares-300x178.png "Linq no CSharpREPL")](http://viniciusquaiato.com/images_posts/pares.png)
+Agora podemos executar comando C# diretamente no console.Executando Linq no REPL do C#:
+
+[![Linq no CSharpREPL](/images_posts/pares-300x178.png "Linq no CSharpREPL")](/images_posts/pares.png)
 
 
 
-Usando variáveis no REPL C#:[![Variáveis no CSharpREPL](http://viniciusquaiato.com/images_posts/variavel-300x178.png "Variáveis no CSharpREPL")](http://viniciusquaiato.com/images_posts/variavel.png)
+Usando variáveis no REPL C#:
+
+[![Variáveis no CSharpREPL](/images_posts/variavel-300x178.png "Variáveis no CSharpREPL")](/images_posts/variavel.png)
 
 
 
-Executando operações com System.IO no REPL C#:[![DirectoryGetFiles no CSharpREPL](http://viniciusquaiato.com/images_posts/DirectoryGetFiles-300x86.png "DirectoryGetFiles no CSharpREPL")](http://viniciusquaiato.com/images_posts/DirectoryGetFiles.png)
+Executando operações com System.IO no REPL C#:
+
+[![DirectoryGetFiles no CSharpREPL](/images_posts/DirectoryGetFiles-300x86.png "DirectoryGetFiles no CSharpREPL")](/images_posts/DirectoryGetFiles.png)
 
 
 

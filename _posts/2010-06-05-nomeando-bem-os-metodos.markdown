@@ -27,13 +27,19 @@ Continuando a falar sobre código claro, legível e compreensível, falarei um p
 Vejamos o seguinte exemplo:
 {% highlight csharp %}
 
-public bool Permite(int idEmp, string caminho){    //faz alguma coisa}
+public bool Permite(int idEmp, string caminho)
+{
+    //faz alguma coisa
+}
 
 {% endhighlight %}
 Ok! Tudo que eu consigo saber é que este método retorna um booleano. O que ele "permite"? E os parâmetros? Se ao menos isso estivesse bem escrito, facilitaria em algo.E se o método estivesse escrito assim:
 {% highlight csharp %}
 
-public bool VerificaEmpresaAcessaPasta(int idEmpresa, string caminhoPasta){    //faz alguma coisa}
+public bool VerificaEmpresaAcessaPasta(int idEmpresa, string caminhoPasta)
+{
+    //faz alguma coisa
+}
 
 {% endhighlight %}
 Poxa, muito mais claro! Agora o método me diz tudo que eu preciso saber. Sim, o nome ficou um pouco mais extenso, mas qual o problema disso? Nenhum!
@@ -42,15 +48,25 @@ Poxa, muito mais claro! Agora o método me diz tudo que eu preciso saber. Sim, o
 É muito comum criarmos um método simples. Que recebe ali seu parametrozinho, e faz seu trabalho. No entanto com o passar do tempo, qualquer necessidade que surge e <i>parece</i> estar relacionada com o método, vamos jogando parâmetros nele. Resultado: bagunça, falta de clareza, falta de coesão.Nasce assim>
 {% highlight csharp %}
 
-public object[] FiltraEmpresa(int id){    //traz a empresa por id}
+public object[] FiltraEmpresa(int id)
+{
+    //traz a empresa por id
+}
 
 {% endhighlight %}
 E morre assim:
 {% highlight csharp %}
 
-public object[] FiltraEmpresa(int? id, string nome, string cnpj, string uf, string cidade, bool ativa){
-if(id.HasValue)        //faz algo com id
-if(!string.IsNullOrWhiteSpace(nome))        //faz algo com nome    //etc etc}
+public object[] FiltraEmpresa(int? id, string nome, string cnpj, string uf, string cidade, bool ativa)
+{
+    if(id.HasValue)
+        //faz algo com id
+
+    if(!string.IsNullOrWhiteSpace(nome))
+        //faz algo com nome
+
+    //etc etc
+}
 
 {% endhighlight %}
 Completamente bagunçado!Podemos tornar as coisas mais claras assim:

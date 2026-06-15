@@ -20,7 +20,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/atrito-300x229.jpg "atrito")](http://viniciusquaiato.com/images_posts/atrito.jpg)
+[![](/images_posts/atrito-300x229.jpg "atrito")](/images_posts/atrito.jpg)
 
 Fala galera, beleza? Essa semana tive uma discussão no twitter com alguns amigos ([@porcelli](http://twitter.com/porcelli), [@felipero](http://twitter.com/felipero), [@scaphe](http://twitter.com/scaphe), [@elemarjr](http://twitter.com/elemarjr), [@lucabastos](http://twitter.com/lucabastos) e mais um monte) onde discutimos **_a necessidade de escrever código em inglês ou em português_**.Eu defendi **a escrita do código de negócio na linguagem do cliente**, ou seja, na linguagem do próprio negócio. E pretendo explicar algumas razões desta minha preferência.
 

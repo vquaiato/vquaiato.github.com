@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/IMG_0126-300x225.jpg "IMG_0126")](http://viniciusquaiato.com/images_posts/IMG_0126.jpg)
+[![](/images_posts/IMG_0126-300x225.jpg "IMG_0126")](/images_posts/IMG_0126.jpg)
 
 Faz um tempo que estou devendo este post. Há cerca de 2 meses eu saí do SDC da Stefanini após ser convidado pelo [Fábio Akita](http://akitaonrails.com.br) para iniciar um time de .NET na [Gonow Tecnologia](http://gonow.com.br).
 

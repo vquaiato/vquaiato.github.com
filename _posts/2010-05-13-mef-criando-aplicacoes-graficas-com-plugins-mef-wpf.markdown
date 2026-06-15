@@ -26,7 +26,9 @@ tags:
 ---
 
 
-Mais [MEF](http://viniciusquaiato.com/blog/mef-managed-extensibility-framework-no-net-4/) galera! O assunto é polêmico e controverso, mas antes de entrar no debate "MEF é um container de DI?" vou continuar mostrando o poder do mesmo.No [segundo post sobre o MEF](http://viniciusquaiato.com/blog/mef-criando-aplicacoes-plugaveis-no-net-4/) mostrei como criar um plugin simples para um logger, apenas código. Poderia ser uma regra de negócio, algo assim.Hoje vamos compor uma interface gráfica com o MEF. É isso mesmo, vamos lá.Criarei uma aplicação WPF com apenas uma janela. Essa aplicação contém 3 [StackPanel](http://msdn.microsoft.com/en-us/library/system.windows.controls.stackpanel.aspx). O primeiro deles contém controles criados dentro da aplicação, controles padrão.O segundo contém UserControls carregados através do MEF. E o terceiro contém um [TabControl](http://msdn.microsoft.com/en-us/library/system.windows.forms.tabcontrol.aspx) com algumas tabs criadas dentro da aplicação e outra inserida com o MEF.O projeto WPF é este abaixo:[![Wpf com MEF solution](http://viniciusquaiato.com/images_posts/wpf-solution.jpg "Wpf com MEF solution")](http://viniciusquaiato.com/images_posts/wpf-solution.jpg)
+Mais [MEF](http://viniciusquaiato.com/blog/mef-managed-extensibility-framework-no-net-4/) galera! O assunto é polêmico e controverso, mas antes de entrar no debate "MEF é um container de DI?" vou continuar mostrando o poder do mesmo.No [segundo post sobre o MEF](http://viniciusquaiato.com/blog/mef-criando-aplicacoes-plugaveis-no-net-4/) mostrei como criar um plugin simples para um logger, apenas código. Poderia ser uma regra de negócio, algo assim.Hoje vamos compor uma interface gráfica com o MEF. É isso mesmo, vamos lá.Criarei uma aplicação WPF com apenas uma janela. Essa aplicação contém 3 [StackPanel](http://msdn.microsoft.com/en-us/library/system.windows.controls.stackpanel.aspx). O primeiro deles contém controles criados dentro da aplicação, controles padrão.O segundo contém UserControls carregados através do MEF. E o terceiro contém um [TabControl](http://msdn.microsoft.com/en-us/library/system.windows.forms.tabcontrol.aspx) com algumas tabs criadas dentro da aplicação e outra inserida com o MEF.O projeto WPF é este abaixo:
+
+[![Wpf com MEF solution](/images_posts/wpf-solution.jpg "Wpf com MEF solution")](/images_posts/wpf-solution.jpg)
 
 
 
@@ -34,15 +36,21 @@ O código da nossa janela segue abaixo:
 {% highlight csharp %}
 </tabitem>            </tabcontrol>        </stackpanel>
 {% endhighlight %}
-Não há nenhum mistério no código acima, e o resultado dele pode ser visto abaixo:[![Wpf com MEF window design](http://viniciusquaiato.com/images_posts/wpf-solution-design-300x295.jpg "Wpf com MEF window design")](http://viniciusquaiato.com/images_posts/wpf-solution-design.jpg)
+Não há nenhum mistério no código acima, e o resultado dele pode ser visto abaixo:
+
+[![Wpf com MEF window design](/images_posts/wpf-solution-design-300x295.jpg "Wpf com MEF window design")](/images_posts/wpf-solution-design.jpg)
 
 
 
-Como pode ser visto os plugins serão carregados pelo MEF. Então vamos criar uma nova solution que conterá nossos plugins. Serão basicamente 2 UserControls simples e um TabItem, a nova solution pode ser vista abaixo:[![plugins mef wpf](http://viniciusquaiato.com/images_posts/plugins-mef-wpf.jpg "plugins mef wpf")](http://viniciusquaiato.com/images_posts/plugins-mef-wpf.jpg)
+Como pode ser visto os plugins serão carregados pelo MEF. Então vamos criar uma nova solution que conterá nossos plugins. Serão basicamente 2 UserControls simples e um TabItem, a nova solution pode ser vista abaixo:
+
+[![plugins mef wpf](/images_posts/plugins-mef-wpf.jpg "plugins mef wpf")](/images_posts/plugins-mef-wpf.jpg)
 
 
 
-A imagem dos UserControls criados pode ser vista abaixo, e como são bem simples não vou colocar o código XAML aqui (estará disponível para download no final do post):[![user controls wpf mef](http://viniciusquaiato.com/images_posts/user-controls-300x181.jpg "user controls wpf mef")](http://viniciusquaiato.com/images_posts/user-controls.jpg)
+A imagem dos UserControls criados pode ser vista abaixo, e como são bem simples não vou colocar o código XAML aqui (estará disponível para download no final do post):
+
+[![user controls wpf mef](/images_posts/user-controls-300x181.jpg "user controls wpf mef")](/images_posts/user-controls.jpg)
 
 O código para os 3 plugins está abaixo:
 {% highlight csharp %}
@@ -99,6 +107,8 @@ foreach(var t in this.tabPlugins)            this.tabComPlugins.Items.Add(t);
 
 </tabitem></usercontrol>
 {% endhighlight %}
-Nas **_linhas 4 e 6_** temos duas coleções, uma de UserControl e outra de TabItem. Estas coleções é que serão compostas pelo MEF. Ambas possuem o atributo Import explicado aqui neste post. Nas **_linhas 19 a 21_** estamos dizendo ao MEF para criar um catálogo de parts na pasta plugins e criando um container com este catálogo, então dizemos ao MEF para compôr nossa janela WPF, ou seja compôr as parts da nossa janela (as coleções de UserControl e TabItem).Por final apenas percorrermos as coleções e adicionamos cada coisa em seu lugar, os UserControls em seu StackPanel e os TabItems no TabControl.Para mais detalhes sobre cada o catálogo, o container e o processo de composição [veja este post aqui](http://viniciusquaiato.com/blog/mef-criando-aplicacoes-plugaveis-no-net-4/).O resultado da nossa aplicação, quando pressionamos F5 é este:[![app wpf mef](http://viniciusquaiato.com/images_posts/app-wpf-mef-300x252.jpg "app wpf mef")](http://viniciusquaiato.com/images_posts/app-wpf-mef.jpg)
+Nas **_linhas 4 e 6_** temos duas coleções, uma de UserControl e outra de TabItem. Estas coleções é que serão compostas pelo MEF. Ambas possuem o atributo Import explicado aqui neste post. Nas **_linhas 19 a 21_** estamos dizendo ao MEF para criar um catálogo de parts na pasta plugins e criando um container com este catálogo, então dizemos ao MEF para compôr nossa janela WPF, ou seja compôr as parts da nossa janela (as coleções de UserControl e TabItem).Por final apenas percorrermos as coleções e adicionamos cada coisa em seu lugar, os UserControls em seu StackPanel e os TabItems no TabControl.Para mais detalhes sobre cada o catálogo, o container e o processo de composição [veja este post aqui](http://viniciusquaiato.com/blog/mef-criando-aplicacoes-plugaveis-no-net-4/).O resultado da nossa aplicação, quando pressionamos F5 é este:
+
+[![app wpf mef](/images_posts/app-wpf-mef-300x252.jpg "app wpf mef")](/images_posts/app-wpf-mef.jpg)
 
 Reparem nos nossos 3 plugins adicionados perfeitamente.É isso pessoal, este é mais um exemplo de como o MEF pode nos ajudar a criar aplicações plugáveis e extensíveis.Poderíamos criar telas e módulos inteiros de um sistema utilizando o MEF. Podemos criar um sistema complexo apenas plugando diversas partes deste sistema, totalmente modularizado.Poderíamos ter features fixas do sistema, coisas padrão, e distribuir outras funcionalidades de forma isolada, para alguns usuários, clientes ou para quem comprasse estas features. Tudo de forma pluggable e simples.As possibilidades são muitas, mas vale muito ficar atento e entender em quais cenários utilizar e em quais cenários não utilizar.Os fontes todos podem ser [baixados aqui](http://viniciusquaiato.com/files/codesamples/mef/WPFMEFApp_Code.zip).Qualquer dúvida, comentário, crítica ou sugestão deixem comentários ou mandem e-mail que eu respondo =]Abraços,Vinicius Quaiato.

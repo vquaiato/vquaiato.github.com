@@ -20,25 +20,31 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/Sky-Fluffy-Clouds-150x150.jpg "Sky-Fluffy-Clouds")](http://viniciusquaiato.com/images_posts/Sky-Fluffy-Clouds.jpg)
+[![](/images_posts/Sky-Fluffy-Clouds-150x150.jpg "Sky-Fluffy-Clouds")](/images_posts/Sky-Fluffy-Clouds.jpg)
 
 No [post anterior vimos como é muito simples criar e executar uma aplicação ASP.NET MVC no Windows Azure](http://viniciusquaiato.com/blog/windows-azure-criando-a-primeira-aplicacao-asp-net-mvc/).O ponto é que até o momento só está disponível um role para o ASP.NET MVC 2.
 
 ## Criando a solution
 
 
-Para criar uma aplicação utilizando o [ASP.NET MVC 3](http://viniciusquaiato.com/blog/asp-net-mvc-3/) é também bastante simples. Tudo que precisamos fazer é criar um projeto Azure que pode ser criado sem nenhum role, como vemos abaixo:[![Solution Azure sem nenhum role](http://viniciusquaiato.com/images_posts/solution-azure-sem-nenhum-role-300x202.png "Solution Azure sem nenhum role")](http://viniciusquaiato.com/images_posts/solution-azure-sem-nenhum-role.png)
+Para criar uma aplicação utilizando o [ASP.NET MVC 3](http://viniciusquaiato.com/blog/asp-net-mvc-3/) é também bastante simples. Tudo que precisamos fazer é criar um projeto Azure que pode ser criado sem nenhum role, como vemos abaixo:
+
+[![Solution Azure sem nenhum role](/images_posts/solution-azure-sem-nenhum-role-300x202.png "Solution Azure sem nenhum role")](/images_posts/solution-azure-sem-nenhum-role.png)
 
 
 
-Depois vamos criar nesta solution um projeto ASP.NET MVC 3, normalmente:[![Solution Azure com projeto ASP.NET MVC 3](http://viniciusquaiato.com/images_posts/solution-azure-com-projeto-MVC-3-300x293.png "Solution Azure com projeto ASP.NET MVC 3")](http://viniciusquaiato.com/images_posts/solution-azure-com-projeto-MVC-3.png)
+Depois vamos criar nesta solution um projeto ASP.NET MVC 3, normalmente:
+
+[![Solution Azure com projeto ASP.NET MVC 3](/images_posts/solution-azure-com-projeto-MVC-3-300x293.png "Solution Azure com projeto ASP.NET MVC 3")](/images_posts/solution-azure-com-projeto-MVC-3.png)
 
 
 
 ## Configurando o ASP.NET MVC 3 como um Web Role
 
 
-Agora precisamos fazer com que nosso projeto ASP.NET MVC 3 se torne um Web Role do Windows Azure. Isso é extremamente simples.Precisamos adicionar algumas referências do Windows Azure no projeto ASP.NET MVC 3:[![Adicionando referencias do Azure no projeto ASP.NET MVC 3](http://viniciusquaiato.com/images_posts/Adicionando-referencias-do-Azure-no-projeto-MVC-3-300x172.png "Adicionando referencias do Azure no projeto ASP.NET MVC 3")](http://viniciusquaiato.com/images_posts/Adicionando-referencias-do-Azure-no-projeto-MVC-3.png)
+Agora precisamos fazer com que nosso projeto ASP.NET MVC 3 se torne um Web Role do Windows Azure. Isso é extremamente simples.Precisamos adicionar algumas referências do Windows Azure no projeto ASP.NET MVC 3:
+
+[![Adicionando referencias do Azure no projeto ASP.NET MVC 3](/images_posts/Adicionando-referencias-do-Azure-no-projeto-MVC-3-300x172.png "Adicionando referencias do Azure no projeto ASP.NET MVC 3")](/images_posts/Adicionando-referencias-do-Azure-no-projeto-MVC-3.png)
 
 Além de adicionar estas referências precisamos criar uma classe que herde de [RoleEntryPoint](http://msdn.microsoft.com/en-us/library/microsoft.windowsazure.serviceruntime.roleentrypoint.aspx) para sinalizar que este projeto é um Web Role. Esta classe é bastante simples e pode ser criada com o seguinte código:
 {% highlight csharp %}
@@ -69,34 +75,47 @@ public ActionResult Index()        {            return View(new[] { "ASP.NET MVC
 
 {% endhighlight %}
 E a View:
-{% highlight csharp %}
-@model string[]<!DOCTYPE html SYSTEM><html><head>    <title>Index</title></head><body>    <div>        # @Model[0]
-        
+{% highlight html %}
+@model string[]
 
-### Por: @Model[1]
-    </div></body></html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index</title>
+</head>
+<body>
+    <div>
+        <h1>@Model[0]</h1>
+        <h3>Por: @Model[1]</h3>
+    </div>
+</body>
+</html>
 {% endhighlight %}
 
 
 ### Referenciando o Web Role
 
 
-Agora basta incluir a aplicação ASP.NET MVC 3 como sendo um Web Role no projeto Azure:[![Adicionando projeto ASP.NET MVC 3 como Web Role no Azure](http://viniciusquaiato.com/images_posts/Adicionando-projeto-MVC-3-como-Web-Role-no-Azure-300x185.png "Adicionando projeto ASP.NET MVC 3 como Web Role no Azure")](http://viniciusquaiato.com/images_posts/Adicionando-projeto-MVC-3-como-Web-Role-no-Azure.png)
+Agora basta incluir a aplicação ASP.NET MVC 3 como sendo um Web Role no projeto Azure:
+
+[![Adicionando projeto ASP.NET MVC 3 como Web Role no Azure](/images_posts/Adicionando-projeto-MVC-3-como-Web-Role-no-Azure-300x185.png "Adicionando projeto ASP.NET MVC 3 como Web Role no Azure")](/images_posts/Adicionando-projeto-MVC-3-como-Web-Role-no-Azure.png)
 
 
 
-[![Selecionando projeto ASP.NET MVC 3 como Web Role no Azure](http://viniciusquaiato.com/images_posts/Selecionando-projeto-MVC-3-como-Web-Role-no-Azure-300x220.png "Selecionando projeto ASP.NET MVC 3 como Web Role no Azure")](http://viniciusquaiato.com/images_posts/Selecionando-projeto-MVC-3-como-Web-Role-no-Azure.png)
+[![Selecionando projeto ASP.NET MVC 3 como Web Role no Azure](/images_posts/Selecionando-projeto-MVC-3-como-Web-Role-no-Azure-300x220.png "Selecionando projeto ASP.NET MVC 3 como Web Role no Azure")](/images_posts/Selecionando-projeto-MVC-3-como-Web-Role-no-Azure.png)
 
 
 
-[![Projeto ASP.NET MVC 3 configurado como Web Role no Azure](http://viniciusquaiato.com/images_posts/Projeto-MVC-3-configurado-como-Web-Role-no-Azure-277x300.png "Projeto ASP.NET MVC 3 configurado como Web Role no Azure")](http://viniciusquaiato.com/images_posts/Projeto-MVC-3-configurado-como-Web-Role-no-Azure.png)
+[![Projeto ASP.NET MVC 3 configurado como Web Role no Azure](/images_posts/Projeto-MVC-3-configurado-como-Web-Role-no-Azure-277x300.png "Projeto ASP.NET MVC 3 configurado como Web Role no Azure")](/images_posts/Projeto-MVC-3-configurado-como-Web-Role-no-Azure.png)
 
 
 
 ## Executando
 
 
-É tudo bastante simples! E funciona normalmente, assim como se estivéssemos utilizando o ASP.NET MVC 2 Web Roles.[![Aplicação ASP.NET MVC 3 rodando no Azure](http://viniciusquaiato.com/images_posts/Aplicacao-MVC-3-rodando-no-Azure-300x209.png "Aplicação ASP.NET MVC 3 rodando no Azure")](http://viniciusquaiato.com/images_posts/Aplicacao-MVC-3-rodando-no-Azure.png)
+É tudo bastante simples! E funciona normalmente, assim como se estivéssemos utilizando o ASP.NET MVC 2 Web Roles.
+
+[![Aplicação ASP.NET MVC 3 rodando no Azure](/images_posts/Aplicacao-MVC-3-rodando-no-Azure-300x209.png "Aplicação ASP.NET MVC 3 rodando no Azure")](/images_posts/Aplicacao-MVC-3-rodando-no-Azure.png)
 
 É isso galera, no próximo post falarei um pouco sobre as "armadilhas" de rodar aplicações web no Azure e depois sobre as configurações de uma aplicação no Azure.**Importante!**Para fazer o deploy do ASP.NET MVC 3 marque as dll's abaixo para serem copiadas para o diretório de output(copy local = true):- System.WebPages.dll
 - System.Web.WebPages.Razor.dll

@@ -112,9 +112,9 @@ protected void Application_Start(){
 
 Na **_linha 5_** chamamos o método SetResolver para informar ao ASP.NET MVC que o IDependecyResolver a ser utilizado é o que criamos(MeuDependencyResolver).Desta forma podemos executar nossa aplicação e ver que "magicamente" nossas dependências serão resolvidas e passadas para o construtor do nosso controller.
 
-[![Resolvendo dependencias controller MVC3 com  IDependencyResolver](http://viniciusquaiato.com/images_posts/Resolvendo-dependencias-controller-IDependencyResolver-300x209.png "Resolvendo dependencias controller MVC3 com  IDependencyResolver")](http://viniciusquaiato.com/images_posts/Resolvendo-dependencias-controller-IDependencyResolver.png)
+[![Resolvendo dependencias controller MVC3 com  IDependencyResolver](/images_posts/Resolvendo-dependencias-controller-IDependencyResolver-300x209.png "Resolvendo dependencias controller MVC3 com  IDependencyResolver")](/images_posts/Resolvendo-dependencias-controller-IDependencyResolver.png)
 
-[![Dependencias controller MVC3 resolvidas com IDependencyResolver](http://viniciusquaiato.com/images_posts/Dependencias-controller-resolvidas-com-IDependencyResolver-300x196.png "Dependencias controller MVC3 resolvidas com IDependencyResolver")](http://viniciusquaiato.com/images_posts/Dependencias-controller-resolvidas-com-IDependencyResolver.png)
+[![Dependencias controller MVC3 resolvidas com IDependencyResolver](/images_posts/Dependencias-controller-resolvidas-com-IDependencyResolver-300x196.png "Dependencias controller MVC3 resolvidas com IDependencyResolver")](/images_posts/Dependencias-controller-resolvidas-com-IDependencyResolver.png)
 
 ## Fontes
 Confira os fontes completos aqui no Github: [https://github.com/vquaiato/MVC3DependencyResolver](https://github.com/vquaiato/MVC3DependencyResolver)

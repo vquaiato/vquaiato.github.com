@@ -13,7 +13,7 @@ tags:
   autoslug: palestras
 ---
 
-[![](http://viniciusquaiato.com/images_posts/conheca-o-livro-onde-esta-o-wally.jpg "conheca-o-livro-onde-esta-o-wally")](http://viniciusquaiato.com/images_posts/conheca-o-livro-onde-esta-o-wally.jpg)
+[![](/images_posts/conheca-o-livro-onde-esta-o-wally.jpg "conheca-o-livro-onde-esta-o-wally")](/images_posts/conheca-o-livro-onde-esta-o-wally.jpg)
 
 Fala galera, beleza? Bom eu ando um pouco afastado aqui do blog então resolvi mandar notícias de onde estou e por onde estarei.Este post é mais para escrever sobre os meus próximos passos de trabalho com a comunidade e tudo o mais.
 

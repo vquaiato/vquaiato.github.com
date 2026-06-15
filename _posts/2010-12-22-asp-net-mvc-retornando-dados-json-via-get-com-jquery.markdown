@@ -58,7 +58,7 @@ Pronto! Estamos executando uma requisição GET para nossa action e obtendo dado
 ## O erro
 Por razões de segurança não é possível retornar de forma automática dados Json em requisições GET.
 
-[![Ajax get retornando Json dá erro](http://viniciusquaiato.com/images_posts/This-request-has-been-blocked-because-sensitive-information-could-be-disclosed-t_2010-12-22_13-14-24-300x174.png "Ajax get retornando Json dá erro")](http://viniciusquaiato.com/images_posts/This-request-has-been-blocked-because-sensitive-information-could-be-disclosed-t_2010-12-22_13-14-24.png)
+[![Ajax get retornando Json dá erro](/images_posts/This-request-has-been-blocked-because-sensitive-information-could-be-disclosed-t_2010-12-22_13-14-24-300x174.png "Ajax get retornando Json dá erro")](/images_posts/This-request-has-been-blocked-because-sensitive-information-could-be-disclosed-t_2010-12-22_13-14-24.png)
 
 ## Habilitando Json via GET
 Para contornar esse problema basta permitir o retorno de dados Json em requisições do tipo GET. Fazemos isso alterando nossa action conforme abaixo:
@@ -72,7 +72,7 @@ public ActionResult DadosEmJson(){
 
 Pronto, agora tudo funciona!
 
-[![json com jquery get](http://viniciusquaiato.com/images_posts/json-com-jquery-get-283x300.png "json com jquery get")](http://viniciusquaiato.com/images_posts/json-com-jquery-get.png)
+[![json com jquery get](/images_posts/json-com-jquery-get-283x300.png "json com jquery get")](/images_posts/json-com-jquery-get.png)
 
 
 ## Cuidado: Json hijacking!

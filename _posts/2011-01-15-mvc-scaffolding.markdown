@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![Scaffold](http://viniciusquaiato.com/images_posts/scaffold-221x300.jpg "Scaffold")](http://viniciusquaiato.com/images_posts/scaffold.jpg)
+[![Scaffold](/images_posts/scaffold-221x300.jpg "Scaffold")](/images_posts/scaffold.jpg)
 
 Scaffolding é a prática de criar, rapidamente, alguns pedaços de nossas aplicações.O termo ficou bastante popularizado após o "boom" do Ruby on Rails.O processo de Scaffolding, ou de contrução de pequenas partes da aplicação de forma automatizada, nos permite aliviar a carga que teríamos em processos repetitivos e, de certa forma, braçais.Estas partes, no geral, constituem: criação de controllers, criação de views com um layout padrão, criação de um mecanismo de acesso a dados e a codificação padrão dos métodos comuns de CRUD(Create, Read, Update e Delete).
 
@@ -28,7 +28,7 @@ A instalação é simples, basta utilizarmos o comando abaixo no console do NuGe
 {% highlight csharp %}
 Install-Package MvcScaffolding
 {% endhighlight %}
-[![Instalando MVCScaffolding](http://viniciusquaiato.com/images_posts/instalando-mvc-scaffolding-300x145.png "Instalando MVCScaffolding")](http://viniciusquaiato.com/images_posts/instalando-mvc-scaffolding.png)
+[![Instalando MVCScaffolding](/images_posts/instalando-mvc-scaffolding-300x145.png "Instalando MVCScaffolding")](/images_posts/instalando-mvc-scaffolding.png)
 
 
 
@@ -62,35 +62,41 @@ Criamos esta classe pois é ela que será utilizada para o Scaffolding, ou seja,
 {% highlight csharp %}
 Scaffold Controller Palestra
 {% endhighlight %}
-[![Comando de Scaffolding executado](http://viniciusquaiato.com/images_posts/Comando-de-Scaffolding-executado-300x113.png "Comando de Scaffolding executado")](http://viniciusquaiato.com/images_posts/Comando-de-Scaffolding-executado.png)
+[![Comando de Scaffolding executado](/images_posts/Comando-de-Scaffolding-executado-300x113.png "Comando de Scaffolding executado")](/images_posts/Comando-de-Scaffolding-executado.png)
 
 
 
-Podemos reparar que como resultado do comando temos os arquivos criados e adicionados ao nosso projeto:[![Arquivos gerados pelos MVCScaffolding](http://viniciusquaiato.com/images_posts/Arquivos-gerados-pelos-MVCScaffolding-181x300.png "Arquivos gerados pelos MVCScaffolding")](http://viniciusquaiato.com/images_posts/Arquivos-gerados-pelos-MVCScaffolding.png)
+Podemos reparar que como resultado do comando temos os arquivos criados e adicionados ao nosso projeto:
+
+[![Arquivos gerados pelos MVCScaffolding](/images_posts/Arquivos-gerados-pelos-MVCScaffolding-181x300.png "Arquivos gerados pelos MVCScaffolding")](/images_posts/Arquivos-gerados-pelos-MVCScaffolding.png)
 
 
 
-O controller já é criado com todas as actions de CRUD preparadas, inclusive já contendo uma referência para um container do EF 4. O contexto do EF que é criado utiliza as novas feastures de Code First, ou seja, não é preciso criar um arquivo EDMX nem nada do tipo.E pasmem que o banco de dados também será criado!Por padrão o DbContext criado irá utilizar uma instância padrão do SqlExpress que esteja instalada na máquina. Em um próximo post mostrarei como mudar isso.Agora já podemos executar nossa aplicação e teremos as actions no nosso controller, as views e a persistência já criados e implementados, sem nenhum esforço adicional.Abaixo podemos ver algumas imagens das views que foram geradas. Reparem que estas views possuem comportamentos, mesmo aqueles que são comportamentos de banco de dados.[![View Index gerada pelo MVCScaffolding](http://viniciusquaiato.com/images_posts/View-Index-gerada-pelo-MVCScaffolding-300x222.png "View Index gerada pelo MVCScaffolding")](http://viniciusquaiato.com/images_posts/View-Index-gerada-pelo-MVCScaffolding.png)
+O controller já é criado com todas as actions de CRUD preparadas, inclusive já contendo uma referência para um container do EF 4. O contexto do EF que é criado utiliza as novas feastures de Code First, ou seja, não é preciso criar um arquivo EDMX nem nada do tipo.E pasmem que o banco de dados também será criado!Por padrão o DbContext criado irá utilizar uma instância padrão do SqlExpress que esteja instalada na máquina. Em um próximo post mostrarei como mudar isso.Agora já podemos executar nossa aplicação e teremos as actions no nosso controller, as views e a persistência já criados e implementados, sem nenhum esforço adicional.Abaixo podemos ver algumas imagens das views que foram geradas. Reparem que estas views possuem comportamentos, mesmo aqueles que são comportamentos de banco de dados.
+
+[![View Index gerada pelo MVCScaffolding](/images_posts/View-Index-gerada-pelo-MVCScaffolding-300x222.png "View Index gerada pelo MVCScaffolding")](/images_posts/View-Index-gerada-pelo-MVCScaffolding.png)
 
 
 
-[![View Create gerada pelo MVCScaffolding](http://viniciusquaiato.com/images_posts/View-Create-gerada-pelo-MVCScaffolding-300x222.png "View Create gerada pelo MVCScaffolding")](http://viniciusquaiato.com/images_posts/View-Create-gerada-pelo-MVCScaffolding.png)
+[![View Create gerada pelo MVCScaffolding](/images_posts/View-Create-gerada-pelo-MVCScaffolding-300x222.png "View Create gerada pelo MVCScaffolding")](/images_posts/View-Create-gerada-pelo-MVCScaffolding.png)
 
 
 
-[![Index com conteudo persistido no banco pelo MVCScaffolding](http://viniciusquaiato.com/images_posts/Index-com-conteudo-persistido-no-banco-pelo-MVCScaffolding-300x222.png "Index com conteudo persistido no banco pelo MVCScaffolding")](http://viniciusquaiato.com/images_posts/Index-com-conteudo-persistido-no-banco-pelo-MVCScaffolding.png)
+[![Index com conteudo persistido no banco pelo MVCScaffolding](/images_posts/Index-com-conteudo-persistido-no-banco-pelo-MVCScaffolding-300x222.png "Index com conteudo persistido no banco pelo MVCScaffolding")](/images_posts/Index-com-conteudo-persistido-no-banco-pelo-MVCScaffolding.png)
 
 
 
-[![View de Detalhes gerada pelo MVCScaffolding](http://viniciusquaiato.com/images_posts/View-de-Detalhes-gerada-pelo-MVCScaffolding-300x222.png "View de Detalhes gerada pelo MVCScaffolding")](http://viniciusquaiato.com/images_posts/View-de-Detalhes-gerada-pelo-MVCScaffolding.png)
+[![View de Detalhes gerada pelo MVCScaffolding](/images_posts/View-de-Detalhes-gerada-pelo-MVCScaffolding-300x222.png "View de Detalhes gerada pelo MVCScaffolding")](/images_posts/View-de-Detalhes-gerada-pelo-MVCScaffolding.png)
 
 
 
-[![View de Exclusao gerada pelo MVCScaffolding](http://viniciusquaiato.com/images_posts/View-de-Exclusao-gerada-pelo-MVCScaffolding-300x222.png "View de Exclusao gerada pelo MVCScaffolding")](http://viniciusquaiato.com/images_posts/View-de-Exclusao-gerada-pelo-MVCScaffolding.png)
+[![View de Exclusao gerada pelo MVCScaffolding](/images_posts/View-de-Exclusao-gerada-pelo-MVCScaffolding-300x222.png "View de Exclusao gerada pelo MVCScaffolding")](/images_posts/View-de-Exclusao-gerada-pelo-MVCScaffolding.png)
 
 
 
-E se você não acredita que o banco já está criado e os dados foram persistidos:[![Banco de Dados gerado pelo MVCScaffolding](http://viniciusquaiato.com/images_posts/Bando-de-Dados-gerado-pelo-MVCScaffolding-300x205.png "Banco de Dados gerado pelo MVCScaffolding")](http://viniciusquaiato.com/images_posts/Bando-de-Dados-gerado-pelo-MVCScaffolding.png)
+E se você não acredita que o banco já está criado e os dados foram persistidos:
+
+[![Banco de Dados gerado pelo MVCScaffolding](/images_posts/Bando-de-Dados-gerado-pelo-MVCScaffolding-300x205.png "Banco de Dados gerado pelo MVCScaffolding")](/images_posts/Bando-de-Dados-gerado-pelo-MVCScaffolding.png)
 
 
 

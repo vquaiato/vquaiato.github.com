@@ -23,7 +23,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/Screen-shot-2011-06-05-at-11.47.37-PM-300x124.png "Screen shot 2011-06-05 at 11.47.37 PM")](http://viniciusquaiato.com/images_posts/Screen-shot-2011-06-05-at-11.47.37-PM.png)
+[![](/images_posts/Screen-shot-2011-06-05-at-11.47.37-PM-300x124.png "Screen shot 2011-06-05 at 11.47.37 PM")](/images_posts/Screen-shot-2011-06-05-at-11.47.37-PM.png)
 
 Fala galera. Talvez este não seja um post curto. O [DNAD11](http://viniciusquaiato.com/blog/dnad11-net-architects-days-2011/) começou a ser feito em 2010. Quando após o evento de 2010 avaliamos os diversos pontos de melhoria que precisavam ser atendidos, já aí nascia o [DNAD11](http://viniciusquaiato.com/blog/dnad11-net-architects-days-2011/).
 

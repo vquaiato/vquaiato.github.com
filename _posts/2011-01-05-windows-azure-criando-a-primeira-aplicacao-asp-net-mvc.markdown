@@ -23,15 +23,21 @@ Depois de vermos como [preparar o ambiente de desenvolvimento para Windows Azure
 ## Criando uma solution Windows Azure
 
 
-Vamos criar uma solution para ser executada no Windows Azure:[![Criando Projeto Windows Azure](http://viniciusquaiato.com/images_posts/Criando-Projeto-Azure-MVC-300x168.png "Criando Projeto Windows Azure")](http://viniciusquaiato.com/images_posts/Criando-Projeto-Azure-MVC.png)
+Vamos criar uma solution para ser executada no Windows Azure:
+
+[![Criando Projeto Windows Azure](/images_posts/Criando-Projeto-Azure-MVC-300x168.png "Criando Projeto Windows Azure")](/images_posts/Criando-Projeto-Azure-MVC.png)
 
 
 
-Logo após a criação da solution precisamos selecionar quais os tipos de Roles serão utilizados:[![Adicionando Web Role MVC ao projeto Windows Azure](http://viniciusquaiato.com/images_posts/Adicionando-Web-Role-MVC-300x187.png "Adicionando Web Role MVC ao projeto Windows Azure")](http://viniciusquaiato.com/images_posts/Adicionando-Web-Role-MVC.png)
+Logo após a criação da solution precisamos selecionar quais os tipos de Roles serão utilizados:
+
+[![Adicionando Web Role MVC ao projeto Windows Azure](/images_posts/Adicionando-Web-Role-MVC-300x187.png "Adicionando Web Role MVC ao projeto Windows Azure")](/images_posts/Adicionando-Web-Role-MVC.png)
 
 
 
-Feito isso temos nossa solution criada com nosso role já configurado. Como podemos ver a solution possui um projeto Windows Azure(AzureMVC) e uma aplicação ASP.NET MVC(Site).[![Solution Azure com MVC Web Role criada](http://viniciusquaiato.com/images_posts/Solution-Azure-com-MVC-Web-Role-criada-224x300.png "Solution Azure com MVC Web Role criada")](http://viniciusquaiato.com/images_posts/Solution-Azure-com-MVC-Web-Role-criada.png)
+Feito isso temos nossa solution criada com nosso role já configurado. Como podemos ver a solution possui um projeto Windows Azure(AzureMVC) e uma aplicação ASP.NET MVC(Site).
+
+[![Solution Azure com MVC Web Role criada](/images_posts/Solution-Azure-com-MVC-Web-Role-criada-224x300.png "Solution Azure com MVC Web Role criada")](/images_posts/Solution-Azure-com-MVC-Web-Role-criada.png)
 
 
 
@@ -44,11 +50,15 @@ Um Web Roles é basicamente uma maneira simples de criar uma aplicação web par
 ## Executando a aplicação Azure localmente
 
 
-Quando estamos trabalhando com aplicativos Windows Azure podemos executar os mesmos localmente sem a necessidade de realizar um deploy real para a estrutura do Azure.Se executarmos **_Ctrl + F5_** em nossa aplicação a mesma será iniciada localmente (isso requer que o Visual Studio esteja sendo executado com privilégios).Quando executamos a aplicação Azure localmente o Windows Azure Emulator será iniciado. [![Windows Azure Emulator](http://viniciusquaiato.com/images_posts/Windows-Azure-Emulator-300x62.png "Windows Azure Emulator")](http://viniciusquaiato.com/images_posts/Windows-Azure-Emulator.png)
+Quando estamos trabalhando com aplicativos Windows Azure podemos executar os mesmos localmente sem a necessidade de realizar um deploy real para a estrutura do Azure.Se executarmos **_Ctrl + F5_** em nossa aplicação a mesma será iniciada localmente (isso requer que o Visual Studio esteja sendo executado com privilégios).Quando executamos a aplicação Azure localmente o Windows Azure Emulator será iniciado.
+
+[![Windows Azure Emulator](/images_posts/Windows-Azure-Emulator-300x62.png "Windows Azure Emulator")](/images_posts/Windows-Azure-Emulator.png)
 
 
 
-E no browser teremos nossa aplicação ASP.NET MVC sendo executada normalmente:[![Aplicacao ASP.NET MVC no Windows Azure](http://viniciusquaiato.com/images_posts/Aplicacao-ASp.NET-MVC-no-Windows-Azure-300x190.png "Aplicacao ASp.NET MVC no Windows Azure")](http://viniciusquaiato.com/images_posts/Aplicacao-ASp.NET-MVC-no-Windows-Azure.png)
+E no browser teremos nossa aplicação ASP.NET MVC sendo executada normalmente:
+
+[![Aplicacao ASP.NET MVC no Windows Azure](/images_posts/Aplicacao-ASp.NET-MVC-no-Windows-Azure-300x190.png "Aplicacao ASp.NET MVC no Windows Azure")](/images_posts/Aplicacao-ASp.NET-MVC-no-Windows-Azure.png)
 
 
 

@@ -25,11 +25,25 @@ Fala galera, [neste por aqui](http://viniciusquaiato.com/blog/asp-net-mvc-jquery
 
 ### O form html
 
-{% highlight csharp %}
-@using (Html.BeginForm("SubmitForm", "Home", FormMethod.Post, new { id = "login" }
-)){    @Html.ValidationSummary(true)    <fieldset>        <legend>Fields</legend>        <div class="editor-label">            @Html.LabelFor(model => model.Usuario)        </div>        <div class="editor-field">            @Html.EditorFor(model => model.Usuario)        </div>        <div class="editor-label">            @Html.LabelFor(model => model.Senha)        </div>        <div class="editor-field">            @Html.EditorFor(model => model.Senha)        </div>        
-                    
-    </fieldset>}
+{% highlight html %}
+@using (Html.BeginForm("SubmitForm", "Home", FormMethod.Post, new { id = "login" })) {
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <legend>Fields</legend>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Usuario)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Usuario)
+        </div>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Senha)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Senha)
+        </div>
+    </fieldset>
+}
 
 {% endhighlight %}
 Bastante simples né?!Reparem apenas que para colocar um id no form eu passei alguns parâmetros: Action, Controller, método(Get ou Post) e no final um objeto anônimo contendo a propriedade id, que é o id do elemento.
@@ -66,14 +80,14 @@ A action verifica se a requisição é uma requisição ajax utilizando o métod
 ### Com Javascript habilitado
 
 
-[![ASP.NET MVC form submit com jquery](http://viniciusquaiato.com/images_posts/com-jquery-300x189.png "ASP.NET MVC form submit com jquery")](http://viniciusquaiato.com/images_posts/com-jquery.png)
+[![ASP.NET MVC form submit com jquery](/images_posts/com-jquery-300x189.png "ASP.NET MVC form submit com jquery")](/images_posts/com-jquery.png)
 
 
 
 ### Sem Javascript habilitado
 
 
-[![ASP.NET MVC form submit sem jquery](http://viniciusquaiato.com/images_posts/sem-jquery-300x190.png "ASP.NET MVC form submit sem jquery")](http://viniciusquaiato.com/images_posts/sem-jquery.png)
+[![ASP.NET MVC form submit sem jquery](/images_posts/sem-jquery-300x190.png "ASP.NET MVC form submit sem jquery")](/images_posts/sem-jquery.png)
 
 
 

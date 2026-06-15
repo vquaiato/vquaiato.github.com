@@ -17,7 +17,7 @@ tags:
 ---
 
 
-[![MVC Summit](http://viniciusquaiato.com/images_posts/mvcsummit_logo.png "MVC Summit")](http://viniciusquaiato.com/images_posts/mvcsummit_logo.png)
+[![MVC Summit](/images_posts/mvcsummit_logo.png "MVC Summit")](/images_posts/mvcsummit_logo.png)
 
 Em dezembro comecei a organizar o primeiro evento focado em ASP.NET MVC do Brasil: [MVC Summit](http://www.mvcsummit.net/).A idéia era fazer um evento simples, online, contando com a presença da galera que tem se empenhado em divulgar o ASP.NET MVC.A empolgação foi tanta e o feedback está sendo tão positivo, que já há um planejamento para que o evento ocorra também em uma edição presencial.
 

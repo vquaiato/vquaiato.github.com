@@ -70,7 +70,6 @@ var retorno = Eval<int>("9 / 3");
     Assert.AreEqual(3,retorno);
     }
 }
-</int></string></int></t>
 {% endhighlight %}
 Não é a melhor biblioteca do mundo para Eval, mas quebra o galho :PAqui está o [download da solution](http://viniciusquaiato.com/files/codesamples/IronRubyEval/IronRubyCsharpEvaluator.zip).
 

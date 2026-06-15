@@ -48,15 +48,21 @@ E com Replace:
 
 
 {% endhighlight %}
-Os resultados podem ser vistos, na mesma ordem, abaixo:[![ASP.NET MVC AjaxHelper InsertionMode.InsertBefore](http://viniciusquaiato.com/images_posts/Ajax-Helper-InsertionMode.InsertBefore-300x239.png "ASP.NET MVC AjaxHelper InsertionMode.InsertBefore")](http://viniciusquaiato.com/images_posts/Ajax-Helper-InsertionMode.InsertBefore.png)
+Os resultados podem ser vistos, na mesma ordem, abaixo:
+
+[![ASP.NET MVC AjaxHelper InsertionMode.InsertBefore](/images_posts/Ajax-Helper-InsertionMode.InsertBefore-300x239.png "ASP.NET MVC AjaxHelper InsertionMode.InsertBefore")](/images_posts/Ajax-Helper-InsertionMode.InsertBefore.png)
 
 
 
-Insertion.InsertAfter:[![ASP.NET MVC AjaxHelper InsertionMode.InsertAfter](http://viniciusquaiato.com/images_posts/Ajax-Helper-InsertionMode.InsertAfter-300x239.png "ASP.NET MVC AjaxHelper InsertionMode.InsertAfter")](http://viniciusquaiato.com/images_posts/Ajax-Helper-InsertionMode.InsertAfter.png)
+Insertion.InsertAfter:
+
+[![ASP.NET MVC AjaxHelper InsertionMode.InsertAfter](/images_posts/Ajax-Helper-InsertionMode.InsertAfter-300x239.png "ASP.NET MVC AjaxHelper InsertionMode.InsertAfter")](/images_posts/Ajax-Helper-InsertionMode.InsertAfter.png)
 
 
 
-Replace:[![ASP.NET MVC AjaxHelper InsertionMode.Replace](http://viniciusquaiato.com/images_posts/Ajax-Helper-InsertionMode.Replace-300x239.png "ASP.NET MVC AjaxHelper InsertionMode.Replace")](http://viniciusquaiato.com/images_posts/Ajax-Helper-InsertionMode.Replace.png)
+Replace:
+
+[![ASP.NET MVC AjaxHelper InsertionMode.Replace](/images_posts/Ajax-Helper-InsertionMode.Replace-300x239.png "ASP.NET MVC AjaxHelper InsertionMode.Replace")](/images_posts/Ajax-Helper-InsertionMode.Replace.png)
 
 É isso aê galera, simples não? Definimos o comportamento de como e onde as coisas serão carregadas na página. Vale ressaltar que o comportamento padrão, caso nenhuma seja informado, é Replace.
 

@@ -35,7 +35,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/logo.png "Moq")](http://viniciusquaiato.com/images_posts/logo.png)
+[![](/images_posts/logo.png "Moq")](/images_posts/logo.png)
 
 [Moq](http://code.google.com/p/moq/) é um framework para a criação de [Mock Objects](http://en.wikipedia.org/wiki/Mock_object). Estes Mock Objects são muito utilizados na escrita de testes unitários para a simulação e verificação do comportamento sendo testado.Em geral utilizamos mock objects quando uma classe/método sendo testado possui uma dependência para alguma outra classe. Como os teste unitários trabalham com a questão do [SUT](http://martinfowler.com/articles/mocksArentStubs.html#RegularTests), a mínima parte sendo testa, unicamente, criamos estes "emuladores" para estas dependências, e então conseguimos verificar a interaçõe entre estes objetos.([O código completo está no final do post para download](#download)).
 
@@ -69,7 +69,6 @@ var emails = new List<string> { "email1", "email2", "emailN", "email2" }
     enviadorEmails.Verify(e => e.Enviar("email2"), Times.Exactly(2));
     enviadorEmails.Verify(e => e.Enviar("emailN"), Times.Once());
     }
-</string></ienviadoremail>
 {% endhighlight %}
 Neste caso temos um Relatório de Vendas, que será enviado por email. Para que não precisemos da internet, um provedor configurado, etc (isso é cenário para outro tipo de testes) vamos "mockar" quem envia os emails.Aqui estamos usando uma lista de emails, e garantindo que cada email seja enviado para seu respectivo endereço.Fazemos isso nas linhas 10 a 12, utilizando a struct Times. Na **_linha 10_** dizemos que o email "email1" deve ser enviado uma vez. Na **_linha 11_** o email "email2" que aparece duas vezes na lista, deve ser enviado exatamente duas vezes. E na **_linha 12_** o email "emailN" deve ser enviado apenas uma vez.Simples. 
 

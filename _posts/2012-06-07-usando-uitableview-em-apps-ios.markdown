@@ -50,8 +50,8 @@ ViewController.m:
 {% highlight objc %}
 - (IBAction)verListaDeValores:(id)sender {
     ListaDeValoresViewController* lista = [[ListaDeValoresViewController alloc]
-     										initWithNibName:@"ListaDeValoresViewController"
-     										bundle:nil];
+        initWithNibName:@"ListaDeValoresViewController"
+        bundle:nil];
 
     [self presentViewController:lista animated:YES];
 }
@@ -90,12 +90,12 @@ Tranquilo, certo? Tudo que fazemos aí é criar uma variável de instância do t
 
 Agora vamos implementar alguns métodos no ListaDeValoresViewController.m
 {% highlight objc linenos %}
-- (id) initWithNibAndGastos:(NSString *)nib :(Gastos *)passedGastos{
+- (id)initWithNibAndGastos:(NSString *)nib :(Gastos *)passedGastos {
     self = [super initWithNibName:nib bundle:nil];
     gastos = passedGastos;
 
     locale = [[NSLocale alloc] initWithLocaleIdentifier:@"pt_BR"];
-    formatter = [[NSNumberFormatter alloc]init];
+    formatter = [[NSNumberFormatter alloc] init];
     [formatter setLocale: locale];
     [formatter setNumberStyle:NSNumberFormatterCurrencyStyle];
 
@@ -103,9 +103,10 @@ Agora vamos implementar alguns métodos no ListaDeValoresViewController.m
 }
 
 //Métodos para TableView
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section{
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     return @"Valores gastos";
 }
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     return [gastos totalDeGastos];
@@ -118,8 +119,8 @@ Agora vamos implementar alguns métodos no ListaDeValoresViewController.m
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     if (cell == nil) {
         cell = [[UITableViewCell alloc]
-        								initWithStyle:UITableViewCellStyleDefault
-        								reuseIdentifier:CellIdentifier];
+            initWithStyle:UITableViewCellStyleDefault
+            reuseIdentifier:CellIdentifier];
     }
 
     cell.textLabel.text = [formatter stringFromNumber:[gastos gastoAtIndex:indexPath.row]];

@@ -14,6 +14,8 @@ tags:
 ---
 
 
-Fala galera!Há uma semana estou testando o Visual Studio 2010 beta 2 e em apenas um dia já fiquei fascinado com o mesmo.Em primeiro lugar o design ficou muito atrativo. Chega daquelas janelas quadradas, cinzas, no estilo windows 98! Agora a coisa é em WPF, moderna, arrojada e com cores mais bonitas e bordas arredondadas.Gostaria de falar de um recurso muito interessante: Docking de Janelas!Agora é possível trabalhar com as janelas desplugadas do Visual Studio. Tá, e daí?!Junte isso com o esquema de docking do Windows 7 e veja abaixo que maravilha é possível fazer:[![Janelas dockadas fora do Visual Studio 2010 (clique para ampliar)](http://viniciusquaiato.com/images_posts/docking_janelas1-1024x639.jpg "Docking Janelas")](http://viniciusquaiato.com/images_posts/docking_janelas1-1024x639.jpg)
+Fala galera!Há uma semana estou testando o Visual Studio 2010 beta 2 e em apenas um dia já fiquei fascinado com o mesmo.Em primeiro lugar o design ficou muito atrativo. Chega daquelas janelas quadradas, cinzas, no estilo windows 98! Agora a coisa é em WPF, moderna, arrojada e com cores mais bonitas e bordas arredondadas.Gostaria de falar de um recurso muito interessante: Docking de Janelas!Agora é possível trabalhar com as janelas desplugadas do Visual Studio. Tá, e daí?!Junte isso com o esquema de docking do Windows 7 e veja abaixo que maravilha é possível fazer:
+
+[![Janelas dockadas fora do Visual Studio 2010 (clique para ampliar)](/images_posts/docking_janelas1-1024x639.jpg "Docking Janelas")](/images_posts/docking_janelas1-1024x639.jpg)
 
 Imaginem trabalhar com 2 monitores e 4 dockings desse. É muito código pra ver!!!É isso aê pessoal, espero que esta dica seja útil e ajude a todos.Faça o Download do Visual Studio 2010 beta 2: [http://msdn.microsoft.com/pt-br/vstudio/dd582936.aspx](http://msdn.microsoft.com/pt-br/vstudio/dd582936.aspx)Abraços,Vinicius Quaiato.

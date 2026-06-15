@@ -27,11 +27,15 @@ static readonly string ValidationSummaryCssClassName = "validation-summary-error
 
     
 {% endhighlight %}
-Pois bem, são estes os estilos que precisamos configurar para que nossas mensagens de validação sejam exibidas com alguma formatação.O ASP.NET MVC já cria estes estilos no arquivo /Content/site.css:[![Site.css criado pelo Visual Studio](http://viniciusquaiato.com/images_posts/site_css-300x280.png "Site.css criado pelo Visual Studio")](http://viniciusquaiato.com/images_posts/site_css.png)
+Pois bem, são estes os estilos que precisamos configurar para que nossas mensagens de validação sejam exibidas com alguma formatação.O ASP.NET MVC já cria estes estilos no arquivo /Content/site.css:
+
+[![Site.css criado pelo Visual Studio](/images_posts/site_css-300x280.png "Site.css criado pelo Visual Studio")](/images_posts/site_css.png)
 
 
 
-Se referenciarmos o arquivo de estilos(Site.css) em nossas views teremos uma mensagem de validação assim:[![error field com estilo padrão](http://viniciusquaiato.com/images_posts/error-field-300x241.png "error field com estilo padrão")](http://viniciusquaiato.com/images_posts/error-field.png)
+Se referenciarmos o arquivo de estilos(Site.css) em nossas views teremos uma mensagem de validação assim:
+
+[![error field com estilo padrão](/images_posts/error-field-300x241.png "error field com estilo padrão")](/images_posts/error-field.png)
 
 Vamos alterar o estilo para algo assim:
 {% highlight csharp %}
@@ -50,7 +54,9 @@ Vamos alterar o estilo para algo assim:
 
 
 {% endhighlight %}
-Desta forma obteremos um resultado assim:[![custom validation style](http://viniciusquaiato.com/images_posts/custom-validation-style1-300x167.png "custom validation style")](http://viniciusquaiato.com/images_posts/custom-validation-style1.png)
+Desta forma obteremos um resultado assim:
+
+[![custom validation style](/images_posts/custom-validation-style1-300x167.png "custom validation style")](/images_posts/custom-validation-style1.png)
 
 (notem que eu não sou bom com cores e estilos :P)É isso aê galera. Bastante simples.
 

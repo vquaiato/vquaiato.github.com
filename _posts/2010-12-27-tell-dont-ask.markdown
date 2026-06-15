@@ -17,7 +17,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/Kids-Whisper-150x150.jpg "Kids-Whisper")](http://viniciusquaiato.com/images_posts/Kids-Whisper.jpg)
+[![](/images_posts/Kids-Whisper-150x150.jpg "Kids-Whisper")](/images_posts/Kids-Whisper.jpg)
 
 Este não é para ser um daqueles posts teóricos e cheios de referências para outros artigos: vamos ser práticos e diretos(lembrando que isso nem sempre quer dizer toneladas de código).
 

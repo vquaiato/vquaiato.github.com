@@ -39,17 +39,28 @@ return DateTime.Now;
 
 {% endhighlight %}
 O que estamos fazendo, primeiro, é marcando a action com o atributo OutputCache. Configuramos a duração do cache em segundo, usando o parâmetro Duration. Neste caso, 30 segundos.O parâmetro VaryByParam serve para dizer quais oa parâmetros influenciam na composição do cache, neste caso estamos dizendo que o cache não vai variar de acordo com parâmetros, até por que a action não recebe nada.Na minha view eu tenho:
-{% highlight csharp %}
+{% highlight html %}
 @using System.Threading;
-    <!DOCTYPE html SYSTEM><html><head>    <title>ActionComCache</title></head><body>    <div>        @for(int i=0;
-    i<10;
-    i++){            Thread.Sleep(4000);
-    <text>E a hora de geração é: @Html.Action("ActionComCache")</text><br />        }
 
-
-    </div></body></html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ActionComCache</title>
+</head>
+<body>
+    <div>
+        @for(int i = 0; i < 10; i++) {
+            Thread.Sleep(4000);
+            <text>E a hora de geração é: @Html.Action("ActionComCache")</text>
+            <br />
+        }
+    </div>
+</body>
+</html>
 {% endhighlight %}
-O que fazemos é renderizar o resultado da action ActionComCache. Veja que estou dando um Sleep na thread para que possamo ver o cache em ação:[![Usando Ouptput Cache no ASP.NET MVC 3 release candidate](http://viniciusquaiato.com/images_posts/usando-ouptput-cache-300x271.png "Usando Ouptput Cache no ASP.NET MVC 3 release candidate")](http://viniciusquaiato.com/images_posts/usando-ouptput-cache.png)
+O que fazemos é renderizar o resultado da action ActionComCache. Veja que estou dando um Sleep na thread para que possamo ver o cache em ação:
+
+[![Usando Ouptput Cache no ASP.NET MVC 3 release candidate](/images_posts/usando-ouptput-cache-300x271.png "Usando Ouptput Cache no ASP.NET MVC 3 release candidate")](/images_posts/usando-ouptput-cache.png)
 
 Reparem que na parte azul da imagem temos o resultado da nossa action utilizando um primeiro momento no cache. Ou seja, não foi executada a action várias vezes, mas sim foi pego o resultado do output desta action que estava no cache. Quando os 30 segundos configurados expiraram, a action foi novamente executada e seu output colocado no cache, como pode ser visto na parte vermelha.É isso galera, depois escreverei mais sobre o Output cache, sobre a variação por parâmetros, etc.Este é um recurso interessante se usado de maneira correta. Não precisamos cair na idéia de colocar tudo no cache para "melhorar o desempenho". Analise cada caso com cuidado.
 

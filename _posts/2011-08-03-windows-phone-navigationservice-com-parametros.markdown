@@ -20,7 +20,9 @@ Fala galera, depois de vermos como realizar navegação entre páginas no Window
 ## Passando parâmetros com NavigationService
 
 
-Como estamos trabalhando com URIs podemos passar os parâmetros em formato de querystring normalmente, e a classe NavigationContext nos dará o acesso a estes parâmetros.Vamos criar uma página na nossa aplicação Windows Phone e colocar uma caixa de texto e um botão, mais ou menos como abaixo:[![Windows Phone NavigationService com parametros](http://viniciusquaiato.com/images_posts/Windows-Phone-NavigationService-com-parametros-exemplo-165x300.png "Windows Phone NavigationService com parametros")](http://viniciusquaiato.com/images_posts/Windows-Phone-NavigationService-com-parametros-exemplo.png)
+Como estamos trabalhando com URIs podemos passar os parâmetros em formato de querystring normalmente, e a classe NavigationContext nos dará o acesso a estes parâmetros.Vamos criar uma página na nossa aplicação Windows Phone e colocar uma caixa de texto e um botão, mais ou menos como abaixo:
+
+[![Windows Phone NavigationService com parametros](/images_posts/Windows-Phone-NavigationService-com-parametros-exemplo-165x300.png "Windows Phone NavigationService com parametros")](/images_posts/Windows-Phone-NavigationService-com-parametros-exemplo.png)
 
 O evento click do botão desta página executa o código abaixo:
 {% highlight csharp %}

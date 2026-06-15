@@ -17,11 +17,13 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/nosql-300x177.png "nosql")](http://viniciusquaiato.com/images_posts/nosql.png)
+[![](/images_posts/nosql-300x177.png "nosql")](/images_posts/nosql.png)
 
 
 
-Fala galera. Não é bem de hoje que minha "revolta" com bancos de dados relacionais começou. Eu acho sim que os bancos relacionais possuem sua serventia, mas eu comecei a desconfiar que eles não eram a "bala de prata" e solução para todos os problemas do mundo(incluindo a fome e a miséria como pregam os DBAs).Eu também sempre questionei a normalização e des(ou de)normalização. Acho que o ato de des(ou de)normalizar algo em um banco relacional já é um indício de que algo está fora dos padrões.Bom eu não vou tentar envangelizar ninguém sobre soluções não relacionais e [NoSQL](http://en.wikipedia.org/wiki/NoSQL), etc. Apenas quero compartilhar um pouco das minhas aventuranças(pouco mais de 2h de leituras e console applications) com vocês tentando expandir um pouco o batbelt :P[![](http://viniciusquaiato.com/images_posts/logo-mongodb1-300x100.png "MongoDB")](http://viniciusquaiato.com/images_posts/logo-mongodb1.png)
+Fala galera. Não é bem de hoje que minha "revolta" com bancos de dados relacionais começou. Eu acho sim que os bancos relacionais possuem sua serventia, mas eu comecei a desconfiar que eles não eram a "bala de prata" e solução para todos os problemas do mundo(incluindo a fome e a miséria como pregam os DBAs).Eu também sempre questionei a normalização e des(ou de)normalização. Acho que o ato de des(ou de)normalizar algo em um banco relacional já é um indício de que algo está fora dos padrões.Bom eu não vou tentar envangelizar ninguém sobre soluções não relacionais e [NoSQL](http://en.wikipedia.org/wiki/NoSQL), etc. Apenas quero compartilhar um pouco das minhas aventuranças(pouco mais de 2h de leituras e console applications) com vocês tentando expandir um pouco o batbelt :P
+
+[![](/images_posts/logo-mongodb1-300x100.png "MongoDB")](/images_posts/logo-mongodb1.png)
 
 # MongoDB
 Decidi começar a brincadeira com o [MongoBD](http://www.mongodb.org/). Não sei exatamente o que me levou a começar com o [Mongo](http://www.mongodb.org/), poderia ter sido [Cassandra](http://cassandra.apache.org/), [Redis](http://code.google.com/p/redis/), [CouchDB](http://couchdb.apache.org/), [RavenDB](http://ravendb.net/).<blockquote>MongoDB (from "humongous") is a scalable, high-performance, open source, document-oriented database. Written in C++.</blockquote>
@@ -29,7 +31,9 @@ Decidi começar a brincadeira com o [MongoBD](http://www.mongodb.org/). Não sei
 ### Document Oriented
 
 
-MongoDB é baseado em documentos. Estes documentos são armazenados utilizando [BSON(Binary JSON)](http://bsonspec.org/).Digamos, a grosso modo, que um documento é um grafo de objetos. Desta maneira você armazena grafos de objetos e não linhas de dados.A [normalização no MongoDB](http://www.mongodb.org/display/DOCS/Schema+Design) se dá neste nível. Você deve analisar quais objetos "merecem" ter sua própria collection no database e quais devem apenas estar contidos dentro de outros documentos.Veja esta imagem do próprio site do MongoDB:[![referencias entre documentos no MongoDB](http://viniciusquaiato.com/images_posts/referencias-entre-documentos.png "referencias entre documentos no MongoDB")](http://viniciusquaiato.com/images_posts/referencias-entre-documentos.png)
+MongoDB é baseado em documentos. Estes documentos são armazenados utilizando [BSON(Binary JSON)](http://bsonspec.org/).Digamos, a grosso modo, que um documento é um grafo de objetos. Desta maneira você armazena grafos de objetos e não linhas de dados.A [normalização no MongoDB](http://www.mongodb.org/display/DOCS/Schema+Design) se dá neste nível. Você deve analisar quais objetos "merecem" ter sua própria collection no database e quais devem apenas estar contidos dentro de outros documentos.Veja esta imagem do próprio site do MongoDB:
+
+[![referencias entre documentos no MongoDB](/images_posts/referencias-entre-documentos.png "referencias entre documentos no MongoDB")](/images_posts/referencias-entre-documentos.png)
 
 Nesta imagem podemos ver que o documento _student_ possui dentro dele um documento _address_ e documentos _score_. Isto quer dizer que não há necessidade de _address_ e _score_ terem suas "próprias tabelas".Além disso existe uma collection para os documents _course_.Isto é apenas uma das particularidas do MongoDB. Vocês podem conferir uma série de features e seus detalhamentos no próprio site do MongoDB: - [Indexes](http://www.mongodb.org/display/DOCS/Indexes)
 - [Replication & High Availability](http://www.mongodb.org/display/DOCS/Replication)
@@ -99,7 +103,7 @@ Este comando vai nos retornar um cursor para os elementos da nossa collection. N
 Para selecionarmos apenas um documento filtrando por alguma de suas propriedades:
 {% highlight csharp %}
 > db.Pessoas.find({
-dade:25}
+idade:25}
 );
     { "_id" : ObjectId("4dcec4b993d74e78121d4312"), "nome" : "vinicius", "idade" : 25 }
 

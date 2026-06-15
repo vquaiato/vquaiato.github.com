@@ -48,11 +48,18 @@ Tudo que precisaremos para que isto funcione é adicionar o seguinte avento Mani
 E no Code behinde:
 {% highlight csharp %}
 
-private void textBlockListTitle_ManipulationDelta(object sender, ManipulationDeltaEventArgs e){    Random random = new Random(DateTime.Now.Millisecond);
-var texto = sender as TextBlock;
-var cor = Color.FromArgb(255,                                (byte)random.Next(256),                                (byte)random.Next(256),                                (byte)random.Next(256));
+private void textBlockListTitle_ManipulationDelta(object sender, ManipulationDeltaEventArgs e)
+{
+    Random random = new Random(DateTime.Now.Millisecond);
+    var texto = sender as TextBlock;
+    var cor = Color.FromArgb(
+        255,
+        (byte)random.Next(256),
+        (byte)random.Next(256),
+        (byte)random.Next(256));
+
     texto.Foreground = new SolidColorBrush(cor);
-    }
+}
 
 {% endhighlight %}
 O código é realmente simples. Este evento é acionado sempre que a manipulação do componente muda, ou seja, quando ele é pressionado e então movido. Imagine-se tocando este texto com os dedos, e então deslizando-o para os lados. Na verdade se você possuir um monitor touchscreen poderá fazer exatamente isso, sem a necessidade do mouse.A solução pode ser baixada [aqui](http://viniciusquaiato.com/files/codesamples/windowsphone7/TouchScreenWindowsPhone7.zip).Lembrando que para rodá-la é necessário estar com o ambiente instalado, isso pode ser visto [aqui](http://viniciusquaiato.com/blog/windows-phone-7-preparando-ambiente-para-desenvolver/).

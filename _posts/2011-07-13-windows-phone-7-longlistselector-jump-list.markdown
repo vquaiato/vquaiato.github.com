@@ -40,8 +40,9 @@ this.longList.ItemsSource = new List<string> { "Item1", "Item2", "Item3", "Item4
 ;
 
 
-    </string>
 {% endhighlight %}
-Com isso teremos um resultado bastante simples como visto abaixo:[![Windows Phone LongListSelector](http://viniciusquaiato.com/images_posts/Windows-Phone-LongListSelector-165x300.png "Windows Phone LongListSelector")](http://viniciusquaiato.com/images_posts/Windows-Phone-LongListSelector.png)
+Com isso teremos um resultado bastante simples como visto abaixo:
+
+[![Windows Phone LongListSelector](/images_posts/Windows-Phone-LongListSelector-165x300.png "Windows Phone LongListSelector")](/images_posts/Windows-Phone-LongListSelector.png)
 
 Acima não há nada de espetacular: é o comportamento de um ListBox como outro qualquer. Mas isso nos ajudará nos próximos passos e te ajudará a familiarizar com o controle. Senão teríamos muita informação de uma só vez.Até a próxima,Vinicius Quaiato.

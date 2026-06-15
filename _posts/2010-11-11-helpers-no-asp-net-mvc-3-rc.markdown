@@ -26,7 +26,9 @@ tags:
 ---
 
 
-Fala galera, montando alguns exemplos para o minicurso de MVC 3, me <del datetime="2010-11-11T11:08:15+00:00">reparei</del> deparei com um <del datetime="2010-11-11T11:08:15+00:00">problema</del> erro criando helpers no Razor com o MVC 3 Release Candidate.Eu estava obtendo o seguinte erro:[![Compilation Error - helpers razor mvc 3 rc](http://viniciusquaiato.com/images_posts/Compilation-Error-helpers-razor-mvc-3-rc-300x257.png "Compilation Error - helpers razor mvc 3 rc")](http://viniciusquaiato.com/images_posts/Compilation-Error-helpers-razor-mvc-3-rc.png)
+Fala galera, montando alguns exemplos para o minicurso de MVC 3, me <del datetime="2010-11-11T11:08:15+00:00">reparei</del> deparei com um <del datetime="2010-11-11T11:08:15+00:00">problema</del> erro criando helpers no Razor com o MVC 3 Release Candidate.Eu estava obtendo o seguinte erro:
+
+[![Compilation Error - helpers razor mvc 3 rc](/images_posts/Compilation-Error-helpers-razor-mvc-3-rc-300x257.png "Compilation Error - helpers razor mvc 3 rc")](/images_posts/Compilation-Error-helpers-razor-mvc-3-rc.png)
 
 Para solucionar esse problema precisamos adicionar estas duas linhas ao arquivo Web.config, na sessão assemblies:
 {% highlight csharp %}

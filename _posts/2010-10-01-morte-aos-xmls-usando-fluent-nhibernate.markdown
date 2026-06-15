@@ -11,7 +11,7 @@ tags:
 - title: NHibernate
   slug: nhibernate
 ---
-[<img src="http://viniciusquaiato.com/images_posts/lago_com_cachoeira_25_facil-150x150.jpg" style="float:left; margin-right: 10px; margin-bottom:10px;" />](http://viniciusquaiato.com/images_posts/lago_com_cachoeira_25_facil.jpg)
+[<img src="/images_posts/lago_com_cachoeira_25_facil-150x150.jpg" style="float:left; margin-right: 10px; margin-bottom:10px;" />](/images_posts/lago_com_cachoeira_25_facil.jpg)
 
 Pois é, algumas coisas incomodam a vida de um desenvolvedor. Dentre elas podemos destacar XMLs de configuração.Não sei exatamente a razão de não gostarmos muito deles, mas fato é que quase ninguém gosta. Como alguns de vocês devem saber o [NHibernate](http://nhforge.org/Default.aspx) é uma das ferramentas mais poderosas no que se diz respeito a ORM na plataforma .NET.
 
@@ -28,7 +28,7 @@ Dentro da página oficial do [Fluent NHibernate](http://fluentnhibernate.org/) t
 ### Referenciando o NHibernate e o Fluent NHibernate no projeto
 Vamos adicionar as seguintes dlls ao nosso projeto:
 
-[<img src="/images_posts/referencias_fluent_nhibernate-300x229.png" class="post_img" />](http://viniciusquaiato.com/images_posts/referencias_fluent_nhibernate.png)
+[<img src="/images_posts/referencias_fluent_nhibernate-300x229.png" class="post_img" />](/images_posts/referencias_fluent_nhibernate.png)
 
 ### Configurando a sessão do NHibernate com Fluent NHibernate
 Agora precisamos configurar a sessão do NHibernate para se conectar ao nosso banco de dados. É claro, não farei isso usando XML e sim o Fluent NH, como mostra o código abaixo:

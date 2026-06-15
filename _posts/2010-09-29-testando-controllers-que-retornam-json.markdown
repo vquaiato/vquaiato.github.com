@@ -47,13 +47,13 @@ public JsonResult DadosJson()    {        return Json(new { Id = 10, Nome = "Vin
 Bastante simples. Estamos apenas retornando 2 valores a serem transformados em Json.Vamos ao nosso teste:
 {% highlight csharp %}
 [TestMethod]
-public void TestMethod1(){
-var controller = new HomeController();
-var result = controller.DadosJson();
-    Assert.AreEqual(@"{
-"Id"":10,""Nome"":""Vinicius""}
-", result.Data);
-    }
+public void TestMethod1()
+{
+    var controller = new HomeController();
+    var result = controller.DadosJson();
+
+    Assert.AreEqual(@"{""Id"":10,""Nome"":""Vinicius""}", result.Data);
+}
 
 {% endhighlight %}
 Isso é o que eu queria fazer, mas infelizmente não é possível.
@@ -62,28 +62,27 @@ Isso é o que eu queria fazer, mas infelizmente não é possível.
 Uma das alternativas, a mais simples ao meu ver, é adicionar estas duas linhas de código ao teste:
 {% highlight csharp %}
 [TestMethod]
-public void TestMethod1(){
-var controller = new HomeController();
-var result = controller.DadosJson();
-var serializer = new JavaScriptSerializer();
-var output = serializer.Serialize(result.Data);
-    Assert.AreEqual(@"{
-"Id"":10,""Nome"":""Vinicius""}
-", output);
-    }
+public void TestMethod1()
+{
+    var controller = new HomeController();
+    var result = controller.DadosJson();
+    var serializer = new JavaScriptSerializer();
+    var output = serializer.Serialize(result.Data);
+
+    Assert.AreEqual(@"{""Id"":10,""Nome"":""Vinicius""}", output);
+}
 
 {% endhighlight %}
 Com o código das **_linhas 7 e 8_** serializamos os nossos dados em forma Json, e podemos utilizá-los em nosso teste para a verificação.Eu achei que houvesse um problema com esse código. Em um primeiro momento pode parecer que este não é exatamente o código que o [ASP.NET MVC](http://aspnet.codeplex.com/) executa, então pode parecer um pouco falho. no entanto, se formos olhar o código fonte do ASP.NET MVC no CodePlex veremos que é basicamente isso mesmo que ele faz:[http://aspnet.codeplex.com/SourceControl/changeset/view/55373#266491](http://aspnet.codeplex.com/SourceControl/changeset/view/55373#266491)Desta forma fica bem claro que ao menos por enquanto este código pode ser utilizado com segurança para testar actions que retornam dados em formato Json.Podemos melhorar um pouco isso, e criar um extension method para o JsonResult e utilizar em nossos testes:
 {% highlight csharp %}
 
-public 
-static class JsonResultTestExtensions{    
-
-public 
-static string GenerateOutputJson(this JsonResult result)    {
-var serializer = new JavaScriptSerializer();
-var output = serializer.Serialize(result.Data);
-return output;
+public static class JsonResultTestExtensions
+{
+    public static string GenerateOutputJson(this JsonResult result)
+    {
+        var serializer = new JavaScriptSerializer();
+        var output = serializer.Serialize(result.Data);
+        return output;
     }
 }
 
@@ -91,13 +90,13 @@ return output;
 _Reparem que este extension method será criado no projeto de testes, ou em uma DLL a ser referenciada apenas nos projetos de testes!_E nosso teste ficaria assim:
 {% highlight csharp %}
 [TestMethod]
-public void TestMethod1(){
-var controller = new HomeController();
-var result = controller.DadosJson();
-    Assert.AreEqual(@"{
-"Id"":10,""Nome"":""Vinicius""}
-", result.GenerateOutputJson());
-    }
+public void TestMethod1()
+{
+    var controller = new HomeController();
+    var result = controller.DadosJson();
+
+    Assert.AreEqual(@"{""Id"":10,""Nome"":""Vinicius""}", result.GenerateOutputJson());
+}
 
 {% endhighlight %}
 Bem mais limpo!

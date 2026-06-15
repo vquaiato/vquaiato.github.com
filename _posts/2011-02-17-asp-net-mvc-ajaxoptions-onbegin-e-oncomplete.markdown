@@ -31,11 +31,15 @@ function complete() {    $("body").removeClass("azul");
 
 
 {% endhighlight %}
-Bastante simples hein?! Sem necessidade de maiores explicações.Bom o efeito pode ser visto abaixo:[![ASP.NET MVC AjaxHelper OnBegin e OnComplete](http://viniciusquaiato.com/images_posts/Ajax-Helper-OnBegin-e-OnComplete-300x256.png "ASP.NET MVC AjaxHelper OnBegin e OnComplete")](http://viniciusquaiato.com/images_posts/Ajax-Helper-OnBegin-e-OnComplete.png)
+Bastante simples hein?! Sem necessidade de maiores explicações.Bom o efeito pode ser visto abaixo:
+
+[![ASP.NET MVC AjaxHelper OnBegin e OnComplete](/images_posts/Ajax-Helper-OnBegin-e-OnComplete-300x256.png "ASP.NET MVC AjaxHelper OnBegin e OnComplete")](/images_posts/Ajax-Helper-OnBegin-e-OnComplete.png)
 
 
 
-Quando a requisição é iniciada o fundo da página é mudado para azul, conforme a função javascript definida.Já ao término da requisição, tudo volta ao normal:[![ASP.NET MVC AjaxHelper OnBegin e OnComplete completo](http://viniciusquaiato.com/images_posts/Ajax-Helper-OnBegin-e-OnComplete-2-300x256.png "ASP.NET MVC AjaxHelper OnBegin e OnComplete completo")](http://viniciusquaiato.com/images_posts/Ajax-Helper-OnBegin-e-OnComplete-2.png)
+Quando a requisição é iniciada o fundo da página é mudado para azul, conforme a função javascript definida.Já ao término da requisição, tudo volta ao normal:
+
+[![ASP.NET MVC AjaxHelper OnBegin e OnComplete completo](/images_posts/Ajax-Helper-OnBegin-e-OnComplete-2-300x256.png "ASP.NET MVC AjaxHelper OnBegin e OnComplete completo")](/images_posts/Ajax-Helper-OnBegin-e-OnComplete-2.png)
 
 É isso aê galera, mais simples que isso só usando updatepanel hein?! #NOT
 

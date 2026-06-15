@@ -56,7 +56,9 @@ var timesClassificados = times.Zip(classifica, (t, c) => Tuple.Create(t, c));
 
 
 
-Na **_linha 3_** o que fizemos é chamar a extension Zip. Passamos então o IEnumerable classifica (1,2,3,4). O segundo argumento é uma Func que recebe 2 parâmetros. O primeiro deles vindo da coleção times, e o segundo vindo de classifica. Então o que fazemos é criar uma Tuple com eses dois valores.O objeto timesClassificados contém 4 items, como pode ser visto abaixo:[![Resultado da utilização do Zip](http://viniciusquaiato.com/images_posts/Resultado1.jpg "Resultado da utilização do Zip")](http://viniciusquaiato.com/images_posts/Resultado1.jpg)
+Na **_linha 3_** o que fizemos é chamar a extension Zip. Passamos então o IEnumerable classifica (1,2,3,4). O segundo argumento é uma Func que recebe 2 parâmetros. O primeiro deles vindo da coleção times, e o segundo vindo de classifica. Então o que fazemos é criar uma Tuple com eses dois valores.O objeto timesClassificados contém 4 items, como pode ser visto abaixo:
+
+[![Resultado da utilização do Zip](/images_posts/Resultado1.jpg "Resultado da utilização do Zip")](/images_posts/Resultado1.jpg)
 
 Eu poderia não criar uma Tuple, poderia criar uma string simplesmente:
 
@@ -74,12 +76,13 @@ E teríamos o mesmo resultado.Ainda poderia usar Linq ao invés de extensions:
 
 {% highlight csharp %}
 
-string[] times = { "Santos", "Santo André", "Grêmio Prudente", "São Paulo", "Corinthians", "Portuguesa" }
-;
-    int[] classifica = { 1, 2, 3, 4, 5, 6 }
-;
-var timesClassificados = from item in times.Zip(classifica, (t, c) => new { Time = t, Posicao = c }
-)                         where item.Posicao <= 4                         select item;
+string[] times = { "Santos", "Santo André", "Grêmio Prudente", "São Paulo", "Corinthians", "Portuguesa" };
+int[] classifica = { 1, 2, 3, 4, 5, 6 };
+
+var timesClassificados =
+    from item in times.Zip(classifica, (t, c) => new { Time = t, Posicao = c })
+    where item.Posicao <= 4
+    select item;
 
 {% endhighlight %}
 

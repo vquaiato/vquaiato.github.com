@@ -26,7 +26,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/CargaPesada-150x150.jpg "Testando Uploads")](http://viniciusquaiato.com/images_posts/CargaPesada.jpg)
+[![](/images_posts/CargaPesada-150x150.jpg "Testando Uploads")](/images_posts/CargaPesada.jpg)
 
 Fala galera, neste terceiro post sobre ASP.NET MVC e testes([post I](http://viniciusquaiato.com/blog/asp-net-mvc-testando-controllers-parte-i/) e [post II](http://viniciusquaiato.com/blog/asp-net-mvc-testando-controllers-parte-ii/)) vou mostrar como testar a action de um controller que realiza upload de arquivos.# Testar um controller que realiza upload de arquivos
 Este não é o teste mais simples, mas também não é complexo. A particularidade aqui é que estou utilizando o Moq, e com ele não consigo dar "bypass" nas propriedades que eu não quero mockar, ou seja, preciso mockar toda a cadeia da chamada (se vocês tiverem uma forma mais simples, é só mandar).
@@ -34,11 +34,13 @@ Este não é o teste mais simples, mas também não é complexo. A particularida
 ### Configurando arquivo Resources
 
 
-Vamos lá, antes de codificar, eu adiciono um arquivo de recursos no projeto de testes e adiciono uma foto como resource:[![](http://viniciusquaiato.com/images_posts/arquivo-resource-300x193.png "Adicionando arquivo resource")](http://viniciusquaiato.com/images_posts/arquivo-resource.png)
+Vamos lá, antes de codificar, eu adiciono um arquivo de recursos no projeto de testes e adiciono uma foto como resource:
+
+[![](/images_posts/arquivo-resource-300x193.png "Adicionando arquivo resource")](/images_posts/arquivo-resource.png)
 
 
 
-[![](http://viniciusquaiato.com/images_posts/adicionando-imagem-como-resource-300x194.png "Adicionando imagem como resource")](http://viniciusquaiato.com/images_posts/adicionando-imagem-como-resource.png)
+[![](/images_posts/adicionando-imagem-como-resource-300x194.png "Adicionando imagem como resource")](/images_posts/adicionando-imagem-como-resource.png)
 
 
 
@@ -64,7 +66,6 @@ var context = new Mock<httpcontextbase>();
     //Act    controllerFotos.Upload();
     //Assert    postedFile.Verify(p => p.SaveAs(It.IsAny<string>()), Times.Once());
     }
-</string></httpcontextbase></httprequestbase></httpfilecollectionbase></httppostedfilebase>
 {% endhighlight %}
 
 

@@ -24,7 +24,9 @@ Feito isso adicione o seguinte código na sua view onde você deseja exibir o Gr
 
     
 {% endhighlight %}
-Pronto, esse é o código necessário para exibir a imagem do Gravatar usando o helper. Precisamos incluir uma referência para o namespace como visto na **_linha 1_**. E depois fazemos a chamada para o helper Gravatar na **_linha 3_**, informando o e-mail associado a uma imagem.O resultado pode ser visto na imagem abaixo:[![Gravatar no ASP.NET MVC 3](http://viniciusquaiato.com/images_posts/Gravatar-300x133.png "Gravatar no ASP.NET MVC 3")](http://viniciusquaiato.com/images_posts/Gravatar.png)
+Pronto, esse é o código necessário para exibir a imagem do Gravatar usando o helper. Precisamos incluir uma referência para o namespace como visto na **_linha 1_**. E depois fazemos a chamada para o helper Gravatar na **_linha 3_**, informando o e-mail associado a uma imagem.O resultado pode ser visto na imagem abaixo:
+
+[![Gravatar no ASP.NET MVC 3](/images_posts/Gravatar-300x133.png "Gravatar no ASP.NET MVC 3")](/images_posts/Gravatar.png)
 
 É isso galera. Esta é uma forma bastante simples de consumir o serviço do Gravatar.
 

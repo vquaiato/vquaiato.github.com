@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![Windows Azure](http://viniciusquaiato.com/images_posts/microsoft-windows-azure-mspmentor-150x150.jpg "Windows Azure")](http://viniciusquaiato.com/images_posts/microsoft-windows-azure-mspmentor.jpg)
+[![Windows Azure](/images_posts/microsoft-windows-azure-mspmentor-150x150.jpg "Windows Azure")](/images_posts/microsoft-windows-azure-mspmentor.jpg)
 
 Para começar a entender um pouco de como a mágica do Windows Azure acontece precisamos compreender  dois elementos que estão "por detrá das cenas": O Fabric e o Fabric Controller.Apesar de não serem muito falados estes dois caras são bastante importantes em todo o processo, vamos entender um pouco o que são e o que fazem.
 

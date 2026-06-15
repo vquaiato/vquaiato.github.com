@@ -17,7 +17,9 @@ tags:
 ---
 
 
-Quando utilizamos o Html helper no ASP.NET MVC temos a opção de passar um dicionário com valores para os atributos HTML, por exemplo id, alt, title, etc.Porém quando queremos passar uma class temos problemas:[![Compilation Error html helper css class](http://viniciusquaiato.com/images_posts/Compilation-Error-html-helper-css-class-300x142.png "Compilation Error html helper css class")](http://viniciusquaiato.com/images_posts/Compilation-Error-html-helper-css-class.png)
+Quando utilizamos o Html helper no ASP.NET MVC temos a opção de passar um dicionário com valores para os atributos HTML, por exemplo id, alt, title, etc.Porém quando queremos passar uma class temos problemas:
+
+[![Compilation Error html helper css class](/images_posts/Compilation-Error-html-helper-css-class-300x142.png "Compilation Error html helper css class")](/images_posts/Compilation-Error-html-helper-css-class.png)
 
 Para utilizarmos o atributo class preciso usar um "@" como mostra o código abaixo:
 {% highlight csharp %}
@@ -26,7 +28,9 @@ Para utilizarmos o atributo class preciso usar um "@" como mostra o código abai
 
 )
 {% endhighlight %}
-E teremos o resultado:[![html helper css class](http://viniciusquaiato.com/images_posts/html-helper-css-class-300x162.png "html helper css class")](http://viniciusquaiato.com/images_posts/html-helper-css-class.png)
+E teremos o resultado:
+
+[![html helper css class](/images_posts/html-helper-css-class-300x162.png "html helper css class")](/images_posts/html-helper-css-class.png)
 
 É issaê.
 

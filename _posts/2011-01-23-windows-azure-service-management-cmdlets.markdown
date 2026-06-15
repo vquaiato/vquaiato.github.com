@@ -34,7 +34,9 @@ Feito isso os cmdlets estarão disponíveis, confira com:
 {% highlight csharp %}
 Get-Command -PSSnapIn AzureManagementToolsSnapIn
 {% endhighlight %}
-E assim veremos a listagem de comandos disponíveis:[![Get-Command Azure Management Tools](http://viniciusquaiato.com/images_posts/get-command-300x157.png "Get-Command Azure Management Tools")](http://viniciusquaiato.com/images_posts/get-command.png)
+E assim veremos a listagem de comandos disponíveis:
+
+[![Get-Command Azure Management Tools](/images_posts/get-command-300x157.png "Get-Command Azure Management Tools")](/images_posts/get-command.png)
 
 Em breve começarei a mostrar como fazer uso dos cmdlets para monitorar e manipular os serviços do Windows Azure.
 

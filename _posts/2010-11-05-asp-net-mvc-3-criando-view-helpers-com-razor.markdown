@@ -20,28 +20,39 @@ Fala galera, pois é, não canso de falar do [ASP.NET MVC 3](http://viniciusquai
 ## Criando um helper com Razor
 
 
-Primeiramente precisamos criar a pasta "App_Code". Os helpers do Razor precisam estar neste folder:[![Criar pasta App_Code para usar Razor helpers](http://viniciusquaiato.com/images_posts/Razor-helpers-298x300.png "Criar pasta App_Code para usar Razor helpers")](http://viniciusquaiato.com/images_posts/Razor-helpers.png)
+Primeiramente precisamos criar a pasta "App_Code". Os helpers do Razor precisam estar neste folder:
+
+[![Criar pasta App_Code para usar Razor helpers](/images_posts/Razor-helpers-298x300.png "Criar pasta App_Code para usar Razor helpers")](/images_posts/Razor-helpers.png)
 
 Agora basta criarmos um arquivo Razor nesta pasta. Vou criar um arquivo chamado "MeuHelper.cshtml" e colocar o código abaixo:**Este código NÃO funciona mais!**
 {% highlight csharp %}
-@helper PrintBlogAddress(){
-isite: http://viniciusquaiato.com}
+@helper PrintBlogAddress()
+{
+    Visite: http://viniciusquaiato.com
+}
 
 {% endhighlight %}
 Na versão RC (e posterior do ASP.NET MVC 3) este código não está mais funcionando. Para que o mesmo funcione você precisa colocar esse conteúdo dentro de alguma marcação HTML:
 {% highlight csharp %}
-@helper PrintBlogAddress(){
-Visite: http://viniciusquaiato.com
+@helper PrintBlogAddress()
+{
+    <span>Visite: http://viniciusquaiato.com</span>
 }
 
 
 
 {% endhighlight %}
 É isso! Este é o processo de criação de um Helper no Razor: muito simples!Primeiro utilizamos a marcação @helper. Com isso informação que estamos criando um helper. Informamos o nome do método e seus parâmetros caso existam.Como estamos trabalhando com [Razor](http://viniciusquaiato.com/blog/asp-net-mvc-3-razor-view-engine/), podemos facilmente mesclar o código HTML com o código C#. No meu caso apenas utilizei código HTML, e escrevi um texto. Ou seja, este meu helper apenas coloca esta frase na tela. Não há necessidade de StringBuilders, trabalhar com response, etc. É tudo Razor!E para utilizar faço a seguinte chamada na minha view:
-{% highlight csharp %}
-<body>    <div>        @MeuHelper.PrintBlogAddress()    </div></body>
+{% highlight html %}
+<body>
+    <div>
+        @MeuHelper.PrintBlogAddress()
+    </div>
+</body>
 {% endhighlight %}
-Mais simples que isso, não sei! Utilizamos o símbolo de @ do Razor para mostrar que queremos "printar" esta informação no response. Depois colocamos o nome do arquivo seguido pelo nome do método. Bastante simples.E como resultado:[![Resultado Razor helper](http://viniciusquaiato.com/images_posts/Resultado-Razor-helper-300x188.png "Resultado Razor helper")](http://viniciusquaiato.com/images_posts/Resultado-Razor-helper.png)
+Mais simples que isso, não sei! Utilizamos o símbolo de @ do Razor para mostrar que queremos "printar" esta informação no response. Depois colocamos o nome do arquivo seguido pelo nome do método. Bastante simples.E como resultado:
+
+[![Resultado Razor helper](/images_posts/Resultado-Razor-helper-300x188.png "Resultado Razor helper")](/images_posts/Resultado-Razor-helper.png)
 
 É isso aê galera. Temos uma maneira bastante simples de criar helpers para trabalhar com HTML.Eu particularmente gosto desta abordagem pois no geral os helpers que criamos existem para lidar com HTML, e o Razor é perfeito para isso. Eu quase acredito que estou trabalhando apenas com HTML (HTML6 talvez? :P).
 

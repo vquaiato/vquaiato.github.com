@@ -20,11 +20,15 @@ Quando estamos falando de [Windows Azure](http://azure.com) e computação na nu
 ## Configurando instâncias e máquinas no Windows Azure no VS2010
 
 
-Vamos utilizar nosso [projeto ASP.NET MVC 3](http://viniciusquaiato.com/blog/windows-azure-rodando-asp-net-mvc-3/) e ver como é feita a configuração de instâncias e máquinas no Windows Azure.[![O projeto Windows Azure com mvc 3](http://viniciusquaiato.com/images_posts/o-projeto-azure-com-mvc-3-239x300.png "O projeto Windows Azure com mvc 3")](http://viniciusquaiato.com/images_posts/o-projeto-azure-com-mvc-3.png)
+Vamos utilizar nosso [projeto ASP.NET MVC 3](http://viniciusquaiato.com/blog/windows-azure-rodando-asp-net-mvc-3/) e ver como é feita a configuração de instâncias e máquinas no Windows Azure.
+
+[![O projeto Windows Azure com mvc 3](/images_posts/o-projeto-azure-com-mvc-3-239x300.png "O projeto Windows Azure com mvc 3")](/images_posts/o-projeto-azure-com-mvc-3.png)
 
 
 
-Vamos então dar um duplo click no Role SiteMVC3 para que seja aberta a tela a segui:[![Configuração do Role no Windows Azure](http://viniciusquaiato.com/images_posts/instancia-padrao-300x245.png "Configuração do Role no Windows Azure")](http://viniciusquaiato.com/images_posts/instancia-padrao.png)
+Vamos então dar um duplo click no Role SiteMVC3 para que seja aberta a tela a segui:
+
+[![Configuração do Role no Windows Azure](/images_posts/instancia-padrao-300x245.png "Configuração do Role no Windows Azure")](/images_posts/instancia-padrao.png)
 
 Reparem que temos uma área destinada a configuração das instâncias de nosso role. Por padrão o role é configurado com uma instância em uma VM de tamanho small.Abaixo você confere os tamanhos de máquinas disponíveis e suas configurações.<table>        <tbody><tr>          <th style="width:150px;
     text-align:left;
@@ -76,26 +80,40 @@ Shared
 2040 GB
 
 
-          </td>        </tr>      </tbody></table>Vamos alterar o valor de **_Instance count_** para 4 e executar nossa aplicação com **_Ctrl + F5_**. Isso fará com que nossa aplicação seja executada com 4 instâncias(quatro máquinas virtuais).Podemos acompanhar isso através do [Compute Emulator](http://msdn.microsoft.com/en-us/library/gg432968.aspx) que é um dos componentes instalados com o SDK do Windows Azure e que nos permite executar, testar e debugar aplicações Azure em nossa máquina local antes de realizar o deploy para produção. Clique com o botão direito no ícone no systray e escolha a opção Show Compute Emulator UI:[![Windows Azure Compute Emulator](http://viniciusquaiato.com/images_posts/Compute-Emulator.png "Windows Azure Compute Emulator")](http://viniciusquaiato.com/images_posts/Compute-Emulator.png)
+</td>        </tr>      </tbody></table>Vamos alterar o valor de **_Instance count_** para 4 e executar nossa aplicação com **_Ctrl + F5_**. Isso fará com que nossa aplicação seja executada com 4 instâncias(quatro máquinas virtuais).Podemos acompanhar isso através do [Compute Emulator](http://msdn.microsoft.com/en-us/library/gg432968.aspx) que é um dos componentes instalados com o SDK do Windows Azure e que nos permite executar, testar e debugar aplicações Azure em nossa máquina local antes de realizar o deploy para produção. Clique com o botão direito no ícone no systray e escolha a opção Show Compute Emulator UI:
+
+[![Windows Azure Compute Emulator](/images_posts/Compute-Emulator.png "Windows Azure Compute Emulator")](/images_posts/Compute-Emulator.png)
 
 
 
-[![Exibindo Windows Azure Compute Emulator UI](http://viniciusquaiato.com/images_posts/Exeibindo-Compute-Emulator-UI-300x155.png "Exibindo Windows Azure Compute Emulator UI")](http://viniciusquaiato.com/images_posts/Exeibindo-Compute-Emulator-UI.png)
+[![Exibindo Windows Azure Compute Emulator UI](/images_posts/Exeibindo-Compute-Emulator-UI-300x155.png "Exibindo Windows Azure Compute Emulator UI")](/images_posts/Exeibindo-Compute-Emulator-UI.png)
 
 
 
-Feito isso teremos uma tela parecida com esta onde são exibidas nossas instâncias(ou máquinas virtuais):[![Windows Azure Compute Emulator UI](http://viniciusquaiato.com/images_posts/Windows-Azure-Compute-Emulator-UI-300x190.png "Windows Azure Compute Emulator UI")](http://viniciusquaiato.com/images_posts/Windows-Azure-Compute-Emulator-UI.png)
+Feito isso teremos uma tela parecida com esta onde são exibidas nossas instâncias(ou máquinas virtuais):
+
+[![Windows Azure Compute Emulator UI](/images_posts/Windows-Azure-Compute-Emulator-UI-300x190.png "Windows Azure Compute Emulator UI")](/images_posts/Windows-Azure-Compute-Emulator-UI.png)
 
 Com isso podemos acompanhar e monitorar as instâncias da nossa aplicação de forma local.
 
 ## Configurando instâncias e máquinas no Windows Azure via XML
 A edição e configuração da quantidade de instâncias e o tamanho das máquinas também podem ser feitas através de XMLs para quem não trabalhar com Visual Studio.Na nossa solution temos dois arquivos no projeto Azure que contém estas informações: **_Serviceconfiguration.cscfg_** e **_ServiceDefinition.csdef_** (cs no nome dos arquivos não é de C# e sim de Cloud Service).No arquivo **_ServiceConfiguration.cscfg_** configuramos quantas instâncias do nosso role(aplicação) queremos, veja abaixo na **_linha 4_**:
-{% highlight csharp %}
-    <instances count="4" />    <configurationsettings>      <setting name="Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString" value="UseDevelopmentStorage=true" />    </configurationsettings>  </role></serviceconfiguration>
+{% highlight xml %}
+<ServiceConfiguration serviceName="SiteAzure" osFamily="1" osVersion="*">
+  <Role name="SiteMVC3">
+    <Instances count="4" />
+    <ConfigurationSettings>
+      <Setting name="Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString"
+               value="UseDevelopmentStorage=true" />
+    </ConfigurationSettings>
+  </Role>
+</ServiceConfiguration>
 {% endhighlight %}
 E no arquivo **_ServiceDefinition.csdef_** configuramos entre outras informações o tamanho da máquina virtual, veja na **_linha 3_** o atributo vmsize.
-{% highlight csharp %}
-  <webrole name="SiteMVC3" vmsize="Small" /></servicedefinition>
+{% highlight xml %}
+<ServiceDefinition name="SiteAzure">
+  <WebRole name="SiteMVC3" vmsize="Small" />
+</ServiceDefinition>
 {% endhighlight %}
 (em outro post detalharemos mais estes arquivos e o Service Model do Windows Azure)
 

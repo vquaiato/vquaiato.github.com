@@ -18,38 +18,56 @@ tags:
 [Na primeira parte deste post](http://viniciusquaiato.com/blog/asp-net-mvc-3-razor-templates/) vimos como o [Razor](http://viniciusquaiato.com/blog/asp-net-mvc-3-razor-view-engine/) trabalha o conceito de MasterPages/Layout Pages, e o RenderBody, que é o método padrão para renderização do conteúdo customizado.Agora veremos como criar nossas proprias sections ou áreas dentro da nossas MasterPage utilizando o Razor.
 
 ### Criando nossas próprias sections com Razor
-a href="http://viniciusquaiato.com/blog/asp-net-mvc-3-razor-templates/">No post anterior nossa MasterPage tinha o seguinte conteúdo:
-{% highlight csharp %}
-<head><title>@View.Title</title></head><body><div>@RenderBody()</div></body></html>
+No post anterior nossa MasterPage tinha o seguinte conteúdo:
+{% highlight html %}
+<html>
+<head>
+    <title>@View.Title</title>
+</head>
+<body>
+    <div>@RenderBody()</div>
+</body>
+</html>
 {% endhighlight %}
 O único lugar que poderia variar e ter um código específico era no local da chamada @RenderBody. Agora criaremos nosas sections, vejamos um exemplo:
-{% highlight csharp %}
-<head><title>@View.Title</title></head><body>        <div>@RenderSection("Superior")</div><div>@RenderBody()</div>         @RenderSection("Gadget")</body></html>
+{% highlight html %}
+<html>
+<head>
+    <title>@View.Title</title>
+</head>
+<body>
+    <div>@RenderSection("Superior")</div>
+    <div>@RenderBody()</div>
+    @RenderSection("Gadget")
+</body>
+</html>
 {% endhighlight %}
 Com isto estamos dizendo que nossas páginas possuirão um section chamada "Superior", que podemos imaginar como sendo uma área para menu, banners, algo do tipo. E também uma section chamada "Gadget" onde podemos definir um gadget qualquer no site.
 
 ### Criando as sections na view com Razor
 Agora basta que em nossa View criemos as duas sections, como mostra o exemplo abaixo:
-{% highlight csharp %}
-@model dynamic@{
-iew.Title = "Index";
+{% highlight html %}
+@model dynamic
+
+@{
+    View.Title = "Index";
     Layout = "~/Views/Shared/_LayoutPage1.cshtml";
-    }
-@section Superior{
-Esta é a section superior
 }
 
+@section Superior {
+    Esta é a section superior
+}
 
 ## Olá @Model.Nome
-@section Gadget{
-div style="width:200px;
-    border:2px solid #ffcc00;
-    ">Este é um gadget qualquer</div>}
+
+@section Gadget {
+    <div style="width:200px; border:2px solid #ffcc00;">
+        Este é um gadget qualquer
+    </div>
+}
 
 {% endhighlight %}
-Reparem que fazemos isso utilizando a sintaxe do Razor: @section NomeSection{
-* conteúdo */}
-.É uma maneira bastante simples de trabalhar com as sections.Você deve estar se perguntando: "Ah ok. Bacana, mas eu sou obrigado a criar TODAS as sections?".
+Reparem que fazemos isso utilizando a sintaxe do Razor: `@section NomeSection { conteúdo }`.É uma maneira bastante simples de trabalhar com as sections.Você deve estar se perguntando: "Ah ok. Bacana, mas eu sou obrigado a criar TODAS as sections?".
 
 ### Trabalhando com sections opcionais no Razor
 A resposta para a pergunta acima é: não! Você pode trabalhar com sections opcionais. Ou seja, a definição da sections nas views passa a ser opcional.Voltando ao nosso exemplo, a section Gadget é candidata a ser uma section opcional, vamos então alterar nossa MasterPage Razor:

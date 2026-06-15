@@ -32,10 +32,12 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/tagcloud-150x150.png "TagCloud TDC2010")](http://viniciusquaiato.com/images_posts/tagcloud.png)
+[![](/images_posts/tagcloud-150x150.png "TagCloud TDC2010")](/images_posts/tagcloud.png)
 
 
 
-Fala galera, semana passada comecei a desenvolver uma aplicação de TagCloud para exibir "o que estava bombando" no [TDC 2010](http://thedevelopersconference.com.br).Comecei a desenvolver a aplicação no domingo, mas não terminei. Então fiz um "pareamento" com o Giovanni Bassi, e ajudei ele a terminar a aplicação dele. E mais à noite finalizei a minha.A aplicação está rodando aqui: [http://apps.viniciusquaiato.com/tagcloud](http://apps.viniciusquaiato.com/tagcloud)O fonte está disponível aqui: [http://tdcwords.codeplex.com](http://tdcwords.codeplex.com)A aplicação foi feita usando bibliotecas nativas do .NET 4.0, com ASP.NET MVC 2 e usando testes unitários.O tempo de desenvolvimento foi de cerca de 1:30h, mas somando o pareamento com o Giovanni diria que foram 2h ou pouco mais que isso, afinal o pareamento agregou conhecimento.[![](http://viniciusquaiato.com/images_posts/testes-300x192.jpg "Os testes")](http://viniciusquaiato.com/images_posts/testes.jpg)
+Fala galera, semana passada comecei a desenvolver uma aplicação de TagCloud para exibir "o que estava bombando" no [TDC 2010](http://thedevelopersconference.com.br).Comecei a desenvolver a aplicação no domingo, mas não terminei. Então fiz um "pareamento" com o Giovanni Bassi, e ajudei ele a terminar a aplicação dele. E mais à noite finalizei a minha.A aplicação está rodando aqui: [http://apps.viniciusquaiato.com/tagcloud](http://apps.viniciusquaiato.com/tagcloud)O fonte está disponível aqui: [http://tdcwords.codeplex.com](http://tdcwords.codeplex.com)A aplicação foi feita usando bibliotecas nativas do .NET 4.0, com ASP.NET MVC 2 e usando testes unitários.O tempo de desenvolvimento foi de cerca de 1:30h, mas somando o pareamento com o Giovanni diria que foram 2h ou pouco mais que isso, afinal o pareamento agregou conhecimento.
+
+[![](/images_posts/testes-300x192.jpg "Os testes")](/images_posts/testes.jpg)
 
 

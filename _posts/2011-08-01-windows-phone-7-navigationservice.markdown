@@ -20,7 +20,9 @@ Para navigarmos entre páginas em nossas aplicações no Windows Phone fazemos u
 ## Navegando entre páginas no Windows Phone
 
 
-Chega de blá blá blá... Vamos criar uma aplicação para Windows Phone e criar uma interface parecida com esta:[![Windows Phone NavigationService exemplo](http://viniciusquaiato.com/images_posts/Windows-Phone-NavigationService-exemplo-165x300.png "Windows Phone NavigationService exemplo")](http://viniciusquaiato.com/images_posts/Windows-Phone-NavigationService-exemplo.png)
+Chega de blá blá blá... Vamos criar uma aplicação para Windows Phone e criar uma interface parecida com esta:
+
+[![Windows Phone NavigationService exemplo](/images_posts/Windows-Phone-NavigationService-exemplo-165x300.png "Windows Phone NavigationService exemplo")](/images_posts/Windows-Phone-NavigationService-exemplo.png)
 
 Esta página contém simplesmente um TextBlock com o evento Tap configurado da seguinte forma:
 {% highlight csharp %}
@@ -31,7 +33,9 @@ private void TextBlock_Tap(object sender, GestureEventArgs e){    NavigationServ
 
 
 {% endhighlight %}
- Tudo que precisamos para navegar para uma outra página é chamar o método Nagivate da classe NavigationService passando a uri da página.É importante observar que o tipo de URI neste caso precisa ser UriKind.Relative quando estivermos trabalhando com Windows Phone.PageFoo.xaml nada mais é do que uma página com um texto:[![Windows Phone NavigationService](http://viniciusquaiato.com/images_posts/Windows-Phone-NavigationService-exemplo-2-165x300.png "Windows Phone NavigationService")](http://viniciusquaiato.com/images_posts/Windows-Phone-NavigationService-exemplo-2.png)
+Tudo que precisamos para navegar para uma outra página é chamar o método Nagivate da classe NavigationService passando a uri da página.É importante observar que o tipo de URI neste caso precisa ser UriKind.Relative quando estivermos trabalhando com Windows Phone.PageFoo.xaml nada mais é do que uma página com um texto:
+
+[![Windows Phone NavigationService](/images_posts/Windows-Phone-NavigationService-exemplo-2-165x300.png "Windows Phone NavigationService")](/images_posts/Windows-Phone-NavigationService-exemplo-2.png)
 
 Faça o **download **dos exemplos aqui: [https://github.com/vquaiato/windowsphone-navigation-samples](https://github.com/vquaiato/windowsphone-navigation-samples)
 

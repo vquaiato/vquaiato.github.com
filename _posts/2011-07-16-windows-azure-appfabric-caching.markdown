@@ -20,7 +20,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/diag-caching-sm.gif "Windows Azure AppFabric Caching")](http://viniciusquaiato.com/images_posts/diag-caching-sm.gif)
+[![](/images_posts/diag-caching-sm.gif "Windows Azure AppFabric Caching")](/images_posts/diag-caching-sm.gif)
 
 Fala galera, beleza? Falando mais um pouco sobre o [Windows Azure](http://viniciusquaiato.com/blog/category/windows-azure/ "Windows Azure") vamos configurar o Windows Azure AppFabric Caching para utilizarmos o mesmo em nossas aplicações na nuvem.
 
@@ -33,19 +33,25 @@ Uma das soluções oferecidas pelo Windows Azure AppFabric é o [Windows Azure A
 ## Habilitando o Windows Azure AppFabric Caching
 
 
-Acesse o painel de controle de sua conta do Windows Azure:[![Windows Azure Portal - AppFabric](http://viniciusquaiato.com/images_posts/Program-Manager_2011-07-14_20-02-47-300x162.png "Windows Azure Portal - AppFabric")](http://viniciusquaiato.com/images_posts/Program-Manager_2011-07-14_20-02-47.png)
+Acesse o painel de controle de sua conta do Windows Azure:
+
+[![Windows Azure Portal - AppFabric](/images_posts/Program-Manager_2011-07-14_20-02-47-300x162.png "Windows Azure Portal - AppFabric")](/images_posts/Program-Manager_2011-07-14_20-02-47.png)
 
 
 
-Após selecionar a opção "Acces Control, Service Bus & Caching", selecione o item "caching" e depois "new":[![Windows Azure Portal - AppFabric Caching](http://viniciusquaiato.com/images_posts/Greenshot_2011-07-14_20-04-04-300x162.png "Windows Azure Portal - AppFabric Caching")](http://viniciusquaiato.com/images_posts/Greenshot_2011-07-14_20-04-04.png)
+Após selecionar a opção "Acces Control, Service Bus & Caching", selecione o item "caching" e depois "new":
+
+[![Windows Azure Portal - AppFabric Caching](/images_posts/Greenshot_2011-07-14_20-04-04-300x162.png "Windows Azure Portal - AppFabric Caching")](/images_posts/Greenshot_2011-07-14_20-04-04.png)
 
 
 
-Após escolhermos o nome para nosso "namespace" de caching o mesmo será criado de acordo com nossas configurações (é possível alterar o tamanho do caching depois, não se preocupe).[![Windows Azure Portal - AppFabric Caching](http://viniciusquaiato.com/images_posts/Greenshot_2011-07-14_20-05-20-300x162.png "Windows Azure Portal - AppFabric Caching")](http://viniciusquaiato.com/images_posts/Greenshot_2011-07-14_20-05-20.png)
+Após escolhermos o nome para nosso "namespace" de caching o mesmo será criado de acordo com nossas configurações (é possível alterar o tamanho do caching depois, não se preocupe).
+
+[![Windows Azure Portal - AppFabric Caching](/images_posts/Greenshot_2011-07-14_20-05-20-300x162.png "Windows Azure Portal - AppFabric Caching")](/images_posts/Greenshot_2011-07-14_20-05-20.png)
 
 
 
-[![Windows Azure Portal - AppFabric Caching](http://viniciusquaiato.com/images_posts/Greenshot_2011-07-14_20-08-48-300x162.png "Windows Azure Portal - AppFabric Caching")](http://viniciusquaiato.com/images_posts/Greenshot_2011-07-14_20-08-48.png)
+[![Windows Azure Portal - AppFabric Caching](/images_posts/Greenshot_2011-07-14_20-08-48-300x162.png "Windows Azure Portal - AppFabric Caching")](/images_posts/Greenshot_2011-07-14_20-08-48.png)
 
 Pronto! Nosso Windows Azure AppFabric Caching está criado e pronto para ser utilizado. No próximo post veremos como utilizar o Windows Azure AppFabric Caching para ser nosso provider de SessionState para aplicacões ASP.NET no Windows Azure.
 

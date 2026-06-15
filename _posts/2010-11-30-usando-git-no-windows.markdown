@@ -17,7 +17,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/github-profile-200x300.png "github-profile")](http://viniciusquaiato.com/images_posts/github-profile.png)
+[![](/images_posts/github-profile-200x300.png "github-profile")](/images_posts/github-profile.png)
 
 Bom, para quem ainda não sabe [Git](http://git-scm.com/) é um [sistema de controle de versão distribuído](http://en.wikipedia.org/wiki/Distributed_Version_Control_System). Esqueça o mundo [TFS](http://en.wikipedia.org/wiki/Team_Foundation_Server) um pouco, pois o Git é bem diferente dele! Este não é exatamente um post sobre o que é um controle de versão distribuído, suas características ou benefícios. Este é um post que mostra como configurar um ambiente para trabalhar com Git(e GitHub) no Windows.
 
@@ -37,7 +37,7 @@ git init
 
 Pronto! Você verá a seguinte mensagem:
 
-[![Criando Repositorio Git no Windows](http://viniciusquaiato.com/images_posts/Criando-Repositorio-300x87.png "Criando Repositorio Git no Windows")](http://viniciusquaiato.com/images_posts/Criando-Repositorio.png)
+[![Criando Repositorio Git no Windows](/images_posts/Criando-Repositorio-300x87.png "Criando Repositorio Git no Windows")](/images_posts/Criando-Repositorio.png)
 
 O que fizemos acima foi criar uma nova pasta (mkdir), depois entramos nessa pasta (cd). Por fim iniciamos um repositório Git (git init). Simples né?!
 
@@ -85,7 +85,7 @@ ssh git@github.com
 
 Se tudo der certo sua senha(passphrase) será solicitada e você receberá uma mensagem semelhante a esta:
 
-[![github ssh](http://viniciusquaiato.com/images_posts/ssh-300x39.png "github ssh")](http://viniciusquaiato.com/images_posts/ssh.png)
+[![github ssh](/images_posts/ssh-300x39.png "github ssh")](/images_posts/ssh.png)
 
 (se você tiver problemas, pode conferir este [tutorial sobre a geração da key](http://help.github.com/msysgit-key-setup/) também.)Agora você só precisa criar um repositório no GitHub e logo em seguida ele lhe dará as informações sobre como enviar do seu repositório local para o repositório do GitHub. Existem alguns [livros sobre Git](http://www.amazon.co.uk/s/ref=nb_sb_noss?url=search-alias%3Daps&field-keywords=git&x=0&y=0) na Amazon também.
 

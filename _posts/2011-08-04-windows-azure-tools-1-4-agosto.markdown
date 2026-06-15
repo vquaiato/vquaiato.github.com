@@ -14,36 +14,46 @@ tags:
 ---
 
 
-Fala galera, acaba de sair mais um update das ferramentas do [Windows Azure](http://viniciusquaiato.com/blog/category/windows-azure/) para Visual Studio.Diretamente ao ponto, a instalação pode ser feita via Web Platform Installer:[![Windows Azure Tools Agosto](http://viniciusquaiato.com/images_posts/Windows-AZure-Tools-Agosto-300x207.png "Windows Azure Tools Agosto")](http://viniciusquaiato.com/images_posts/Windows-AZure-Tools-Agosto.png)
+Fala galera, acaba de sair mais um update das ferramentas do [Windows Azure](http://viniciusquaiato.com/blog/category/windows-azure/) para Visual Studio.Diretamente ao ponto, a instalação pode ser feita via Web Platform Installer:
+
+[![Windows Azure Tools Agosto](/images_posts/Windows-AZure-Tools-Agosto-300x207.png "Windows Azure Tools Agosto")](/images_posts/Windows-AZure-Tools-Agosto.png)
 
 
 
 ## ASP.NET MVC 3 no Windows Azure
 
 
-Com este update temos um web role ASP.NET MVC 3 de forma antiva, já não precisamos mais fazer nenhum workaroud para isso. Este tipo de web role já fará o deploy de todos os assemblies necessários sem nenhuma tarefa adicional: [![Windows Azure ASP NET MVC 3 Web Role](http://viniciusquaiato.com/images_posts/Windows-Azure-ASP-NET-MVC-3-Web-Role-300x190.png "Windows Azure ASP NET MVC 3 Web Role")](http://viniciusquaiato.com/images_posts/Windows-Azure-ASP-NET-MVC-3-Web-Role.png)
+Com este update temos um web role ASP.NET MVC 3 de forma antiva, já não precisamos mais fazer nenhum workaroud para isso. Este tipo de web role já fará o deploy de todos os assemblies necessários sem nenhuma tarefa adicional:
+
+[![Windows Azure ASP NET MVC 3 Web Role](/images_posts/Windows-Azure-ASP-NET-MVC-3-Web-Role-300x190.png "Windows Azure ASP NET MVC 3 Web Role")](/images_posts/Windows-Azure-ASP-NET-MVC-3-Web-Role.png)
 
 
 
 ## Múltiplas configurações para o mesmo serviço
 
 
-Esta novidade nos permite ter mais de uma configuração para um mesmo serviço e então escolher qual utilizar. Por exemplo uma configuração para utilizar o Azure Tables local e outra para utilziar o de produção, e quando estiver em desenvolvimento utiliza-se a configuração local.[![Windows Azure Multiplas Configuracoes de Servico](http://viniciusquaiato.com/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico-300x177.png "Windows Azure Multiplas Configuracoes de Servico")](http://viniciusquaiato.com/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico.png)
+Esta novidade nos permite ter mais de uma configuração para um mesmo serviço e então escolher qual utilizar. Por exemplo uma configuração para utilizar o Azure Tables local e outra para utilziar o de produção, e quando estiver em desenvolvimento utiliza-se a configuração local.
+
+[![Windows Azure Multiplas Configuracoes de Servico](/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico-300x177.png "Windows Azure Multiplas Configuracoes de Servico")](/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico.png)
 
 
 
-E temos uma pequena tela para gerenciar isso, onde é possível realizar uma cópia de uma configuração já existente:[![Windows Azure Multiplas Configuracoes de Servico 2](http://viniciusquaiato.com/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico-2.png "Windows Azure Multiplas Configuracoes de Servico 2")](http://viniciusquaiato.com/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico-2.png)
+E temos uma pequena tela para gerenciar isso, onde é possível realizar uma cópia de uma configuração já existente:
+
+[![Windows Azure Multiplas Configuracoes de Servico 2](/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico-2.png "Windows Azure Multiplas Configuracoes de Servico 2")](/images_posts/Windows-Azure-Multiplas-Configuracoes-de-Servico-2.png)
 
 
 
 ## Windows Azure Profiling
 
 
-Agora é possível habilitar alguns tipo de profiling durante o deploy de nossas aplicações, com isso conseguiremos ter algum relatório sobre como nossa aplicação está se comportando. Tudo isso agora vem integrado com o Visual Studio, bastando 3 cliques para habilitar:[![Windows Azure Profiling](http://viniciusquaiato.com/images_posts/Windows-Azure-Profiling-246x300.png "Windows Azure Profiling")](http://viniciusquaiato.com/images_posts/Windows-Azure-Profiling.png)
+Agora é possível habilitar alguns tipo de profiling durante o deploy de nossas aplicações, com isso conseguiremos ter algum relatório sobre como nossa aplicação está se comportando. Tudo isso agora vem integrado com o Visual Studio, bastando 3 cliques para habilitar:
+
+[![Windows Azure Profiling](/images_posts/Windows-Azure-Profiling-246x300.png "Windows Azure Profiling")](/images_posts/Windows-Azure-Profiling.png)
 
 
 
-[![Windows Azure Profiling types](http://viniciusquaiato.com/images_posts/Windows-Azure-Profiling-types-300x232.png "Windows Azure Profiling types")](http://viniciusquaiato.com/images_posts/Windows-Azure-Profiling-types.png)
+[![Windows Azure Profiling types](/images_posts/Windows-Azure-Profiling-types-300x232.png "Windows Azure Profiling types")](/images_posts/Windows-Azure-Profiling-types.png)
 
 Para [informações detalhadas sobre cada um dos tipos veja aqui no MSDN](http://msdn.microsoft.com/en-us/library/hh369930.aspx).
 

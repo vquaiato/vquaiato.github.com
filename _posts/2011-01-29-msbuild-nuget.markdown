@@ -19,11 +19,57 @@ Já vimos que [criar pacotes para o NuGet](http://viniciusquaiato.com/blog/criar
 
 ## Criando script de build para MSBuild
 Um dos primeiros passos para automatizar o processo de build é a criação de um arquivo de build. Para este exemplo vamos utilizar um arquivo para o [MSBuild](http://msdn.microsoft.com/en-us/library/ms171452(v=vs.90).aspx) que é o utilitário de build que acompanha o .NET Framework.Com o MSBuild temos independência do Visual Studio, ou seja não precisamos do Visual Studio para "buildar" nossa aplicação. Com isso temos a possibilidade de criar um servidor de build (assunto para um próximo post).O arquivo de build que vamos utilizar pode ser visto abaixo:
-{% highlight csharp %}
-Release</configuration>      <basedir>$(MSBuildProjectDirectory)</basedir>        <builddir>$(BaseDir)\build</builddir>    <builddirbin>$(BaseDir)\build\bin</builddirbin>    <nugetspecdir>$(BaseDir)</nugetspecdir>    <packagedir>$(BuildDir)\Packages</packagedir>    <nugetspectempdir>$(PackageDir)\temp\MVCTestsEx\</nugetspectempdir>    <solutionfile>$(BaseDir)\src\mvctestsex\MVCTestsExSolution.sln</solutionfile>    <msbuildextensions>$(BaseDir)\lib\MSBuildCommunityTasks\msbuild.community.tasks.dll</msbuildextensions>  </propertygroup>   <usingtask assemblyfile="$(MSBuildExtensions)" taskname="MSBuild.Community.Tasks.XmlUpdate" />   <target name="default" dependsontargets="Compile;
-    Copy;
-    Package;
-    Clean" />   <target name="Compile">    <msbuild projects="$(SolutionFile)" properties="Configuration=$(Configuration)" />  </target>    <target name="Copy">    <itemgroup>      <mainbinaries include="$(BaseDir)\src\MVCTestsEx\MVCTestsEx\bin\$(Configuration)\**\*.*" />    </itemgroup>     <copy sourcefiles="@(MainBinaries)" destinationfolder="$(BuildDirBin)" />    <copy sourcefiles="@(MainBinaries)" destinationfolder="$(NuGetSpecTempDir)\bin" />    <copy sourcefiles="$(NuGetSpecDir)\MVCTestsEx.nuspec" destinationfolder="$(NuGetSpecTempDir)" />  </target>   <target name="Package">     <getassemblyidentity assemblyfiles="$(BuildDirBin)\MVCTestsEx.dll">      <output taskparameter="Assemblies" itemname="AsmInfo" />    </getassemblyidentity>     <xmlupdate namespace="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd" xmlfilename="$(PackageDir)\temp\MVCTestsEx\MVCTestsEx.nuspec" xpath="/package/metadata/version" value="%(AsmInfo.Version)" />     <message text="Creating the package" />    <nuget packagedir="$(PackageDir)" specfile="$(NuGetSpecTempDir)\MVCTestsEx.nuspec" />  </target>    <target name="Clean">    <removedir directories="$(NuGetSpecTempDir)..\" />  </target></project>
+{% highlight xml %}
+<Project DefaultTargets="default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration>Release</Configuration>
+    <BaseDir>$(MSBuildProjectDirectory)</BaseDir>
+    <BuildDir>$(BaseDir)\build</BuildDir>
+    <BuildDirBin>$(BaseDir)\build\bin</BuildDirBin>
+    <NuGetSpecDir>$(BaseDir)</NuGetSpecDir>
+    <PackageDir>$(BuildDir)\Packages</PackageDir>
+    <NuGetSpecTempDir>$(PackageDir)\temp\MVCTestsEx\</NuGetSpecTempDir>
+    <SolutionFile>$(BaseDir)\src\mvctestsex\MVCTestsExSolution.sln</SolutionFile>
+    <MSBuildExtensions>$(BaseDir)\lib\MSBuildCommunityTasks\msbuild.community.tasks.dll</MSBuildExtensions>
+  </PropertyGroup>
+
+  <UsingTask AssemblyFile="$(MSBuildExtensions)" TaskName="MSBuild.Community.Tasks.XmlUpdate" />
+
+  <Target Name="default" DependsOnTargets="Compile;Copy;Package;Clean" />
+
+  <Target Name="Compile">
+    <MSBuild Projects="$(SolutionFile)" Properties="Configuration=$(Configuration)" />
+  </Target>
+
+  <Target Name="Copy">
+    <ItemGroup>
+      <MainBinaries Include="$(BaseDir)\src\MVCTestsEx\MVCTestsEx\bin\$(Configuration)\**\*.*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(MainBinaries)" DestinationFolder="$(BuildDirBin)" />
+    <Copy SourceFiles="@(MainBinaries)" DestinationFolder="$(NuGetSpecTempDir)\bin" />
+    <Copy SourceFiles="$(NuGetSpecDir)\MVCTestsEx.nuspec" DestinationFolder="$(NuGetSpecTempDir)" />
+  </Target>
+
+  <Target Name="Package">
+    <GetAssemblyIdentity AssemblyFiles="$(BuildDirBin)\MVCTestsEx.dll">
+      <Output TaskParameter="Assemblies" ItemName="AsmInfo" />
+    </GetAssemblyIdentity>
+
+    <XmlUpdate
+      Namespace="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd"
+      XmlFileName="$(PackageDir)\temp\MVCTestsEx\MVCTestsEx.nuspec"
+      XPath="/package/metadata/version"
+      Value="%(AsmInfo.Version)" />
+
+    <Message Text="Creating the package" />
+    <NuGet PackageDir="$(PackageDir)" SpecFile="$(NuGetSpecTempDir)\MVCTestsEx.nuspec" />
+  </Target>
+
+  <Target Name="Clean">
+    <RemoveDir Directories="$(NuGetSpecTempDir)..\" />
+  </Target>
+</Project>
 {% endhighlight %}
 Resumidamente o que este script faz é:- Compilar uma solution **_linhas 20 a 22_**
 - Copiar as dlls geradas e o arquivo .nuspec para uma pasta temporária **_linhas 24 a 31_**
@@ -40,7 +86,9 @@ Para executarmos este script de build e então obtermos a solução compilada e 
 {% highlight csharp %}
 msbuild build.proj
 {% endhighlight %}
-Onde estou na pasta contendo o msbuild e o script de build chama-se build.proj.Teremos um output como este:[![Build gerando pacote NuGet](http://viniciusquaiato.com/images_posts/Build-gerando-pacote-NuGet-300x176.png "Build gerando pacote NuGet")](http://viniciusquaiato.com/images_posts/Build-gerando-pacote-NuGet.png)
+Onde estou na pasta contendo o msbuild e o script de build chama-se build.proj.Teremos um output como este:
+
+[![Build gerando pacote NuGet](/images_posts/Build-gerando-pacote-NuGet-300x176.png "Build gerando pacote NuGet")](/images_posts/Build-gerando-pacote-NuGet.png)
 
 
 ## Resumo

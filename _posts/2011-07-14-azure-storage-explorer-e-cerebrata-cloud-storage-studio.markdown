@@ -17,15 +17,17 @@ Procurando boas ferramentas para acessar e manipular seus Storage Accounts no [W
 ## Azure Storage Explorer
 
 
-Esta é uma ferramenta gratuita e aberta bastante utilizada por diversos profissionais. Vale a pena conferir pois seu uso é bastante simples e vai ajudar muito nas suas atividades diárias.Ela está disponível no Codeplex: [http://azurestorageexplorer.codeplex.com/](http://azurestorageexplorer.codeplex.com/)[![azure storage explorer blobs](http://viniciusquaiato.com/images_posts/azure-storage-explorer-blobs-300x217.png "azure storage explorer blobs")](http://viniciusquaiato.com/images_posts/azure-storage-explorer-blobs.png)
+Esta é uma ferramenta gratuita e aberta bastante utilizada por diversos profissionais. Vale a pena conferir pois seu uso é bastante simples e vai ajudar muito nas suas atividades diárias.Ela está disponível no Codeplex: [http://azurestorageexplorer.codeplex.com/](http://azurestorageexplorer.codeplex.com/)
+
+[![azure storage explorer blobs](/images_posts/azure-storage-explorer-blobs-300x217.png "azure storage explorer blobs")](/images_posts/azure-storage-explorer-blobs.png)
 
 
 
-[![azure storage explorer queues](http://viniciusquaiato.com/images_posts/azure-storage-explorer-queues-300x217.png "azure storage explorer queues")](http://viniciusquaiato.com/images_posts/azure-storage-explorer-queues.png)
+[![azure storage explorer queues](/images_posts/azure-storage-explorer-queues-300x217.png "azure storage explorer queues")](/images_posts/azure-storage-explorer-queues.png)
 
 
 
-[![azure storage explorer tables](http://viniciusquaiato.com/images_posts/azure-storage-explorer-tables-300x217.png "azure storage explorer tables")](http://viniciusquaiato.com/images_posts/azure-storage-explorer-tables.png)
+[![azure storage explorer tables](/images_posts/azure-storage-explorer-tables-300x217.png "azure storage explorer tables")](/images_posts/azure-storage-explorer-tables.png)
 
 
 
