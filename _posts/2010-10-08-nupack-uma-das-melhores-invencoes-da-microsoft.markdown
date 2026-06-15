@@ -17,7 +17,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/PackagesGraphic-150x150.jpg "PackagesGraphic")](http://viniciusquaiato.com/images_posts/PackagesGraphic.jpg)
+[![](/images_posts/PackagesGraphic-150x150.jpg "PackagesGraphic")](/images_posts/PackagesGraphic.jpg)
 
 Ontem (dia 06/10) foi anunciado o lançamento do [NuPack](http://nupack.codeplex.com/).O projeto é realmente promissor, e não é uma simples invenção da Microsoft. É um projeto que a Microsoft abraçou ([http://weblogs.asp.net/bsimser/archive/2010/10/06/unicorns-triple-rainbows-package-management-and-lasers.aspx](http://weblogs.asp.net/bsimser/archive/2010/10/06/unicorns-triple-rainbows-package-management-and-lasers.aspx)).Em resumo: é um gerenciador de pacotes para .NET.O que é isso? É simplesmente algo parecido com [Ruby Gems](http://rubygems.org/): MUITO BOM!!!Claro, é algo que irá evoluir muito, mas já nos dá um bruta poder. De dentro do Visual Studio podermos adicionar uma referência para um pacote em nossa aplicação sem ter de abrir o google, fazer o download, tirar do zip, adicionar a referência... Ele faz isso tudo para nós: é mesmo muito incrível!
 
@@ -30,14 +30,18 @@ Após instalar, abra seu Visual Studio e digite: Ctrl + W, Ctrl + Z, ou vá ao m
 ### Listando os pacotes disponíveis no NuPack
 
 
-Para ver os pacotes disponíveis digite:_**List-Package**_[![NuPack List-Package](http://viniciusquaiato.com/images_posts/List-Package-300x111.png "NuPack List-Package")](http://viniciusquaiato.com/images_posts/List-Package.png)
+Para ver os pacotes disponíveis digite:_**List-Package**_
+
+[![NuPack List-Package](/images_posts/List-Package-300x111.png "NuPack List-Package")](/images_posts/List-Package.png)
 
 
 
 ### Adicionando um pacote com o NuPack
 
 
-No Package Manager Console digite:_**Add-Package Nunit**_[![NuPack Add-Package](http://viniciusquaiato.com/images_posts/Add-Package-300x300.png "NuPack Add-Package")](http://viniciusquaiato.com/images_posts/Add-Package.png)
+No Package Manager Console digite:_**Add-Package Nunit**_
+
+[![NuPack Add-Package](/images_posts/Add-Package-300x300.png "NuPack Add-Package")](/images_posts/Add-Package.png)
 
 Assim fará o download e adicionará referências para o NUnit em seu projeto. É muito simples!
 
@@ -51,7 +55,9 @@ Após adicionar uma referência para um pacote o NuPack cria um arquivo packages
 ### Removendo pacotes com NuPack
 
 
-Para remover um pacote adicionado com o NuPack você pode usar o comando:_**Remove-Package NomePacote**_[![NuPack Remove-Package](http://viniciusquaiato.com/images_posts/Remove-Package-300x300.png "NuPack Remove-Package")](http://viniciusquaiato.com/images_posts/Remove-Package.png)
+Para remover um pacote adicionado com o NuPack você pode usar o comando:_**Remove-Package NomePacote**_
+
+[![NuPack Remove-Package](/images_posts/Remove-Package-300x300.png "NuPack Remove-Package")](/images_posts/Remove-Package.png)
 
 
 

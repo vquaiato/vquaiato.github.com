@@ -17,7 +17,11 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/Metallica_Load-150x150.jpg "Metallica - Load (por favor não me processem)")](http://viniciusquaiato.com/images_posts/Metallica_Load.jpg)
+[
+
+![](/images_posts/Metallica_Load-150x150.jpg "Metallica - Load (por favor não me processem)
+
+")](/images_posts/Metallica_Load.jpg)
 
 Já falamos sobre AJAX com ASP.NET MVC e Jquery aqui [usando Hijax com form submit](http://viniciusquaiato.com/blog/asp-net-mvc-submit-com-ou-sem-ajax/) e aqui [usando a função ajax](http://viniciusquaiato.com/blog/asp-net-mvc-jquery-ajax/).Agora vamos ver uma das formas mais simples de carregar dados do servidor em uma chamada ajax: a [função load](http://api.jquery.com/load/).
 
@@ -29,24 +33,33 @@ Vamos ver um exemplo para ficar mais claro: Nossa página deverá carregar em um
 
 ### A view
 A view é bastante simples neste exemplo. Temos inicialmente 2 divs para exibir nossas informações:
-{% highlight csharp %}
-<!DOCTYPE html SYSTEM><html><head>    <title>Index</title></head><body>    <div>        # Página inicial
-    </div>    
+{% highlight html %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index</title>
+</head>
+<body>
+    <div>
+        <h1>Página inicial</h1>
+    </div>
 
-### Últimos posts
-    <div class="box" id="ultimos_posts">    </div>    
+    <h3>Últimos posts</h3>
+    <div class="box" id="ultimos_posts"></div>
 
-### Últimos comments
-    <div class="box" id="ultimos_comments">    </div></body></html>
+    <h3>Últimos comments</h3>
+    <div class="box" id="ultimos_comments"></div>
+</body>
+</html>
 {% endhighlight %}
 Vamos então adicionar a referência para o Jquery e criar o código para chamar a function load adicionando o seguinte script:
-{% highlight csharp %}
-</script><script>    $(function () {
-var url = "@Url.Action("Recent", "Posts")";
-    $("#ultimos_posts").load(url);
-    }
-);
-    </script>
+{% highlight html %}
+<script>
+    $(function () {
+        var url = "@Url.Action("Recent", "Posts")";
+        $("#ultimos_posts").load(url);
+    });
+</script>
 {% endhighlight %}
 Wow! É muito simples!Na **_linha 4_** estou definindo a url para a action que retorna os posts mais recents. Notem que eu não estou usando a url hardcoded, ao invés disso utilizo o helper Url.Acion do ASP.NET MVC. Faço isso pois caso o esquema de rotas mude eu não preciso sair caçando minhas urls na aplicação. É uma boa prática.Na **_linha 5_** chamamos a function load na div "ultimos_posts". Isso quer dizer que vamos fazer um request assíncrono para a url informada e o HTML resultante deste request será inserido na nossa div. É muito fácil!
 
@@ -64,20 +77,28 @@ Nice! Código bastante enxuto e limpo. Estamos retornando uma Partial View e pas
 ### A partial view
  E para finalizar a tarefa temos a partial view que faz a renderização de uma listagem de posts. É um código muito simples, apliquei algum estilo CSS apenas para deixar menos feio:
 {% highlight csharp %}
-@post.Body.Substring(0, 25)...</span>            </div>        
-    }
+@model IEnumerable<AspNetMvc_Jquery_Load.Controllers.Post>
 
-
-</aspnetmvc_jquery_load.controllers.post>
+@foreach(var post in Model)
+{
+    <div class="post">
+        <h3>@post.Title</h3>
+        <span>@post.Body.Substring(0, 25)...</span>
+    </div>
+}
 {% endhighlight %}
-O comportamento de ambas as actions é igual, então devemos ter nossa view mais ou menos assim:[![asp.net mvc executando jquery load](http://viniciusquaiato.com/images_posts/asp.net-mvc-executando-jquery-load-300x226.png "asp.net mvc executando jquery load")](http://viniciusquaiato.com/images_posts/asp.net-mvc-executando-jquery-load.png)
+O comportamento de ambas as actions é igual, então devemos ter nossa view mais ou menos assim:
+
+[![asp.net mvc executando jquery load](/images_posts/asp.net-mvc-executando-jquery-load-300x226.png "asp.net mvc executando jquery load")](/images_posts/asp.net-mvc-executando-jquery-load.png)
 
 
 
 ## Exibindo imagem de progresso
 
 
-Podemos facilmente colocar uma imagem de progresso dentro das nossas divs e deixar que o load mesmo se encarregue de remover o progresso.Batando para isso incluir dentro da nossa div uma imagem de progresso:[![asp.net mvc executando jquery load exibindo progress](http://viniciusquaiato.com/images_posts/asp.net-mvc-executando-jquery-load-exibindo-progress-222x300.png "asp.net mvc executando jquery load exibindo progress")](http://viniciusquaiato.com/images_posts/asp.net-mvc-executando-jquery-load-exibindo-progress.png)
+Podemos facilmente colocar uma imagem de progresso dentro das nossas divs e deixar que o load mesmo se encarregue de remover o progresso.Batando para isso incluir dentro da nossa div uma imagem de progresso:
+
+[![asp.net mvc executando jquery load exibindo progress](/images_posts/asp.net-mvc-executando-jquery-load-exibindo-progress-222x300.png "asp.net mvc executando jquery load exibindo progress")](/images_posts/asp.net-mvc-executando-jquery-load-exibindo-progress.png)
 
 
 
@@ -85,4 +106,8 @@ Podemos facilmente colocar uma imagem de progresso dentro das nossas divs e deix
 A function load também possui formas de tratar erros que ocorram no request. Para isso é preciso informar um callback recebendo alguns parâmetros.Vou deixar essa tarefa como lição de casa para vocês, mas na documentação da função load há exemplos de como fazer isso: [http://api.jquery.com/load/](http://api.jquery.com/load/).
 
 ## Resumo
-Assim como vimos com o método ajax do Jquery e com o formulário utilizando Hijax é muito simples também fazer a carga direta de HTML do servidor e colocar dentro de um elemento em nossa página.É possível também passar seletores para a função load, onde você seleciona apenas parte do conteúdo HTML retornado, é bem interessante.Baixe ou visualize todo código aqui: [![](http://viniciusquaiato.com/images_posts/icon-github2.png "icon-github")https://github.com/vquaiato/ASP.NET-MVC-Jquery-Load](https://github.com/vquaiato/ASP.NET-MVC-Jquery-Load)Abraços,Vinicius Quaiato.
+Assim como vimos com o método ajax do Jquery e com o formulário utilizando Hijax é muito simples também fazer a carga direta de HTML do servidor e colocar dentro de um elemento em nossa página.É possível também passar seletores para a função load, onde você seleciona apenas parte do conteúdo HTML retornado, é bem interessante.Baixe ou visualize todo código aqui: [
+
+![](/images_posts/icon-github2.png "icon-github")
+
+https://github.com/vquaiato/ASP.NET-MVC-Jquery-Load](https://github.com/vquaiato/ASP.NET-MVC-Jquery-Load)Abraços,Vinicius Quaiato.

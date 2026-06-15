@@ -18,55 +18,114 @@ tags:
 ---
 
 
-Fala galera! Vamos criar agora nossa primeira aplicação em [Windows Phone 7](http://www.windowsphone7series.com/).Faremos um simples leitor de RSS exibindo as novidades no emulador do Windows Phone 7.Se você ainda não instalou o que é necessário, veja este post: [Preparando o ambiente para desenvolver para Windows Phone 7](http://viniciusquaiato.com/blog/windows-phone-7-preparando-ambiente-para-desenvolver/).Vamos lá o resultado final do nosso aplicativo será este:[![Windows Phone 7 - Feed Reader](http://viniciusquaiato.com/images_posts/Final-155x300.jpg "Windows Phone 7 - Feed Reader")](http://viniciusquaiato.com/images_posts/Final.jpg)
+Fala galera! Vamos criar agora nossa primeira aplicação em [Windows Phone 7](http://www.windowsphone7series.com/).Faremos um simples leitor de RSS exibindo as novidades no emulador do Windows Phone 7.Se você ainda não instalou o que é necessário, veja este post: [Preparando o ambiente para desenvolver para Windows Phone 7](http://viniciusquaiato.com/blog/windows-phone-7-preparando-ambiente-para-desenvolver/).Vamos lá o resultado final do nosso aplicativo será este:
+
+[![Windows Phone 7 - Feed Reader](/images_posts/Final-155x300.jpg "Windows Phone 7 - Feed Reader")](/images_posts/Final.jpg)
 
 
 
-Vamos começar criando uma aplicação para Windows Phone 7 no [Visual Studio 2010 Express](http://developer.windowsphone.com/windows-phone-7-series/):[![Criando projeto para Windows Phone 7](http://viniciusquaiato.com/images_posts/Criando-projeto-300x190.jpg "Criando projeto para Windows Phone 7")](http://viniciusquaiato.com/images_posts/Criando-projeto.jpg)
+Vamos começar criando uma aplicação para Windows Phone 7 no [Visual Studio 2010 Express](http://developer.windowsphone.com/windows-phone-7-series/):
+
+[![Criando projeto para Windows Phone 7](/images_posts/Criando-projeto-300x190.jpg "Criando projeto para Windows Phone 7")](/images_posts/Criando-projeto.jpg)
 
 Nossa tela será a tela do Windows Phone 7. Vamos então abrir o código XAML e substituir todo código por este:
-{% highlight csharp %}
-<phonenavigation:phoneapplicationpage x:class="PrimeiroWP7App.MainPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:phonenavigation="clr-namespace:Microsoft.Phone.Controls;
-    assembly=Microsoft.Phone.Controls.Navigation" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:ignorable="d" d:designwidth="480" d:designheight="800" fontfamily="{
-taticResource PhoneFontFamilyNormal}
-" fontsize="{
-taticResource PhoneFontSizeNormal}
-" foreground="{
-taticResource PhoneForegroundBrush}
-">    <grid x:name="LayoutRoot" background="{
-taticResource PhoneBackgroundBrush}
-">        <grid.rowdefinitions>            <rowdefinition height="Auto" />            <rowdefinition height="*" />        </grid.rowdefinitions>        <grid x:name="TitleGrid" grid.row="0">            <stackpanel>                <border background="#ffcc00">                    <textblock foreground="Black" margin="5" text="Vinicius Quaiato Feed Reader" x:name="textBlockPageTitle" style="{
-taticResource PhoneTextPageTitle1Style}
-" fontfamily="Verdana" />                </border>                <textblock margin="0,-10" text="Feed for:" x:name="textBlockListTitle" style="{
-taticResource PhoneTextPageTitle2Style}
-" fontsize="60" fontfamily="Calibri" />                <border margin="0 0 0 10" cornerradius="10" background="#ffcc00">                    <stackpanel orientation="Horizontal">                        <textbox x:name="txtUrl" width="360" background="#fff" foreground="#000" fontsize="22"></textbox>                        </stackpanel></border></stackpanel></grid></grid></phonenavigation:phoneapplicationpage><button content="Read" foreground="Black" click="Button_Click" borderthickness="1" borderbrush="Black"></button>                                                                <grid x:name="Feeds" grid.row="2">            <stackpanel horizontalalignment="Left">                <textblock fontsize="30" foreground="Chartreuse">Items</textblock>                <listbox height="521" margin="0,10,0,0" name="listBox1" verticalalignment="Top" width="476">                    <listbox.itemtemplate>                        <datatemplate>                            <stackpanel orientation="Vertical" height="150" width="476">                                <textblock text="{
-inding Title}
-" textwrapping="Wrap" foreground="#FFC8AB14" fontsize="22" />                                <textblock text="{
-inding Resumo}
-" textwrapping="Wrap" fontsize="18" />                            </stackpanel>                        </datatemplate>                    </listbox.itemtemplate>                </listbox>            </stackpanel>        </grid>
+{% highlight xml %}
+<phoneNavigation:PhoneApplicationPage
+    x:Class="PrimeiroWP7App.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:phoneNavigation="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone.Controls.Navigation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignWidth="480"
+    d:DesignHeight="800"
+    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="{StaticResource PhoneForegroundBrush}">
+
+    <Grid x:Name="LayoutRoot" Background="{StaticResource PhoneBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="TitleGrid" Grid.Row="0">
+            <StackPanel>
+                <Border Background="#ffcc00">
+                    <TextBlock
+                        x:Name="textBlockPageTitle"
+                        Foreground="Black"
+                        Margin="5"
+                        Text="Vinicius Quaiato Feed Reader"
+                        Style="{StaticResource PhoneTextPageTitle1Style}"
+                        FontFamily="Verdana" />
+                </Border>
+                <TextBlock
+                    x:Name="textBlockListTitle"
+                    Margin="0,-10"
+                    Text="Feed for:"
+                    Style="{StaticResource PhoneTextPageTitle2Style}"
+                    FontSize="60"
+                    FontFamily="Calibri" />
+                <Border Margin="0 0 0 10" CornerRadius="10" Background="#ffcc00">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="txtUrl" Width="360" Background="#fff" Foreground="#000" FontSize="22" />
+                        <Button Content="Read" Foreground="Black" Click="Button_Click" BorderThickness="1" BorderBrush="Black" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Grid x:Name="Feeds" Grid.Row="1">
+            <StackPanel HorizontalAlignment="Left">
+                <TextBlock FontSize="30" Foreground="Chartreuse">Items</TextBlock>
+                <ListBox Height="521" Margin="0,10,0,0" Name="listBox1" VerticalAlignment="Top" Width="476">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Vertical" Height="150" Width="476">
+                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" Foreground="#FFC8AB14" FontSize="22" />
+                                <TextBlock Text="{Binding Resumo}" TextWrapping="Wrap" FontSize="18" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</phoneNavigation:PhoneApplicationPage>
 {% endhighlight %}
 Eu não sou especialista em XAML, nem de longe, então talvez eu esteja cometendo alguns erros e algumas "gafes", sintam-se à vontade para me corrigir.O código acima não tem nada específico. Não vou detalhar pois não é o escopo deste post explicar como trabalhar com XAML. Talvez a única diferença esteja na **_linha 1_** onde é criada uma phoneNavigation:PhoneApplicationPage. Como o Visual Studio cria isso automaticamente, não vamos nos preocupar.Agora vamos para o código C#, presisone F7 para ir para o codebehinde, e então digite o seguinte código:
 {% highlight csharp %}
 
-public partial class MainPage : PhoneApplicationPage{
-
-public MainPage()    {        InitializeComponent();
-    SupportedOrientations = SupportedPageOrientation.Portrait | SupportedPageOrientation.Landscape;
+public partial class MainPage : PhoneApplicationPage {
+    public MainPage() {
+        InitializeComponent();
+        SupportedOrientations = SupportedPageOrientation.Portrait | SupportedPageOrientation.Landscape;
     }
 
-private void Button_Click(object sender, RoutedEventArgs e)    {
-var uri = new Uri(                            this.txtUrl.Text == string.Empty ?                            @"http://viniciusquaiato.com/blog/rss" :                            this.txtUrl.Text);
-    WebClient client = new WebClient();
-    client.DownloadStringCompleted += new DownloadStringCompletedEventHandler(client_DownloadStringCompleted);
-    client.DownloadStringAsync(uri);
+    private void Button_Click(object sender, RoutedEventArgs e) {
+        var uri = new Uri(
+            this.txtUrl.Text == string.Empty ?
+            @"http://viniciusquaiato.com/blog/rss" :
+            this.txtUrl.Text);
+
+        WebClient client = new WebClient();
+        client.DownloadStringCompleted += new DownloadStringCompletedEventHandler(client_DownloadStringCompleted);
+        client.DownloadStringAsync(uri);
     }
-void client_DownloadStringCompleted(object sender, DownloadStringCompletedEventArgs e)    {
-if(e.Error == null)        {
-var xml = XElement.Parse(e.Result);
-var feedItems = from item in xml.Descendants("channel").Descendants("item")                            select new FeedItem { Title = item.Element("title").Value, Resumo = item.Element("description").Value }
-;
-    this.listBox1.ItemsSource = feedItems.ToList();
-    }
+
+    void client_DownloadStringCompleted(object sender, DownloadStringCompletedEventArgs e) {
+        if(e.Error == null) {
+            var xml = XElement.Parse(e.Result);
+            var feedItems = from item in xml.Descendants("channel").Descendants("item")
+                            select new FeedItem {
+                                Title = item.Element("title").Value,
+                                Resumo = item.Element("description").Value
+                            };
+
+            this.listBox1.ItemsSource = feedItems.ToList();
+        }
     }
 }
 

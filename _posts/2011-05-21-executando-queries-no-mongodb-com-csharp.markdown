@@ -14,89 +14,34 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/trees-567-300x225.jpg "trees-567")](http://viniciusquaiato.com/images_posts/trees-567.jpg)
+[![](/images_posts/trees-567-300x225.jpg "trees-567")](/images_posts/trees-567.jpg)
 
 Agora que já vimos como [instalar e executar o MongoDB](http://viniciusquaiato.com/blog/primeiros-passos-com-mongodb/) e [interagir com o MongoDB no C#](http://viniciusquaiato.com/blog/mongodb-com-csharp/) está na hora de começar a executar algumas consultas, afinal de nada adianta ter documentos(grafos de objetos) armazenados se não vamos consulta-los.Nós estamos trabalhando com o [driver oficial do MongoDB para C#](https://github.com/mongodb/mongo-csharp-driver) então por enquanto vamos nos limitar aos tipos de query que podemos executar e a forma de executa-las com este driver. [Outros drivers](http://www.mongodb.org/display/DOCS/CSharp+Community+Projects) podem fornecer outras maneiras de executar suas consultas.Vamos usar estas classes para nossos exemplos:
 {% highlight csharp %}
-class Post{
-ublic ObjectId Id {
-et;
-    set;
-    }
-
-
-public Autor Autor {
-et;
-    set;
-    }
-
-
-public string Titulo {
-et;
-    set;
-    }
-
-
-public string Body {
-et;
-    set;
-    }
-
-
-public DateTime DataPublicacao {
-et;
-    set;
-    }
-
-
-public List<comentario> Comentarios {
-et;
-    set;
-    }
+class Post
+{
+    public ObjectId Id { get; set; }
+    public Autor Autor { get; set; }
+    public string Titulo { get; set; }
+    public string Body { get; set; }
+    public DateTime DataPublicacao { get; set; }
+    public List<Comentario> Comentarios { get; set; }
 }
-class Autor{
-ublic ObjectId Id {
-et;
-    set;
-    }
 
-
-public string Email {
-et;
-    set;
-    }
-
-
-public string Nome {
-et;
-    set;
-    }
+class Autor
+{
+    public ObjectId Id { get; set; }
+    public string Email { get; set; }
+    public string Nome { get; set; }
 }
-class Comentario{
-ublic ObjectId Id {
-et;
-    set;
-    }
 
-
-public string Conteudo {
-et;
-    set;
-    }
-
-
-public string Email {
-et;
-    set;
-    }
-
-
-public string Nome {
-et;
-    set;
-    }
+class Comentario
+{
+    public ObjectId Id { get; set; }
+    public string Conteudo { get; set; }
+    public string Email { get; set; }
+    public string Nome { get; set; }
 }
-</comentario>
 {% endhighlight %}
 
 
@@ -104,22 +49,22 @@ et;
 Uma das formas de recuperarmos todos os documentos de uma collection no MongoDB é utilizando o método FindAll da collection:
 {% highlight csharp %}
 var db = server.GetDatabase("blog");
-var posts = db.GetCollection<post>("posts");
+var posts = db.GetCollection<Post>("posts");
 var todosPosts = posts.FindAll();
-foreach(var post in todosPosts)Console.WriteLine("Titulo: {
-}
- - por: {
-}
-({
-}
-) \r\n{
-}
- \r\n\r\n",  post.Titulo, post.Autor.Nome, post.Autor.Email, post.Body);
 
-
-    </post>
+foreach(var post in todosPosts)
+{
+    Console.WriteLine(
+        "Titulo: {0} - por: {1} ({2}) \r\n{3}\r\n\r\n",
+        post.Titulo,
+        post.Autor.Nome,
+        post.Autor.Email,
+        post.Body);
+}
 {% endhighlight %}
-Abaixo podemos conferir o resultado deste programa:[![saida execucao FindAll com MongoDB](http://viniciusquaiato.com/images_posts/saida-execucao-FindAll-com-MongoDB-300x119.png "saida execucao FindAll com MongoDB")](http://viniciusquaiato.com/images_posts/saida-execucao-FindAll-com-MongoDB.png)
+Abaixo podemos conferir o resultado deste programa:
+
+[![saida execucao FindAll com MongoDB](/images_posts/saida-execucao-FindAll-com-MongoDB-300x119.png "saida execucao FindAll com MongoDB")](/images_posts/saida-execucao-FindAll-com-MongoDB.png)
 
 Tudo o que fizemos foi executar o método FindAll e todos os nossos documentos totalmente hidratados foram retornados, ou seja não precisamos realizar joins entre uma tabela de posts, a tabela de autores e a tabela de comentários. Os documentos completos foram retornados em uma requisição só.Ok mas como fazemos um filtro para pegar um post com um determinado título?
 
@@ -132,7 +77,9 @@ var todosPosts = posts.Find(query);
 
     
 {% endhighlight %}
-O que estamos fazendo é criando uma query onde o queremos os documentos onde o Titulo é igual(EQ) a "Mais um post sobre MongoDB". O resultado pode ser visto abaixo:[![saida execucao Find com Query.EQ](http://viniciusquaiato.com/images_posts/saida-execucao-Find-com-Query.EQ--300x105.png "saida execucao Find com Query.EQ")](http://viniciusquaiato.com/images_posts/saida-execucao-Find-com-Query.EQ-.png)
+O que estamos fazendo é criando uma query onde o queremos os documentos onde o Titulo é igual(EQ) a "Mais um post sobre MongoDB". O resultado pode ser visto abaixo:
+
+[![saida execucao Find com Query.EQ](/images_posts/saida-execucao-Find-com-Query.EQ--300x105.png "saida execucao Find com Query.EQ")](/images_posts/saida-execucao-Find-com-Query.EQ-.png)
 
 Ok agora vamos ver como executar queries do tipo and.
 
@@ -154,7 +101,9 @@ var todosPosts = posts.Find(query);
 
     
 {% endhighlight %}
-O que fazemos neste caso é trazer os documentos que possuam o Titulo informado ou(Or) o autor possua o email informado.O resultado pode ser conferido abaixo:[![saida execucao Find com Query.Or](http://viniciusquaiato.com/images_posts/saida-execucao-Find-com-Query.Or_-300x118.png "saida execucao Find com Query.Or")](http://viniciusquaiato.com/images_posts/saida-execucao-Find-com-Query.Or_.png)
+O que fazemos neste caso é trazer os documentos que possuam o Titulo informado ou(Or) o autor possua o email informado.O resultado pode ser conferido abaixo:
+
+[![saida execucao Find com Query.Or](/images_posts/saida-execucao-Find-com-Query.Or_-300x118.png "saida execucao Find com Query.Or")](/images_posts/saida-execucao-Find-com-Query.Or_.png)
 
 
 
@@ -169,7 +118,9 @@ var todosPosts = posts.Find(query);
 
     
 {% endhighlight %}
-O resultado disto são 2 posts retornados, um para cada Titulo informado em nossa consulta:[![saida execucao Find com Query.In](http://viniciusquaiato.com/images_posts/saida-execucao-Find-com-Query.In_-300x113.png "saida execucao Find com Query.In")](http://viniciusquaiato.com/images_posts/saida-execucao-Find-com-Query.In_.png)
+O resultado disto são 2 posts retornados, um para cada Titulo informado em nossa consulta:
+
+[![saida execucao Find com Query.In](/images_posts/saida-execucao-Find-com-Query.In_-300x113.png "saida execucao Find com Query.In")](/images_posts/saida-execucao-Find-com-Query.In_.png)
 
 
 

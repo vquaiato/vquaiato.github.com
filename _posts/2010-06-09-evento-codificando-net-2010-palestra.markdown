@@ -29,6 +29,6 @@ tags:
 ---
 
 
-[![Codificando .NET 2010](http://viniciusquaiato.com/images_posts/codificando-300x83.png "Codificando .NET 2010")](http://viniciusquaiato.com/images_posts/codificando.png)
+[![Codificando .NET 2010](/images_posts/codificando-300x83.png "Codificando .NET 2010")](/images_posts/codificando.png)
 
 A comunidade Codificando .NET realizará um evento presencial dia 19/06/2010.Será um evento com palestra de alto nível, com profissionais MVP, [confiram a grade aqui](http://www.codificandomagazine.net/codificando2010/Grade.aspx).Nós da comunidade .NET Architects fomos convidados a participar, e realizaremos uma Mesa Redonda discutindo arquitetura de software com .NET 4, Visual Studio 2010 e Team Foundation Server.Será um debate aberto, onde todos presentes estão convidados a participar, discutir, opinar, e assim contribuir.Esperamos todos lá!**Data do evento:** 19/06/2010 - 09:00 hs**Local:** Unip Tatuapé - [Como chegar?](http://www.codificandomagazine.net/codificando2010/Local.aspx)**_Evento gratuito - leve 1 Kg de alimento não perecível para doação _**

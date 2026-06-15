@@ -50,29 +50,46 @@ return View();
     }
 </expandoobject>
 {% endhighlight %}
-O código é bastante simples, cria apenas uma lista de ExpandoObjects e manda esta lista para a View([leia mais sobre ExpandoObjects aqui](http://viniciusquaiato.com/blog/expandoobject-dinamismo-dotnet-4/)).Agora crie uma pasta chamada Home dentro da pasta Views e então crie uma View chamada Index dentro da pasta Home, a solution deve ficar assim:[Solution com View e Controller](http://viniciusquaiato.com/images_posts/Solution-com-View-e-Controller.jpg "Solution com View e Controller")Vamos para o código .aspx da nossa View que deve ficar assim:
-{% highlight csharp %}
-            <thead>                <tr style="background-color:#aabbcc;
-    color:#fff;
-    ">                    <th style="width: 50px;
-    ">                        Id                    </th>                    <th style="width: 100px;
-    ">                        Nome                    </th>                    <th style="width: 70px;
-    ">                        Preço                    </th>                    <th style="width: 200px;
-    ">                        Descrição                    </th>                </tr>            </thead>            <tbody>                <%
-var items = ViewData["items"] as List<system.dynamic.expandoobject>;
-foreach(dynamic item in items)                    {                %>                </system.dynamic.expandoobject><tr id="<%=item.Id %>">                    <td>                        <%=item.Id %>                    </td>                    <td>                        <%=item.Nome %>                    </td>                    <td>                        R$                        <%=item.Valor.ToString("N2") %>                    </td>                    <td>                        <%=item.Descricao %>                    </td>                </tr>                <%}
- %>            </tbody>        </table>    </div></body></html>
+O código é bastante simples, cria apenas uma lista de ExpandoObjects e manda esta lista para a View([leia mais sobre ExpandoObjects aqui](http://viniciusquaiato.com/blog/expandoobject-dinamismo-dotnet-4/)).Agora crie uma pasta chamada Home dentro da pasta Views e então crie uma View chamada Index dentro da pasta Home, a solution deve ficar assim:[Solution com View e Controller](/images_posts/Solution-com-View-e-Controller.jpg "Solution com View e Controller")Vamos para o código .aspx da nossa View que deve ficar assim:
+{% highlight html %}
+            <thead>
+                <tr style="background-color:#aabbcc; color:#fff;">
+                    <th style="width: 50px;">Id</th>
+                    <th style="width: 100px;">Nome</th>
+                    <th style="width: 70px;">Preço</th>
+                    <th style="width: 200px;">Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+<%
+var items = ViewData["items"] as List<System.Dynamic.ExpandoObject>;
+foreach(dynamic item in items) { %>
+    <tr id="<%=item.Id %>">
+        <td><%=item.Id %></td>
+        <td><%=item.Nome %></td>
+        <td>R$ <%=item.Valor.ToString("N2") %></td>
+        <td><%=item.Descricao %></td>
+    </tr>
+<%}
+%>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
 {% endhighlight %}
 Tudo que este código faz é obter nossa lista de items e então desenhá-los na tela em forma de uma tabela.Agora vamos usar o Jquery para ir até o servidor, excluir um item da lista no servidor, e então removê-lo da lista no client utilizando Ajax.Para isso incluiremos uma referência para o Jquery em nossa View. O Jquery já vem junto com os projetos MVC do asp.net em sua versão 2, basta arrastar o arquivo da pasta Scripts para dentro da View que a referência é adicionada:
-{% highlight csharp %}
+{% highlight html %}
 </script></head>
 {% endhighlight %}
 Agora vamos criar uma function javascript que fará a chamada via Ajax para o Controller:
-{% highlight csharp %}
-function Remover(controller, action, param) {    $.post(controller + "/" + action + "/" + param,    function (data) {        alert(data);
-    $("#" + param).fadeOut("slow");
-    }
-);
+{% highlight js %}
+function Remover(controller, action, param) {
+    $.post(controller + "/" + action + "/" + param, function (data) {
+        alert(data);
+        $("#" + param).fadeOut("slow");
+    });
+}
 return false;
     }
 
@@ -97,7 +114,7 @@ $(document).ready(function () {    $("#dataTable").dataTable();
 );
 
 {% endhighlight %}
-Este código irá aplicar o plugin na nossa tabela, e o resultado será como mostrado abaixo:[table usando plugin DataTables](http://viniciusquaiato.com/images_posts/table-usando-plugin-DataTables.jpg "table usando plugin DataTables")Agora podemos filtrar, ordenar e paginar nossos dados, sem nenhum esforço adicional, veja um exemplo de filtro abaixo:[plugin DataTable filtrando dados](http://viniciusquaiato.com/images_posts/plugin-DataTable-filtrando-dados.jpg "plugin DataTable filtrando dados")Bom galera, é isso!O código fonte desta solução está disponível [aqui](http://viniciusquaiato.com/files/codesamples/MVC/mvcjquerysite.rar).Qualquer dúvida, email ou comentários.
+Este código irá aplicar o plugin na nossa tabela, e o resultado será como mostrado abaixo:[table usando plugin DataTables](/images_posts/table-usando-plugin-DataTables.jpg "table usando plugin DataTables")Agora podemos filtrar, ordenar e paginar nossos dados, sem nenhum esforço adicional, veja um exemplo de filtro abaixo:[plugin DataTable filtrando dados](/images_posts/plugin-DataTable-filtrando-dados.jpg "plugin DataTable filtrando dados")Bom galera, é isso!O código fonte desta solução está disponível [aqui](http://viniciusquaiato.com/files/codesamples/MVC/mvcjquerysite.rar).Qualquer dúvida, email ou comentários.
 
 Abraços,
 Vinicius Quaiato.

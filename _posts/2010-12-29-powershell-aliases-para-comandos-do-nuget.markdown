@@ -29,7 +29,9 @@ Pronto, agora podemos usar o alias tp ao invés de digitar Test-Path.Com o conso
 {% highlight csharp %}
 notepad $profile
 {% endhighlight %}
-Uma janela do notepad será aberta:[![editando profile do console nuget](http://viniciusquaiato.com/images_posts/editando-profile-do-console-nuget-300x159.png "editando profile do console nuget")](http://viniciusquaiato.com/images_posts/editando-profile-do-console-nuget.png)
+Uma janela do notepad será aberta:
+
+[![editando profile do console nuget](/images_posts/editando-profile-do-console-nuget-300x159.png "editando profile do console nuget")](/images_posts/editando-profile-do-console-nuget.png)
 
 
 
@@ -41,15 +43,17 @@ Feito isso podemos recarregar o profile com o seguinte comando:
 {% highlight csharp %}
 .$profile
 {% endhighlight %}
-Percebam que existe um "."(ponto) antes do $profile.E como resultado podemos utilizar nossos aliases:[![Utilizando alias lspkg ao invés de Get-Package](http://viniciusquaiato.com/images_posts/lspkg-150x150.png "Utilizando alias lspkg ao invés de Get-Package")](http://viniciusquaiato.com/images_posts/lspkg.png)
+Percebam que existe um "."(ponto) antes do $profile.E como resultado podemos utilizar nossos aliases:
+
+[![Utilizando alias lspkg ao invés de Get-Package](/images_posts/lspkg-150x150.png "Utilizando alias lspkg ao invés de Get-Package")](/images_posts/lspkg.png)
 
 
 
-[![Utilizando alias ip ao invés de Install-Package](http://viniciusquaiato.com/images_posts/install-150x150.png "Utilizando alias ip ao invés de Install-Package")](http://viniciusquaiato.com/images_posts/install.png)
+[![Utilizando alias ip ao invés de Install-Package](/images_posts/install-150x150.png "Utilizando alias ip ao invés de Install-Package")](/images_posts/install.png)
 
 
 
-[![Utilizando alias up ao invés de Uninstall-Package](http://viniciusquaiato.com/images_posts/uninstall-150x150.png "Utilizando alias up ao invés de Uninstall-Package")](http://viniciusquaiato.com/images_posts/uninstall.png)
+[![Utilizando alias up ao invés de Uninstall-Package](/images_posts/uninstall-150x150.png "Utilizando alias up ao invés de Uninstall-Package")](/images_posts/uninstall.png)
 
 É isso aê galera, simples, rápido e prático. Para deixar até o [Juan Lopes](http://twitter.com/juanplopes) feliz.
 

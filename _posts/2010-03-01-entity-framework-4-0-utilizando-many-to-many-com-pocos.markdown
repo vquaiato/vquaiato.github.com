@@ -17,15 +17,19 @@ tags:
 ---
 
 
-Fala galera, recebi algumas dúvidas por e-mail e vamos resolver aqui.Vamos trabalhar com relações many-to-many utilizando POCO e o Entity Framework 4.0.Para ver como trabalhar com POCO no EF4 veja [este post aqui](http://viniciusquaiato.com/blog/entity-framework-4-model-first-com-pocos/).Vamos fazer um exemplo bem simples, trabalhando com produtos e lojas. Cada produto poderá estar em muitas lojas, e uma loja poderá conter muitos produtos.Abaixo temos o desenho de nosso modelo inicial:[![Modelo de Classes Entity Framework 4.0](http://viniciusquaiato.com/images_posts/Modelo-300x175.jpg "Modelo de Classes Entity Framework 4.0")](http://viniciusquaiato.com/images_posts/Modelo.jpg)
+Fala galera, recebi algumas dúvidas por e-mail e vamos resolver aqui.Vamos trabalhar com relações many-to-many utilizando POCO e o Entity Framework 4.0.Para ver como trabalhar com POCO no EF4 veja [este post aqui](http://viniciusquaiato.com/blog/entity-framework-4-model-first-com-pocos/).Vamos fazer um exemplo bem simples, trabalhando com produtos e lojas. Cada produto poderá estar em muitas lojas, e uma loja poderá conter muitos produtos.Abaixo temos o desenho de nosso modelo inicial:
+
+[![Modelo de Classes Entity Framework 4.0](/images_posts/Modelo-300x175.jpg "Modelo de Classes Entity Framework 4.0")](/images_posts/Modelo.jpg)
 
 
 
-Feito isso vamos criar uma associação entre nossas entidades, como pode ser visto abaixo:[![Criando associação no modelo do EF 4.0](http://viniciusquaiato.com/images_posts/Criando-associacao-no-modelo-300x194.jpg "Criando associação no modelo do EF 4.0")](http://viniciusquaiato.com/images_posts/Criando-associacao-no-modelo.jpg)
+Feito isso vamos criar uma associação entre nossas entidades, como pode ser visto abaixo:
+
+[![Criando associação no modelo do EF 4.0](/images_posts/Criando-associacao-no-modelo-300x194.jpg "Criando associação no modelo do EF 4.0")](/images_posts/Criando-associacao-no-modelo.jpg)
 
 
 
-[![Definindo a Associacao Many-To_Many no EF 4.0](http://viniciusquaiato.com/images_posts/Definindo-a-Associacao-268x300.jpg "Definindo a Associacao Many-To_Many no EF 4.0")](http://viniciusquaiato.com/images_posts/Definindo-a-Associacao.jpg)
+[![Definindo a Associacao Many-To_Many no EF 4.0](/images_posts/Definindo-a-Associacao-268x300.jpg "Definindo a Associacao Many-To_Many no EF 4.0")](/images_posts/Definindo-a-Associacao.jpg)
 
 Feito isso basta salvarmos nosso modelo e gerar o banco de dados. Lembrando de desmarcar a opção de geração de código no modelo ([veja aqui como fazer isso](http://viniciusquaiato.com/blog/entity-framework-4-model-first-com-pocos/)).Nossas classes ficarão simples, como não poderia deixar de ser.Abaixo vemos a classe Produto, que como pode-se notar não possui nenhuma dependência do entity Framework e nem conhece nada relacionado com banco de dados:
 {% highlight csharp %}
@@ -53,61 +57,59 @@ return this.lojasOndeVende;
     }
     }
 }
-</loja></loja></loja>
 {% endhighlight %}
 Abaixo temos a classe Loja:
 {% highlight csharp %}
 
-public class Loja{
+public class Loja
+{
+    public virtual int Id { get; set; }
+    public virtual string Nome { get; set; }
+    public virtual string Cidade { get; set; }
 
-public virtual int Id { get;
-    set;
-    }
+    private IList<Produto> produtosQueVende = new List<Produto>();
 
-public virtual string Nome { get;
-    set;
-    }
-
-public virtual string Cidade { get;
-    set;
-    }
-
-private IList<produto> produtosQueVende = new List<produto>();
-
-public virtual IList<produto> ProdutosQueVende    {        get        {
-return this.produtosQueVende;
-    }
-        set        {            this.produtosQueVende = value;
-    }
+    public virtual IList<Produto> ProdutosQueVende
+    {
+        get { return this.produtosQueVende; }
+        set { this.produtosQueVende = value; }
     }
 }
-}
-</produto></produto></produto>
 {% endhighlight %}
 E aqui temos nossa classe de contexto do Entity Framework, que também criamos, de forma bastante simples:
 {% highlight csharp %}
 
-public class EF4Context : ObjectContext{
+public class EF4Context : ObjectContext
+{
+    public EF4Context()
+        : base("name=ModeloManyToManyContainer", "ModeloManyToManyContainer") { }
 
-public EF4Context()        : base("name=ModeloManyToManyContainer", "ModeloManyToManyContainer") { }
+    private IObjectSet<Produto> produtos;
 
-private IObjectSet<produto> produtos;
+    public IObjectSet<Produto> Produtos
+    {
+        get
+        {
+            if(produtos == null)
+                produtos = CreateObjectSet<Produto>();
 
-public IObjectSet<produto> Produtos    {        get        {
-if(produtos == null)                produtos = CreateObjectSet<produto>();
-return produtos;
+            return produtos;
+        }
     }
-    }
 
-private IObjectSet<loja> lojas;
+    private IObjectSet<Loja> lojas;
 
-public IObjectSet<loja> Lojas    {        get        {
-if(lojas == null)                lojas = CreateObjectSet<loja>();
-return lojas;
-    }
+    public IObjectSet<Loja> Lojas
+    {
+        get
+        {
+            if(lojas == null)
+                lojas = CreateObjectSet<Loja>();
+
+            return lojas;
+        }
     }
 }
-</loja></loja></loja></produto></produto></produto>
 {% endhighlight %}
 E isto é tudo que precisamos. Já podemos trabalhar com nossas entidades de forma a terem a relação Many-to-Many feita e funcionando.Criei uma aplicação console para demonstrar isso. O método abaixo faz algumas inserções no banco, e o resultado da consulta pode ser visto na imagem a seguir:
 {% highlight csharp %}
@@ -141,7 +143,9 @@ var loja2 = new Loja();
 
 
 {% endhighlight %}
-Reparem que apenas adicionamos os produtos nas lojas, e não precisamos adicionar as lojas aos produtos também. O Entity Framework é esperto para fazer essa associação.Aqui podemos ver uma saída gráfica das nossas relações:[![Resultado da relação Many-to-Many](http://viniciusquaiato.com/images_posts/Resultado-300x151.jpg "Resultado da relação Many-to-Many")](http://viniciusquaiato.com/images_posts/Resultado.jpg)
+Reparem que apenas adicionamos os produtos nas lojas, e não precisamos adicionar as lojas aos produtos também. O Entity Framework é esperto para fazer essa associação.Aqui podemos ver uma saída gráfica das nossas relações:
+
+[![Resultado da relação Many-to-Many](/images_posts/Resultado-300x151.jpg "Resultado da relação Many-to-Many")](/images_posts/Resultado.jpg)
 
 Bom pessoal, éisso aê. A relação Many-to-Many com POCOs no Entity Framework 4.0 é bastante simples e natural. Não requer passos adicionais e nem complicados.Qualquer dúvida, crítica ou sugestão, deixem seus comentários ou podem escrever email.
 

@@ -29,7 +29,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/decisoes-150x150.jpg "decisoes")](http://viniciusquaiato.com/images_posts/decisoes.jpg)
+[![](/images_posts/decisoes-150x150.jpg "decisoes")](/images_posts/decisoes.jpg)
 
 É normal que o código de um software tenha que tomar algumas decisões e fazer uso de condicionais. O problema é que muitas vezes o uso destas condicionais acaba ferindo alguns princípios da Orientação a Objetos.E não falo apenas de princípios SOLID, falo de coisas simples como encapsulamento por exemplo.Quando estamos falando de objetos estamos falando de estado + comportamento. Pode até parecer um clichê, um chavão, mas é a grande "sacada" da OO, e precisamos entender, aceitar e praticar isso.Quero ilustrar alguns casos onde a utilização do State Pattern pode nos ajudar a encapsulasr o código, tornando-o mais OO (lembrem: Estado + Comportamento) e evitando emaranhados de IF's e Switches malucos.
 
@@ -37,36 +37,42 @@ tags:
 <blockquote>Uma compra pode estar em um de três estados diferentes. Cada um destes estados dá uma informação diferente sobre a situação da compra.</blockquote>Inicialmente temos isso:
 {% highlight csharp %}
 
-public enum StatusDaCompra{    AguardandoConfirmacaoPagamento,    Enviada,    Entregue}
+public enum StatusDaCompra
+{
+    AguardandoConfirmacaoPagamento,
+    Enviada,
+    Entregue
+}
 
 
-public class Compra{    
+public class Compra
+{
 
-public StatusDaCompra Status { get;
-    set;
-    }
+    public StatusDaCompra Status { get; set; }
     
-public List<itemcompra> Itens { get;
-    set;
-    }
+    public List<ItemCompra> Itens { get; set; }
     
-public string ObterInformacoes()    {        switch (Status)        {            case StatusDaCompra.AguardandoConfirmacaoPagamento:                {
-return "Estamos aguarando a confirmacao de pagamento da instituição financeira";
-    }
+    public string ObterInformacoes()
+    {
+        switch (Status)
+        {
+            case StatusDaCompra.AguardandoConfirmacaoPagamento:
+                return "Estamos aguardando a confirmação de pagamento da instituição financeira";
                 break;
-    case StatusDaCompra.Enviada:                {
-return                        "O pagamento da compra já foi confirmado, e a mesma foi enviada para o endereço de entrega na data X";
-    }
+
+            case StatusDaCompra.Enviada:
+                return "O pagamento da compra já foi confirmado, e a mesma foi enviada para o endereço de entrega na data X";
                 break;
-    case StatusDaCompra.Entregue:                {
-return "Sua compra foi enviada e entregue no endereço informado.";
-    }
+
+            case StatusDaCompra.Entregue:
+                return "Sua compra foi enviada e entregue no endereço informado.";
                 break;
-    default:                throw new InvalidEnumArgumentException();
-    }
+
+            default:
+                throw new InvalidEnumArgumentException();
+        }
     }
 }
-</itemcompra>
 {% endhighlight %}
 (Reparem que em um sistema real teríamos vários outros estados no enum)Bastante simples e em um primeiro momento até parece correto e bonito. Mas... se estamos trabalhando com OO por que estamos programando de maneira procedural? Esse switch é uma "linguiça de código" a ser executado. E o mais feio é esse default, é bizarro.Outro detalhe, como gerenciar os estados da classe Compra?
 
@@ -117,22 +123,18 @@ public override void ProximoStatus(Compra compra)    {    }
 A primeira coisa que fiz foi criar uma classe, um Value, que representa o Status da compra.(poderia ser uma interface)Reparem que agora a cadeia dos possíveis status é que sabe se alterar. Cada um dos status sabe para onde ir, e sabe o que ele significa, ou seja, ele representa um status com o comportamento pertinente a ele.Nossa classe Compra ficou assim:
 {% highlight csharp %}
 
-public class Compra{    
+public class Compra
+{
 
-public StatusDaCompra Status { get;
+    public StatusDaCompra Status { get; internal set; }
     
-internal set;
-    }
+    public List<ItemCompra> Itens { get; set; }
     
-public List<itemcompra> Itens { get;
-    set;
-    }
-    
-public string ObterInformacoesDaCompra()    {
-return Status.Informacao(this);
+    public string ObterInformacoesDaCompra()
+    {
+        return Status.Informacao(this);
     }
 }
-</itemcompra>
 {% endhighlight %}
 
 

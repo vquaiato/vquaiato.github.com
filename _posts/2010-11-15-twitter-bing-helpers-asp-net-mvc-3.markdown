@@ -23,7 +23,9 @@ Fala galera, é apenas uma dica rápida. Temos no [ASP.NET MVC 3](http://viniciu
 ## Adicionando as referências
 
 
-Vou adicionar uma referência para Microsoft.Web.Helpers com o NuGet:[![Adicionando WebHelpers com NuGet ASP.NET MVC 3](http://viniciusquaiato.com/images_posts/Add-Library-Package-Reference_2010-11-15_13-42-18-300x200.png "Adicionando WebHelpers com NuGet ASP.NET MVC 3")](http://viniciusquaiato.com/images_posts/Add-Library-Package-Reference_2010-11-15_13-42-18.png)
+Vou adicionar uma referência para Microsoft.Web.Helpers com o NuGet:
+
+[![Adicionando WebHelpers com NuGet ASP.NET MVC 3](/images_posts/Add-Library-Package-Reference_2010-11-15_13-42-18-300x200.png "Adicionando WebHelpers com NuGet ASP.NET MVC 3")](/images_posts/Add-Library-Package-Reference_2010-11-15_13-42-18.png)
 
 Ou com o Console do NuGet, digite:
 {% highlight csharp %}
@@ -45,7 +47,9 @@ Isto é uma pesquisa no twitter
 
 @Twitter.Search("@vquaiato")
 {% endhighlight %}
-E o resultado:[![Twitter Search com WebHelpers no ASP.NET MVC 3](http://viniciusquaiato.com/images_posts/twitter-search-273x300.png "Twitter Search com WebHelpers no ASP.NET MVC 3")](http://viniciusquaiato.com/images_posts/twitter-search.png)
+E o resultado:
+
+[![Twitter Search com WebHelpers no ASP.NET MVC 3](/images_posts/twitter-search-273x300.png "Twitter Search com WebHelpers no ASP.NET MVC 3")](/images_posts/twitter-search.png)
 
 O resultado disso é uma chamada JavaScript para uma library a ser incluída pelo helper na página.É interessante notar que todos estes valores são parâmetros configuráveis na chamada do helper. Isto é possível com a utilização do recurso de parâmetros opcionais no .NET 4.
 
@@ -63,7 +67,9 @@ Isto é uma pesquisa no Bing
 
 @Bing.AdvancedSearchBox()
 {% endhighlight %}
-Repare que utilizei o método "AdvancedSearchBox" o outro método "SearchBox" está retornando erro.Como resultado deste helper temos a seguinte página:[![Bing helper no ASP.NET MVC 3](http://viniciusquaiato.com/images_posts/Bing-helper-292x300.png "Bing helper no ASP.NET MVC 3")](http://viniciusquaiato.com/images_posts/Bing-helper.png)
+Repare que utilizei o método "AdvancedSearchBox" o outro método "SearchBox" está retornando erro.Como resultado deste helper temos a seguinte página:
+
+[![Bing helper no ASP.NET MVC 3](/images_posts/Bing-helper-292x300.png "Bing helper no ASP.NET MVC 3")](/images_posts/Bing-helper.png)
 
 Novamente o html gerado inclui chamadas JavaScript para o Bing.
 

@@ -13,7 +13,7 @@ tags:
   slug: off-topic
   autoslug: "[off---topic]"
 ---
-![diamantes](http://viniciusquaiato.com/images_posts/diamantess.jpg "diamantes")
+![diamantes](/images_posts/diamantess.jpg "diamantes")
 
 Acredito que as empresas querem ter os melhores funcionários (colaboradores, parceiros, times, equipes, etc). Esta é minha crença.
 

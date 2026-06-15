@@ -20,7 +20,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/top-secret-150x150.jpg "top-secret")](http://viniciusquaiato.com/images_posts/top-secret.jpg)
+[![](/images_posts/top-secret-150x150.jpg "top-secret")](/images_posts/top-secret.jpg)
 
 Não sou fã de testar métodos privados. Na teoria deveríamos testar a interface pública de nossos objetos, porém em alguns casos é necessário testar a interface privada de um objeto.Em .NET isso está bastante simples coma a utilização da classe [PrivateObject](http://msdn.microsoft.com/en-us/library/microsoft.visualstudio.testtools.unittesting.privateobject(VS.80).aspx).Vamos ver um exemplo de como isso funciona. Abaixo temos uma classe com 2 métodos e uma propriedade, todos privados:
 {% highlight csharp %}

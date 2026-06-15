@@ -17,7 +17,7 @@ Desde o ASP.NET 2.0 podemos fazer isso com a utilização de Master Pages, e é 
 
 Podemos criar uma Layout Page utilizando o menu de contexto. Clique sobre a pasta Shared por exemplo: Add New Item (ou Ctrl + shift + A):
 
-[![Criando uma Master Page no Razor](http://viniciusquaiato.com/images_posts/Criando-uma-Master-Page-no-Razor-300x190.png "Criando uma Master Page no Razor")](http://viniciusquaiato.com/images_posts/Criando-uma-Master-Page-no-Razor.png)
+[![Criando uma Master Page no Razor](/images_posts/Criando-uma-Master-Page-no-Razor-300x190.png "Criando uma Master Page no Razor")](/images_posts/Criando-uma-Master-Page-no-Razor.png)
 
 Feito isso teremos um arquivo adicionado com o seguinte contéudo:
 {% highlight html %}
@@ -44,7 +44,7 @@ Vou modificar esta página adicionando o seguinte código após o body:
 
 Vamos criar uma view normalmente e marcar que ela utiliza a nossa MasterPage:
 
-[![Utilizando uma Master Page no Razor](http://viniciusquaiato.com/images_posts/Utilizando-uma-Master-Page-no-Razor-300x118.png "Utilizando uma Master Page no Razor")](http://viniciusquaiato.com/images_posts/Utilizando-uma-Master-Page-no-Razor.png)
+[![Utilizando uma Master Page no Razor](/images_posts/Utilizando-uma-Master-Page-no-Razor-300x118.png "Utilizando uma Master Page no Razor")](/images_posts/Utilizando-uma-Master-Page-no-Razor.png)
 
 Com isso nossa view criada terá o código abaixo:
 {% highlight html linenos %}
@@ -78,11 +78,11 @@ Sua sequência fibonacci é:
 
 Desta forma quando executarmos nossa aplicação, nossa view será renderizada assim:
 
-[![Aplicacao em execucao com MasterPages e Razor](http://viniciusquaiato.com/images_posts/Aplicacao-em-execucao-com-MasterPages-e-Razor-300x259.png "Aplicacao em execucao com MasterPages e Razor")](http://viniciusquaiato.com/images_posts/Aplicacao-em-execucao-com-MasterPages-e-Razor.png)
+[![Aplicacao em execucao com MasterPages e Razor](/images_posts/Aplicacao-em-execucao-com-MasterPages-e-Razor-300x259.png "Aplicacao em execucao com MasterPages e Razor")](/images_posts/Aplicacao-em-execucao-com-MasterPages-e-Razor.png)
 
 E se eu criar uma view que apenas exibe "Olá" utilizando a MasterPage teremos o mesmo resultado:
 
-[![Outra view em execucao com MasterPages e Razor](http://viniciusquaiato.com/images_posts/Outra-view-em-execucao-com-MasterPages-e-Razor-300x237.png "Outra view em execucao com MasterPages e Razor")](http://viniciusquaiato.com/images_posts/Outra-view-em-execucao-com-MasterPages-e-Razor.png)
+[![Outra view em execucao com MasterPages e Razor](/images_posts/Outra-view-em-execucao-com-MasterPages-e-Razor-300x237.png "Outra view em execucao com MasterPages e Razor")](/images_posts/Outra-view-em-execucao-com-MasterPages-e-Razor.png)
 
 ### Conclusão
 A criação de MasterPages no Razor é bastante simples e seu poder é bastante grande. Novamente ficamos com um código mais limpo, simples de manter e flexível.

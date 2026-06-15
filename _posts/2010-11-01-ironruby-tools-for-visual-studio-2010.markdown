@@ -20,7 +20,7 @@ tags:
 ---
 
 
-[![http://www.flickr.com/photos/roundrabbit/2846774316/](http://viniciusquaiato.com/images_posts/craftsman-tools-150x150.jpg "craftsman tools")](http://viniciusquaiato.com/images_posts/craftsman-tools.jpg)
+[![http://www.flickr.com/photos/roundrabbit/2846774316/](/images_posts/craftsman-tools.jpg "craftsman tools")](/images_posts/craftsman-tools.jpg)
 
 Como eu já [publiquei aqui](http://viniciusquaiato.com/blog/iron-entregues-para-a-comunidade/), o IronRuby(e IronPython) foram entregues para a comunidade, e com isso já temos uma versão [Alpha do IronRuby](http://ironruby.codeplex.com/releases/view/49097), juntamente com as ferramentas do IronRuby para o Visual Studio 2010.Já é possível [fazer o download](http://ironruby.codeplex.com/releases) e instalar os complementos necessários para criar projetos IronRuby utilizando o Visual Studio 2010.São adicionados alguns templates de projeto que já facilitam a integração com a IDE e a execução dos mesmos.
 
@@ -30,7 +30,9 @@ O instalador desta nova versão é um arquivo .msi padrão. Faça o download aqu
 ## Templates de projeto IronRuby no Visual Studio 2010
 
 
-Após terminada a instalção os seguintes templates de projeto serão adicionado ao seu Visual Studio 2010:[![IronRuby Tools for Visual Studio 2010](http://viniciusquaiato.com/images_posts/New-Project_2010-10-29_17-02-10-300x190.png "Templates IronRuby para o Visual Studio 2010")](http://viniciusquaiato.com/images_posts/New-Project_2010-10-29_17-02-10.png)
+Após terminada a instalção os seguintes templates de projeto serão adicionado ao seu Visual Studio 2010:
+
+[![IronRuby Tools for Visual Studio 2010](/images_posts/New-Project_2010-10-29_17-02-10-300x190.png "Templates IronRuby para o Visual Studio 2010")](/images_posts/New-Project_2010-10-29_17-02-10.png)
 
 - IronRuby - Console Applicaton
 - IronRuby - Ruby Gem
@@ -42,7 +44,9 @@ Após terminada a instalção os seguintes templates de projeto serão adicionad
 ## Criando um projeto IronRuby no Visual Studio 2010
 
 
-Vamos criar uma primeira aplicação utilizando o Visual Studio 2010 e o IronRuby. Vamos criar uma aplicação Console mesmo, apenas para ver a integração do VS com o IronRuby.Selecione a opção "Console Application". Será aberta a seguinte tela:[![ConsoleApplication IronRuby Visual Studio 2010](http://viniciusquaiato.com/images_posts/ConsoleApplication_IronRuby_VisualStudio2010-300x173.png "ConsoleApplication IronRuby Visual Studio 2010")](http://viniciusquaiato.com/images_posts/ConsoleApplication_IronRuby_VisualStudio2010.png)
+Vamos criar uma primeira aplicação utilizando o Visual Studio 2010 e o IronRuby. Vamos criar uma aplicação Console mesmo, apenas para ver a integração do VS com o IronRuby.Selecione a opção "Console Application". Será aberta a seguinte tela:
+
+[![ConsoleApplication IronRuby Visual Studio 2010](/images_posts/ConsoleApplication_IronRuby_VisualStudio2010-300x173.png "ConsoleApplication IronRuby Visual Studio 2010")](/images_posts/ConsoleApplication_IronRuby_VisualStudio2010.png)
 
 
 
@@ -50,21 +54,27 @@ O problema com esse código é que ele vai executar e a console irá fechar na s
 {% highlight csharp %}
 include Systemputs "Hello Visual Studio 2010 using IronRuby"Console.ReadKey
 {% endhighlight %}
-O que fazemos é utilizar o namespace System, para podermos usar a classe Console. Agora se executarmos nossa aplicação teremos:[![Rodando Console Application Com IronRuby usando VisualStudio 2010](http://viniciusquaiato.com/images_posts/Rodando_Console_Application_Com_IronRuby_VisualStudio_2010-300x200.png "Rodando Console Application Com IronRuby usando VisualStudio 2010")](http://viniciusquaiato.com/images_posts/Rodando_Console_Application_Com_IronRuby_VisualStudio_2010.png)
+O que fazemos é utilizar o namespace System, para podermos usar a classe Console. Agora se executarmos nossa aplicação teremos:
+
+[![Rodando Console Application Com IronRuby usando VisualStudio 2010](/images_posts/Rodando_Console_Application_Com_IronRuby_VisualStudio_2010-300x200.png "Rodando Console Application Com IronRuby usando VisualStudio 2010")](/images_posts/Rodando_Console_Application_Com_IronRuby_VisualStudio_2010.png)
 
 
 
 ## Visual Studio 2010 mostrando erros de syntax no IronRuby
 
 
-Com a integração do IronRuby no VS2010 podemos ver quando estamos cometendo algum erro de sintaxe. Isso é bastante interessante, pois apesar de não termos a compilação o Visual Studio consegue saber se estamos escrevendo Ruby da maneira correta:[![Visual Studio 2010 exibindo Syntax error no IronRuby](http://viniciusquaiato.com/images_posts/Syntax-error-300x173.png "Visual Studio 2010 exibindo Syntax error no IronRuby")](http://viniciusquaiato.com/images_posts/Syntax-error.png)
+Com a integração do IronRuby no VS2010 podemos ver quando estamos cometendo algum erro de sintaxe. Isso é bastante interessante, pois apesar de não termos a compilação o Visual Studio consegue saber se estamos escrevendo Ruby da maneira correta:
+
+[![Visual Studio 2010 exibindo Syntax error no IronRuby](/images_posts/Syntax-error-300x173.png "Visual Studio 2010 exibindo Syntax error no IronRuby")](/images_posts/Syntax-error.png)
 
 Neste caso o erro é mostrado pois como estou trabalhando com um block inline não preciso da keyword **do**.
 
 ## Debugando IronRuby no Visual Studio 2010
 
 
-É possível debugar as aplicações IronRuby no VS2010 também. O problema é que, ao menos na minha máquina, eu não consegui inspecionar os valores de variáveis.[![Debugando IronRuby no Visual Studio 2010](http://viniciusquaiato.com/images_posts/Debugando-IronRuby-no-Visual-Studio-2010-300x173.png "Debugando IronRuby no Visual Studio 2010")](http://viniciusquaiato.com/images_posts/Debugando-IronRuby-no-Visual-Studio-2010.png)
+É possível debugar as aplicações IronRuby no VS2010 também. O problema é que, ao menos na minha máquina, eu não consegui inspecionar os valores de variáveis.
+
+[![Debugando IronRuby no Visual Studio 2010](/images_posts/Debugando-IronRuby-no-Visual-Studio-2010-300x173.png "Debugando IronRuby no Visual Studio 2010")](/images_posts/Debugando-IronRuby-no-Visual-Studio-2010.png)
 
 
 

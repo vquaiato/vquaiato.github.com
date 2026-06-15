@@ -14,7 +14,9 @@ tags:
 ---
 
 
-Fala galera!Para quem anda(ou não anda) acompanhando ou bisbilhotando o [Windows Phone 7](http://viniciusquaiato.com/blog/category/windows-phone-7/) acabam de ser lançadas as ferramentas(SDK) para o Windows Phone 7.1 beta 2 - Mango.A instalação não poderia ser mais simples: Web Platform Installer:[![Windows Phone 7.1 tools beta 2](http://viniciusquaiato.com/images_posts/Windows-Phone-7.1-tools-beta-2-300x231.png "Windows Phone 7.1 tools beta 2")](http://viniciusquaiato.com/images_posts/Windows-Phone-7.1-tools-beta-2.png)
+Fala galera!Para quem anda(ou não anda) acompanhando ou bisbilhotando o [Windows Phone 7](http://viniciusquaiato.com/blog/category/windows-phone-7/) acabam de ser lançadas as ferramentas(SDK) para o Windows Phone 7.1 beta 2 - Mango.A instalação não poderia ser mais simples: Web Platform Installer:
+
+[![Windows Phone 7.1 tools beta 2](/images_posts/Windows-Phone-7.1-tools-beta-2-300x231.png "Windows Phone 7.1 tools beta 2")](/images_posts/Windows-Phone-7.1-tools-beta-2.png)
 
 
 

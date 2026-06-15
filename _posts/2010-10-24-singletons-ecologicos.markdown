@@ -23,7 +23,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/single-tree-150x150.jpg "single tree")](http://viniciusquaiato.com/images_posts/single-tree.jpg)
+[![](/images_posts/single-tree-150x150.jpg "single tree")](/images_posts/single-tree.jpg)
 
 Continuando a falar sobre o problema dos Singletons ([que eu demonstrei aqui](http://viniciusquaiato.com/blog/singletons-sao-um-problema-veja/)) neste artigo demonstrarei como criarmos e utilizarmos Singletons de uma maneira mais sustentável, o que eu carinhosamente chamei de _**"Singletons ecológicos"**_.
 
@@ -47,43 +47,52 @@ Uma das formas de trabalhar com Singletons ecológicos, ou seja, os singletons q
 [Ninject](http://ninject.org/) é um framework open source para injeção de dependências. Como a maioria destas ferramentas, existe uma espécia de conteiner responsável por resolver as dependências, ou seja, injetar as dependências corretas nos objetos a serem criados.No geral estes conteiners possuem mecanismos para que digamos qual será o ciclo de vida dos objetos por eles criados, sendo assim podemos utilizá-los para gerenciar nossos objetos que devem ser singletons.
 {% highlight csharp %}
 
-public class Module : NinjectModule{    
-
-public override void Load()    {        Bind<ishouldbesingleton>()            .To<shouldbesingleton>()            .InSingletonScope();
+public class Module : NinjectModule
+{
+    public override void Load()
+    {
+        Bind<IShouldBeSingleton>()
+            .To<ShouldBeSingleton>()
+            .InSingletonScope();
     }
 }
-</shouldbesingleton></ishouldbesingleton>
+
 {% endhighlight %}
 Este não é um post sobre Ninject([veja mais sobre ele aqui no Wiki](http://github.com/ninject/ninject/wiki/_pages)), estou apenas mostrando como este framework pode nos ajudar a manter nossas classes independentes do acoplamento oculto dos Singletons.Nesta primeira classe fazemos uma espécie de configuração do Ninject. Dizemos que para o tipo IShouldBeSingleton deve ser criado um objeto da classe ShoulBeSingleton. Simples.Mas reparem que na **_linha 7_** estamos utilizando uma instrução para dizer que estes objetos devem ser criados de uma maneira que sejam singleton. Ou seja, estamos delegando ao conteiner de IoC/DI do Ninject a tarefa de gerenciar quando um objeto é singleton ou não. Não é mais responsabilidade de um objeto de domínio.Este é um importante passo para a sustentabilidade na utilização de singletons. \o/Abaixo vemos as outras classes necessárias para nosso pequeno exemplo:
 {% highlight csharp %}
 
-public interface IShouldBeSingleton{    DateTime CreatedAt();
+public interface IShouldBeSingleton
+{
+    DateTime CreatedAt();
+}
+
+public class ShouldBeSingleton : IShouldBeSingleton
+{
+    private DateTime createdAt;
+
+    public ShouldBeSingleton()
+    {
+        this.createdAt = DateTime.Now;
     }
 
-
-public class ShouldBeSingleton : IShouldBeSingleton{    
-
-private DateTime createdAt;
-    
-public ShouldBeSingleton()    {        this.createdAt = DateTime.Now;
-    }
-    
-public DateTime CreatedAt()    {
-return this.createdAt;
+    public DateTime CreatedAt()
+    {
+        return this.createdAt;
     }
 }
 
+public class SomeClassThatNeedsASingleton
+{
+    private IShouldBeSingleton _singleton;
 
-public class SomeClassThatNeedsASingleton{    
-
-private IShouldBeSingleton _singleton;
-    
-public SomeClassThatNeedsASingleton(IShouldBeSingleton singleton)    {        _singleton = singleton;
+    public SomeClassThatNeedsASingleton(IShouldBeSingleton singleton)
+    {
+        _singleton = singleton;
     }
-    
-public override string ToString()    {        return string.Format("My singletons was created at: {
-}
-", this._singleton.CreatedAt());
+
+    public override string ToString()
+    {
+        return string.Format("My singleton was created at: {0}", this._singleton.CreatedAt());
     }
 }
 
@@ -91,18 +100,22 @@ public override string ToString()    {        return string.Format("My singleton
 Notem que na **_linha 18_** temos a classe SomeClassThatNeedsASingleton. Na verdade essa classe tem uma dependência para um tipo (uma interface). Para ela na verdade NÃO interessa se esse tipo será trazido como singleton ou não, ela só quer saber que o objeto que ela receber seja do tipo que ela espera, e pronto. Removermos desta classe a obrigatoriedade de saber onde buscar suas dependências, e ainda removemos dela a idéia de conhecer o conceito singleton.Agora criei uma pequena consolle app apenas para demonstrar como isso funcionaria na prática:
 {% highlight csharp %}
 
-static void Main(string[] args){    IKernel k = new StandardKernel(new Module());
-var someclass = k.Get<someclassthatneedsasingleton>();
+static void Main(string[] args)
+{
+    IKernel k = new StandardKernel(new Module());
+    var someclass = k.Get<SomeClassThatNeedsASingleton>();
+
     Console.WriteLine(someclass.ToString());
     Thread.Sleep(2000);
-    someclass = k.Get<someclassthatneedsasingleton>();
+
+    someclass = k.Get<SomeClassThatNeedsASingleton>();
     Console.WriteLine(someclass.ToString());
     Thread.Sleep(2000);
-    someclass = k.Get<someclassthatneedsasingleton>();
+
+    someclass = k.Get<SomeClassThatNeedsASingleton>();
     Console.WriteLine(someclass.ToString());
     Console.ReadLine();
-    }
-</someclassthatneedsasingleton></someclassthatneedsasingleton></someclassthatneedsasingleton>
+}
 {% endhighlight %}
 O código fala por si só não é? Estamos pedindo ao conteiner(o Kernel) do Ninject para criar um objeto da classe SomeClassThatNeedsASingleton, que por sua vez depende de uma classe que o Ninject resolverá.Desta forma eliminamos completamente das nossas classes de domínio quaisquer informações sobre singletons ou o pattern singleton.Temos essa informação somente em uma classe mais de infraestrutura e configuração, que é o Kernel do Ninject. Neste nível acabo entendendo que esta informação não é tão ruim, pois de fato eu não vou testar o Ninject, confio que o framework esteja funcionando e espero que eles tenham testado o mesmo.
 

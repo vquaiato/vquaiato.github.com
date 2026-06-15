@@ -21,5 +21,9 @@ tags:
   slug: palestras
   autoslug: palestras
 ---
-Está no ar o site do Community Launch SP.[http://dotnetarchitects.net/communitylaunch](http://dotnetarchitects.net/communitylaunch)Faça sua inscrição, **GRATUITA**, e participe!Será o evento com o maior nível técnico do país! NÃO FIQUE DE FORA!Confira a descrição as palestras e dos palestrantes, SÓ PESSOAL DE PESO![http://dotnetarchitects.net/communitylaunch](http://dotnetarchitects.net/communitylaunch)[![Community Launch SP](http://viniciusquaiato.com/images_posts/communitylaunchsp-300x225.jpg "Community Launch SP")](http://dotnetarchitects.net/communitylaunch)
+Está no ar o site do Community Launch SP.[http://dotnetarchitects.net/communitylaunch](http://dotnetarchitects.net/communitylaunch)Faça sua inscrição, **GRATUITA**, e participe!Será o evento com o maior nível técnico do país! NÃO FIQUE DE FORA!Confira a descrição as palestras e dos palestrantes, SÓ PESSOAL DE PESO![http://dotnetarchitects.net/communitylaunch](http://dotnetarchitects.net/communitylaunch)[
+
+![Community Launch SP](/images_posts/communitylaunchsp-300x225.jpg "Community Launch SP")
+
+](http://dotnetarchitects.net/communitylaunch)
 

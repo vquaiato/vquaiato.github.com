@@ -16,31 +16,45 @@ Fala galera, beleza? É muito comum precisar de dados fictícios quando estamos 
 ## Criando o projeto no Expression Blend
 
 
-Vamos criar uma nova aplicação Windows Phone no Expression Blend e então adicionar um ListBox na nossa página:[![expression blend sample data 1](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-1-300x255.png "expression blend sample data 1")](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-1.png)
+Vamos criar uma nova aplicação Windows Phone no Expression Blend e então adicionar um ListBox na nossa página:
+
+[![expression blend sample data 1](/images_posts/expression-blend-sample-data-1-300x255.png "expression blend sample data 1")](/images_posts/expression-blend-sample-data-1.png)
 
 
 
-Depois disso vamos adicionar um ListBox em nossa aplicação:[![expression blend sample data 2](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-2-300x177.png "expression blend sample data 2")](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-2.png)
+Depois disso vamos adicionar um ListBox em nossa aplicação:
+
+[![expression blend sample data 2](/images_posts/expression-blend-sample-data-2-300x177.png "expression blend sample data 2")](/images_posts/expression-blend-sample-data-2.png)
 
 
 
-Neste ponto se fizermos o Binding de alguma propriedade no ItemTemplate não conseguiremos ver como está a formatação e o design desta propriedade sem dados. Por isso vamos criar alguma um "Sample Data Source":[![expression blend sample data 3](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-3-300x231.png "expression blend sample data 3")](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-3.png)
+Neste ponto se fizermos o Binding de alguma propriedade no ItemTemplate não conseguiremos ver como está a formatação e o design desta propriedade sem dados. Por isso vamos criar alguma um "Sample Data Source":
+
+[![expression blend sample data 3](/images_posts/expression-blend-sample-data-3-300x231.png "expression blend sample data 3")](/images_posts/expression-blend-sample-data-3.png)
 
 
 
-Precisamos dar um nome para nosso DataSource:[![expression blend sample data 4](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-4-300x145.png "expression blend sample data 4")](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-4.png)
+Precisamos dar um nome para nosso DataSource:
+
+[![expression blend sample data 4](/images_posts/expression-blend-sample-data-4-300x145.png "expression blend sample data 4")](/images_posts/expression-blend-sample-data-4.png)
 
 
 
-Agora que a collection está criada vamos adicionar mais uma propriedade para que possamos representar minimamente um tweet no nosso exemplo:[![expression blend sample data 6](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-6-300x236.png "expression blend sample data 6")](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-6.png)
+Agora que a collection está criada vamos adicionar mais uma propriedade para que possamos representar minimamente um tweet no nosso exemplo:
+
+[![expression blend sample data 6](/images_posts/expression-blend-sample-data-6-300x236.png "expression blend sample data 6")](/images_posts/expression-blend-sample-data-6.png)
 
 
 
-O próximo passo é formatar os tipos de cada uma das propriedades de nossa collection, e isso é feito de maneira bastante simples:[![expression blend sample data 7](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-7-300x178.png "expression blend sample data 7")](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-7.png)
+O próximo passo é formatar os tipos de cada uma das propriedades de nossa collection, e isso é feito de maneira bastante simples:
+
+[![expression blend sample data 7](/images_posts/expression-blend-sample-data-7-300x178.png "expression blend sample data 7")](/images_posts/expression-blend-sample-data-7.png)
 
 
 
-Agora basta "arrastar" a collection para dentro do ListBox e teremos os dados exibidos com Bindings, batsando para nós configurar e formatar nosso controle :D[![expression blend sample data 8](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-8-300x227.png "expression blend sample data 8")](http://viniciusquaiato.com/images_posts/expression-blend-sample-data-8.png)
+Agora basta "arrastar" a collection para dentro do ListBox e teremos os dados exibidos com Bindings, batsando para nós configurar e formatar nosso controle :D
+
+[![expression blend sample data 8](/images_posts/expression-blend-sample-data-8-300x227.png "expression blend sample data 8")](/images_posts/expression-blend-sample-data-8.png)
 
 
 

@@ -14,11 +14,13 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/windows-azure-platform-headline.jpg "windows-azure-platform-headline")](http://viniciusquaiato.com/images_posts/windows-azure-platform-headline.jpg)
+[![](/images_posts/windows-azure-platform-headline.jpg "windows-azure-platform-headline")](/images_posts/windows-azure-platform-headline.jpg)
 
 
 
-Eu confesso que não tinha muita pretensão de falar sobre [Windows Azure](http://www.microsoft.com/windowsazure/) tão cedo. Realmente acreditei que ele fosse demorar um pouco para bater à porta.Fiz o [QuantoEh](http://viniciusquaiato.com/blog/quantoeh-calculadora-social-via-twitter/) utilizando Azure, mas foi uma brincadeira. Agora é diferente: preciso desenvolver uma aplicação utilizando Azure. Então decidi compartilhar um pouco com vocês essa minha primeira experiência em 2011.Quero compartilhar um pouco dos conceitos, estratégias e claro muito código à medida que eu mesmo for progredindo nos estudos e desenvolvimento. [![](http://viniciusquaiato.com/images_posts/banner_5.jpg "MS0974_Banners_111810")](http://viniciusquaiato.com/images_posts/banner_5.jpg)
+Eu confesso que não tinha muita pretensão de falar sobre [Windows Azure](http://www.microsoft.com/windowsazure/) tão cedo. Realmente acreditei que ele fosse demorar um pouco para bater à porta.Fiz o [QuantoEh](http://viniciusquaiato.com/blog/quantoeh-calculadora-social-via-twitter/) utilizando Azure, mas foi uma brincadeira. Agora é diferente: preciso desenvolver uma aplicação utilizando Azure. Então decidi compartilhar um pouco com vocês essa minha primeira experiência em 2011.Quero compartilhar um pouco dos conceitos, estratégias e claro muito código à medida que eu mesmo for progredindo nos estudos e desenvolvimento.
+
+[![](/images_posts/banner_5.jpg "MS0974_Banners_111810")](/images_posts/banner_5.jpg)
 
 Para começar então vamos preparar nosso ambiente. Desenvolver para Windows Azure não requer muitas ferramentas e nem muita configuração, é bastante simples.Nos posts que virão vou explicar um pouco o que é e o que pode ser feito com o Windows Azure e então vamos começar a "brincar" de forma prática.
 

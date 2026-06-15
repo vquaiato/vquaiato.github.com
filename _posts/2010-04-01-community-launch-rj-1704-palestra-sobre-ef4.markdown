@@ -29,7 +29,9 @@ tags:
 ---
 
 
-Está no ar o site do Community Launch Rio de Janeiro: [http://rj.dotnetarchitects.net](http://rj.dotnetarchitects.net)[![Community Launch Rio de Janeiro](http://viniciusquaiato.com/images_posts/clrj-300x235.jpg "Community Launch Rio de Janeiro")](http://viniciusquaiato.com/images_posts/clrj.jpg)
+Está no ar o site do Community Launch Rio de Janeiro: [http://rj.dotnetarchitects.net](http://rj.dotnetarchitects.net)
+
+[![Community Launch Rio de Janeiro](/images_posts/clrj-300x235.jpg "Community Launch Rio de Janeiro")](/images_posts/clrj.jpg)
 
 Farei uma palestra sobre as novidades do [Entity Framework 4.0](http://viniciusquaiato.com/blog/category/entity-framework/), assim como [fiz aqui em São Paulo](http://viniciusquaiato.com/blog/slides-e-demos-palestra-entity-framework-4-no-community-launch-sp/).O evento terá a presença de feras também, bastante ativos e participativos da comunidade .NET.Não percam, é um evento gratuito, e com certeza com altíssimo nível técnico. Faça sua inscrição!Vejo vocês lá!
 

@@ -95,6 +95,12 @@ public class MailVerifier{
 
 {% endhighlight %}
 
-É isso. Agora posso testar minha classe que faz uso do SmtpClient concreto e verificar se os emails estão sendo enviados corretamente mandando os mesmos para um diretório.Não é algo muito útil, e talvez você não queira fazer isso. Mas está aí.[![Emails enviados para diretório](http://viniciusquaiato.com/images_posts/emails-enviados-diretorio-300x210.png "Emails enviados para diretório")](http://viniciusquaiato.com/images_posts/emails-enviados-diretorio.png)
+É isso. Agora posso testar minha classe que faz uso do SmtpClient concreto e verificar se os emails estão sendo enviados corretamente mandando os mesmos para um diretório.Não é algo muito útil, e talvez você não queira fazer isso. Mas está aí.
 
-Quem quiser ver o código completo dessa "viajada noturna": [![](http://viniciusquaiato.com/images_posts/icon-github.png "icon-github")https://github.com/vquaiato/MailTestsEx](https://github.com/vquaiato/MailTestsEx )Abraços,Vinicius Quaiato.
+[![Emails enviados para diretório](/images_posts/emails-enviados-diretorio-300x210.png "Emails enviados para diretório")](/images_posts/emails-enviados-diretorio.png)
+
+Quem quiser ver o código completo dessa "viajada noturna": [
+
+![](/images_posts/icon-github.png "icon-github")
+
+https://github.com/vquaiato/MailTestsEx](https://github.com/vquaiato/MailTestsEx )Abraços,Vinicius Quaiato.

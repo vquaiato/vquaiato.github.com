@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/CloudPowerDark_3.png "Cloud Power")](http://viniciusquaiato.com/images_posts/CloudPowerDark_3.png)
+[![](/images_posts/CloudPowerDark_3.png "Cloud Power")](/images_posts/CloudPowerDark_3.png)
 
 Já falamos batsante sobre alguns pontos e algumas caracteristicas do Windows Azure (configura aqui a lista completa de posts sobre Azure).Hoje vamos falar um pouco sobre o Service Model do Windows Azure.
 

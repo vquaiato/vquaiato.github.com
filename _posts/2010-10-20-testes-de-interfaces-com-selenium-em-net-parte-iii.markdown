@@ -32,7 +32,7 @@ tags:
 ---
 
 
-[![Automation](http://viniciusquaiato.com/images_posts/automation-150x150.jpg "Automation")](http://viniciusquaiato.com/images_posts/automation.jpg)
+[![Automation](/images_posts/automation-150x150.jpg "Automation")](/images_posts/automation.jpg)
 
 Neste post mostrarei a utilização dos testes automatizados de interface, ou testes de integração, de forma mais programática.Utilizaremos código C# para a criação de nossos testes com [Selenium RC](http://seleniumhq.org/projects/remote-control/), desta forma poderemos colocar os testes de interface em nossa solution e executá-los com nosso teste runner preferido, integrá-los às nossas build tasks, etc.
 
@@ -42,37 +42,51 @@ Continuaremos utilizando o projeto ASP.NET MVC do post anterior, que [pode ser c
 ### Criar o código C# usando o Selenium IDE
 
 
-Vamos utilizar o teste que tínhamos salvo com o [Selenium IDE](http://seleniumhq.org/projects/ide/) para criar o nosso teste em C# ([veja o post anterior](http://viniciusquaiato.com/blog/testes-de-interfaces-com-selenium-em-net-parte-ii/)). Isso é bastante trivial, basta utilizarmos o menu **_Options >> Format >> C#_**:[![Convertando teste case Selenium em código teste C#](http://viniciusquaiato.com/images_posts/convertando-teste-em-teste-csharp-272x300.png "Convertando teste case Selenium em código teste C#")](http://viniciusquaiato.com/images_posts/convertando-teste-em-teste-csharp.png)
+Vamos utilizar o teste que tínhamos salvo com o [Selenium IDE](http://seleniumhq.org/projects/ide/) para criar o nosso teste em C# ([veja o post anterior](http://viniciusquaiato.com/blog/testes-de-interfaces-com-selenium-em-net-parte-ii/)). Isso é bastante trivial, basta utilizarmos o menu **_Options >> Format >> C#_**:
+
+[![Convertando teste case Selenium em código teste C#](/images_posts/convertando-teste-em-teste-csharp-272x300.png "Convertando teste case Selenium em código teste C#")](/images_posts/convertando-teste-em-teste-csharp.png)
 
 
 
-Com isso teremos o seguinte código utilizando o Selenium RC:[![Codigo csharp gerado para Selenium RC](http://viniciusquaiato.com/images_posts/Codigo-csharp-gerado-Selenium-RC-287x300.png "Codigo csharp gerado para Selenium RC")](http://viniciusquaiato.com/images_posts/Codigo-csharp-gerado-Selenium-RC.png)
+Com isso teremos o seguinte código utilizando o Selenium RC:
+
+[![Codigo csharp gerado para Selenium RC](/images_posts/Codigo-csharp-gerado-Selenium-RC-287x300.png "Codigo csharp gerado para Selenium RC")](/images_posts/Codigo-csharp-gerado-Selenium-RC.png)
 
 
 
-Podemos reparar que o código que utiliza o Selenium RC foi gerado e é possível copiarmos o mesmo. Uma outra opção é exportarmos estes testes para um arquivo .cs:[![Exportando testsuite para arquivo csharp com Selenium RC](http://viniciusquaiato.com/images_posts/exportando-testsuite-para-arquivo-csharp-com-Selenium-RC-288x300.png "Exportando testsuite para arquivo csharp com Selenium RC")](http://viniciusquaiato.com/images_posts/exportando-testsuite-para-arquivo-csharp-com-Selenium-RC.png)
+Podemos reparar que o código que utiliza o Selenium RC foi gerado e é possível copiarmos o mesmo. Uma outra opção é exportarmos estes testes para um arquivo .cs:
+
+[![Exportando testsuite para arquivo csharp com Selenium RC](/images_posts/exportando-testsuite-para-arquivo-csharp-com-Selenium-RC-288x300.png "Exportando testsuite para arquivo csharp com Selenium RC")](/images_posts/exportando-testsuite-para-arquivo-csharp-com-Selenium-RC.png)
 
 Feito isso, salve e adicione o arquivo a um projeto de testes em nossa solution.
 
 ### Adicionando referências ao Selenium RC no projeto
 
 
-Precisamos adicionar a referência para a DLL do Selenium RC ao nosso projeto de testes. Basta adicionar a DLL que foi baixada anteriormente (caso você não saiba como, [veja aqui neste post, na parte do Selenium RC](http://viniciusquaiato.com/blog/testes-de-interfaces-com-selenium-em-net/)).[![Adicionando referencia para o Selenium RC](http://viniciusquaiato.com/images_posts/adicionando-referencia-para-o-Selenium-RC-300x225.png "Adicionando referencia para o Selenium RC")](http://viniciusquaiato.com/images_posts/adicionando-referencia-para-o-Selenium-RC.png)
+Precisamos adicionar a referência para a DLL do Selenium RC ao nosso projeto de testes. Basta adicionar a DLL que foi baixada anteriormente (caso você não saiba como, [veja aqui neste post, na parte do Selenium RC](http://viniciusquaiato.com/blog/testes-de-interfaces-com-selenium-em-net/)).
+
+[![Adicionando referencia para o Selenium RC](/images_posts/adicionando-referencia-para-o-Selenium-RC-300x225.png "Adicionando referencia para o Selenium RC")](/images_posts/adicionando-referencia-para-o-Selenium-RC.png)
 
 
 
-Podemos reparar que o código gerado utiliza o NUnit para rodar os testes. Para adicionar a referência do NUnit eu vou utilizar o NuPack, é claro! (Infelizmente o Selenium ainda não está disponível =/ )[![Adicionando referencia NUnit usando NuPack](http://viniciusquaiato.com/images_posts/adicionando-referencia-NUnit-usando-NuPack-300x124.png "Adicionando referencia NUnit usando NuPack")](http://viniciusquaiato.com/images_posts/adicionando-referencia-NUnit-usando-NuPack.png)
+Podemos reparar que o código gerado utiliza o NUnit para rodar os testes. Para adicionar a referência do NUnit eu vou utilizar o NuPack, é claro! (Infelizmente o Selenium ainda não está disponível =/ )
+
+[![Adicionando referencia NUnit usando NuPack](/images_posts/adicionando-referencia-NUnit-usando-NuPack-300x124.png "Adicionando referencia NUnit usando NuPack")](/images_posts/adicionando-referencia-NUnit-usando-NuPack.png)
 
 
 
-Feito isso já podemos executar os nossos testes. Eu utilizo o test runner do R#, mas o runner do NUnit vai funcionar da mesma forma.[![Executando testes com Selenium RC](http://viniciusquaiato.com/images_posts/Executando-testes-com-Selenium-RC-300x121.png "Executando testes com Selenium RC")](http://viniciusquaiato.com/images_posts/Executando-testes-com-Selenium-RC.png)
+Feito isso já podemos executar os nossos testes. Eu utilizo o test runner do R#, mas o runner do NUnit vai funcionar da mesma forma.
+
+[![Executando testes com Selenium RC](/images_posts/Executando-testes-com-Selenium-RC-300x121.png "Executando testes com Selenium RC")](/images_posts/Executando-testes-com-Selenium-RC.png)
 
 Como podemos reparar nosso teste falhou, e a mensagem de erro nos diz que não foi possível conectar ao servidor. Isso quer dizer que precisamos iniciar o Selenium Server.
 
 ### Iniciando o Selenium Server e rodando os testes
 
 
-O Selenium Server vem junto com o Selenium RC. Como mostrado no post anterior [(veja aqui](http://viniciusquaiato.com/blog/testes-de-interfaces-com-selenium-em-net-parte-ii/)), vamos executar nosso bat para iniciar o Selenium Server.Feito isso podemos rodar nossos testes novamente:[![Executando testes com Selenium RC e Selenium Server](http://viniciusquaiato.com/images_posts/Executando-testes-com-Selenium-RC-e-Selenium-Server-300x145.png "Executando testes com Selenium RC e Selenium Server")](http://viniciusquaiato.com/images_posts/Executando-testes-com-Selenium-RC-e-Selenium-Server.png)
+O Selenium Server vem junto com o Selenium RC. Como mostrado no post anterior [(veja aqui](http://viniciusquaiato.com/blog/testes-de-interfaces-com-selenium-em-net-parte-ii/)), vamos executar nosso bat para iniciar o Selenium Server.Feito isso podemos rodar nossos testes novamente:
+
+[![Executando testes com Selenium RC e Selenium Server](/images_posts/Executando-testes-com-Selenium-RC-e-Selenium-Server-300x145.png "Executando testes com Selenium RC e Selenium Server")](/images_posts/Executando-testes-com-Selenium-RC-e-Selenium-Server.png)
 
 Caso você obtenha um erro pedindo para adicionar o Firefox 3 ao Path, faça isso.O Selenium por padrão inicia o Firefox utilizando o chrome launcher. E se não encontra o firefox retorna este erro.Você pode especificar um browser de sua escolha alterando a linha abaixo:
 {% highlight csharp %}

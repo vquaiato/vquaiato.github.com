@@ -29,7 +29,7 @@ tags:
 ---
 
 
-[![.NET Magazine 75](http://viniciusquaiato.com/images_posts/capa_net75_M.jpg ".NET Magazine 75")](http://viniciusquaiato.com/images_posts/capa_net75_M.jpg)
+[![.NET Magazine 75](/images_posts/capa_net75_M.jpg ".NET Magazine 75")](/images_posts/capa_net75_M.jpg)
 
 Fala galera, na edição 75 da revista .NET Magazine foi publicado mais um artigo meu, desta vez mostrando um pouco do Windows Phone 7.Neste artigo demonstro diversas funcionalidades do dispositivo, e crio aplicações mostrando como trabalhar com touchscreen, leitura e escrita de arquivos com [IsolatedStorage](http://msdn.microsoft.com/en-us/library/3ak841sy(VS.80).aspx) e crio uma aplicação simples de lista de tarefas.[Confira uma prévia online aqui.](http://www.devmedia.com.br/post-17464-Windows-Phone-7.html)A edição conta também com artigos bastante interessantes:- WPF e Expression Blend 4
 - WPF para aplicações comerciais – Parte 2 

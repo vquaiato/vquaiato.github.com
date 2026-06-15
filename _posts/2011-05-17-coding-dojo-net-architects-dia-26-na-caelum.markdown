@@ -17,7 +17,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/street-fighter-ii-virtual-console-20070111020926164_640w-300x201.jpg "street-fighter-ii-virtual-console-20070111020926164_640w")](http://viniciusquaiato.com/images_posts/street-fighter-ii-virtual-console-20070111020926164_640w.jpg)
+[![](/images_posts/street-fighter-ii-virtual-console-20070111020926164_640w-300x201.jpg "street-fighter-ii-virtual-console-20070111020926164_640w")](/images_posts/street-fighter-ii-virtual-console-20070111020926164_640w.jpg)
 
 Fala galera! O próximo Coding Dojo do [.NET Architects](http://dotnetarchitects.net/) está marcado: dia 26, às 20h na Caelum aqui em São Paulo.Para realizar sua inscrição gratuita acesse: [http://www.caelum.com.br/evento/dojo-dotnet/](http://www.caelum.com.br/evento/dojo-dotnet/)
 
@@ -33,7 +33,9 @@ Desta vez o nosso encontro será no auditório da [Caelum](http://caelum.com.br)
 ## Ouvi que utilizaremos Boo, procede?
 
 
-Sim a linguagem a ser utilizada desta vez será o [Boo](boo.codehaus.org/).Uma das regras do Dojo é que os problemas sejam simples, em sua maioria problemas que envolvem apenas lógica. Desta forma temos um excelente espaço para aprendermos uma linguagem nova. E o [Boo](http://viniciusquaiato.com/blog/trabalhando-com-boo-no-monodevelop/) é uma linguagem muito transuda :D(Se você nunca viu Boo na vida, relaxe vamos aprender todos juntos)[![](http://viniciusquaiato.com/images_posts/teenage-mutant-ninja-turtles-pizza-tmnt.jpg "teenage-mutant-ninja-turtles-pizza-tmnt")](http://viniciusquaiato.com/images_posts/teenage-mutant-ninja-turtles-pizza-tmnt.jpg)
+Sim a linguagem a ser utilizada desta vez será o [Boo](boo.codehaus.org/).Uma das regras do Dojo é que os problemas sejam simples, em sua maioria problemas que envolvem apenas lógica. Desta forma temos um excelente espaço para aprendermos uma linguagem nova. E o [Boo](http://viniciusquaiato.com/blog/trabalhando-com-boo-no-monodevelop/) é uma linguagem muito transuda :D(Se você nunca viu Boo na vida, relaxe vamos aprender todos juntos)
+
+[![](/images_posts/teenage-mutant-ninja-turtles-pizza-tmnt.jpg "teenage-mutant-ninja-turtles-pizza-tmnt")](/images_posts/teenage-mutant-ninja-turtles-pizza-tmnt.jpg)
 
 
 

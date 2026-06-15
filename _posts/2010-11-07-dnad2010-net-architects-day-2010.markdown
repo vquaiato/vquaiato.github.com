@@ -23,7 +23,7 @@ tags:
 ---
 
 
-[![DNAD2010](http://viniciusquaiato.com/images_posts/calendario.jpg "DNAD2010")](http://viniciusquaiato.com/images_posts/calendario.jpg)
+[![DNAD2010](/images_posts/calendario.jpg "DNAD2010")](/images_posts/calendario.jpg)
 
 Fala galera, estão abertas as inscrições para o **<span style="color:#680000;
     ">DNAD 2010 - .NET Architects Day 2010.</span>**

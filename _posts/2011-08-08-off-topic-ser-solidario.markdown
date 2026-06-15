@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/solidariedade1-300x207.jpg "solidariedade1")](http://viniciusquaiato.com/images_posts/solidariedade1.jpg)
+[![](/images_posts/solidariedade1-300x207.jpg "solidariedade1")](/images_posts/solidariedade1.jpg)
 
 Fala galera, este post estava travado há tempos. Pensei em mil formas de fazer/organizar isso, e acabei desistindo de fazer algo tão formal. Vamos deixar acontecer.
 

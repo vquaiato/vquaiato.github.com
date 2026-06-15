@@ -17,7 +17,7 @@ tags:
 ---
 
 
-[![Node.js no Windows Azure](http://viniciusquaiato.com/images_posts/7217.Windows-Azure-logo-v_6556EF52-300x212.png "Node.js no Windows Azure")](http://viniciusquaiato.com/images_posts/7217.Windows-Azure-logo-v_6556EF52.png)
+[![Node.js no Windows Azure](/images_posts/7217.Windows-Azure-logo-v_6556EF52-300x212.png "Node.js no Windows Azure")](/images_posts/7217.Windows-Azure-logo-v_6556EF52.png)
 
 Fala galera, beleza? Acabei de fazer o [Node.js](http://nodejs.org) rodar no [Windows Azure](http://viniciusquaiato.com/blog/category/windows-azure/) e quero compartilhar isso com vocês.Antes de mais nada eu não fiz nada "sozinho". Cheguei a este resultando consultando uma série de fontes, dentre elas: [http://pofallon.blogspot.com/2010/11/javascript-in-cloud-with-nodejs-and_30.html](http://pofallon.blogspot.com/2010/11/javascript-in-cloud-with-nodejs-and_30.html) e [http://channel9.msdn.com/events/MIX/MIX11/SVC04](http://channel9.msdn.com/events/MIX/MIX11/SVC04).Mudei algumas coisas e achei esta forma bastante simples. Vamos lá!
 
@@ -41,14 +41,18 @@ Vamos utilizar um [Blob Container](http://channel9.msdn.com/Blogs/smarx/Windows-
 
     
 {% endhighlight %}
-Reparem que não estamos fixando nem o ip e nem a porta nos quais o Node será executado(_**linha 6**_), isto por que não sabemos o IP da nossa máquina no Windows Azure, então vamos deixar isso como parâmetros a serem enviados para o Node.[![Azure Storage Explorer com arquivos Nodejs](http://viniciusquaiato.com/images_posts/Azure-Storage-Explorer-com-arquivos-Nodejs-300x214.png "Azure Storage Explorer com arquivos Nodejs")](http://viniciusquaiato.com/images_posts/Azure-Storage-Explorer-com-arquivos-Nodejs.png)
+Reparem que não estamos fixando nem o ip e nem a porta nos quais o Node será executado(_**linha 6**_), isto por que não sabemos o IP da nossa máquina no Windows Azure, então vamos deixar isso como parâmetros a serem enviados para o Node.
+
+[![Azure Storage Explorer com arquivos Nodejs](/images_posts/Azure-Storage-Explorer-com-arquivos-Nodejs-300x214.png "Azure Storage Explorer com arquivos Nodejs")](/images_posts/Azure-Storage-Explorer-com-arquivos-Nodejs.png)
 
 Colocar os arquivos em um blob é uma estratégia interessante em diversos cenários pois isso nos permite trocar estes arquivos sem necessariamente realizar um novo deploy. 
 
 ### Copiando o node.exe para a instância do Windows Azure
 
 
-Vamos fazer com que nosso worker role copie o _node.exe_ e o _nodeazure.js_ para o [Local Storage](http://viniciusquaiato.com/blog/windows-azure-usando-local-storage/) da nossa instância. Isso nos dará mais velocidade e facilidade no start do processo do node. Vamos configurar um Local Storage de 10MB:[![Local Storage para arquivos do nodejs](http://viniciusquaiato.com/images_posts/Local-Storage-para-arquivos-do-nodejs-300x164.png "Local Storage para arquivos do nodejs")](http://viniciusquaiato.com/images_posts/Local-Storage-para-arquivos-do-nodejs.png)
+Vamos fazer com que nosso worker role copie o _node.exe_ e o _nodeazure.js_ para o [Local Storage](http://viniciusquaiato.com/blog/windows-azure-usando-local-storage/) da nossa instância. Isso nos dará mais velocidade e facilidade no start do processo do node. Vamos configurar um Local Storage de 10MB:
+
+[![Local Storage para arquivos do nodejs](/images_posts/Local-Storage-para-arquivos-do-nodejs-300x164.png "Local Storage para arquivos do nodejs")](/images_posts/Local-Storage-para-arquivos-do-nodejs.png)
 
 Agora vamos copiar os arquivos do blob para o Local Storage:
 {% highlight csharp %}
@@ -113,7 +117,9 @@ var nodeProcess = new Process();
 Easy! Basicamente o que este código faz é criar um processo com o node.exe passando como argumentos o arquivo js a ser executado, o ip e a porta do servidor no Windows Azure. Reparem que eu coloquei isso dentro do laço
 
 
-while(true) do worker role e desta maneira sempre que o processo do node morrer ele será iniciado novamente :PE o resultado já rodando no Azure:[![Nodejs running on Windows Azure](http://viniciusquaiato.com/images_posts/Nodejs-running-on-Windows-Azure-300x58.png "Nodejs running on Windows Azure")](http://viniciusquaiato.com/images_posts/Nodejs-running-on-Windows-Azure.png)
+while(true) do worker role e desta maneira sempre que o processo do node morrer ele será iniciado novamente :PE o resultado já rodando no Azure:
+
+[![Nodejs running on Windows Azure](/images_posts/Nodejs-running-on-Windows-Azure-300x58.png "Nodejs running on Windows Azure")](/images_posts/Nodejs-running-on-Windows-Azure.png)
 
 
 

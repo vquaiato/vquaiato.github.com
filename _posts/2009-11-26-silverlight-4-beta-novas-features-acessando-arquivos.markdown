@@ -20,11 +20,15 @@ tags:
 ---
 
 
-Fala galera, beleza?Silverlight 4 - Capturando WebCam - [http://viniciusquaiato.com/blog/silverlight-4-capturando-webcam/](http://viniciusquaiato.com/blog/silverlight-4-capturando-webcam/)Vamos falar mais um pouco do silverlight 4 beta, desta vez vamos acessar arquivose pastas da máquina utilizando uma aplicação Silverlight rodando fora do browser (Out of Browser).Vamos abrir o Visual Studio 2010 beta 2 e criar uma nova aplicação Silverlight:[![Criando projeto Silverlight](http://viniciusquaiato.com/images_posts/Criando-projeto-Silverlight.jpg "Criando projeto Silverlight")](http://viniciusquaiato.com/images_posts/Criando-projeto-Silverlight.jpg)
+Fala galera, beleza?Silverlight 4 - Capturando WebCam - [http://viniciusquaiato.com/blog/silverlight-4-capturando-webcam/](http://viniciusquaiato.com/blog/silverlight-4-capturando-webcam/)Vamos falar mais um pouco do silverlight 4 beta, desta vez vamos acessar arquivose pastas da máquina utilizando uma aplicação Silverlight rodando fora do browser (Out of Browser).Vamos abrir o Visual Studio 2010 beta 2 e criar uma nova aplicação Silverlight:
+
+[![Criando projeto Silverlight](/images_posts/Criando-projeto-Silverlight.jpg "Criando projeto Silverlight")](/images_posts/Criando-projeto-Silverlight.jpg)
 
 
 
-A interface utilizada será bem simples como mostra a imagem e o código XAML abaixo:[![Interface Silverlight](http://viniciusquaiato.com/images_posts/Interface-Silverlight.jpg "Interface Silverlight")](http://viniciusquaiato.com/images_posts/Interface-Silverlight.jpg)
+A interface utilizada será bem simples como mostra a imagem e o código XAML abaixo:
+
+[![Interface Silverlight](/images_posts/Interface-Silverlight.jpg "Interface Silverlight")](/images_posts/Interface-Silverlight.jpg)
 
 Código XAML:
 {% highlight csharp %}
@@ -53,27 +57,35 @@ var streamWriter = File.CreateText(            System.IO.Path.Combine(          
 
 
 {% endhighlight %}
-Este também é um código bem simples. Na linha 3 estamos criando uma stream para a gravação de um arquivo, novamente utilizando a classe Environment (linha 4).Nas linhas 7, 8 e 9 gravamos o conteúdo do arquivo, e na linha 10 finalizamos nossas operações.Para que nossa aplicação rode fora do browser, vamos realizar esta configuração no projeto silverlight, como mostram as imagens abaixo:[![Configurando Silverlight Fora do Browser](http://viniciusquaiato.com/images_posts/Configurando-Silverlight-Fora-do-Browser.jpg "Configurando Silverlight Fora do Browser")](http://viniciusquaiato.com/images_posts/Configurando-Silverlight-Fora-do-Browser.jpg)
+Este também é um código bem simples. Na linha 3 estamos criando uma stream para a gravação de um arquivo, novamente utilizando a classe Environment (linha 4).Nas linhas 7, 8 e 9 gravamos o conteúdo do arquivo, e na linha 10 finalizamos nossas operações.Para que nossa aplicação rode fora do browser, vamos realizar esta configuração no projeto silverlight, como mostram as imagens abaixo:
+
+[![Configurando Silverlight Fora do Browser](/images_posts/Configurando-Silverlight-Fora-do-Browser.jpg "Configurando Silverlight Fora do Browser")](/images_posts/Configurando-Silverlight-Fora-do-Browser.jpg)
 
 
 
-[![Configurando Silverlight Fora do Browser 2](http://viniciusquaiato.com/images_posts/Configurando-Silverlight-Fora-do-Browser-2.jpg "Configurando Silverlight Fora do Browser 2")](http://viniciusquaiato.com/images_posts/Configurando-Silverlight-Fora-do-Browser-2.jpg)
+[![Configurando Silverlight Fora do Browser 2](/images_posts/Configurando-Silverlight-Fora-do-Browser-2.jpg "Configurando Silverlight Fora do Browser 2")](/images_posts/Configurando-Silverlight-Fora-do-Browser-2.jpg)
 
 
 
-Agora é preciso instalar nossa aplicação. Para isso basta iniciar a mesma, com F5 no Visual Studio. Quando a página abrir, basta clicar com o botão direito na página, como mostra a imagem abaixo:[![Instalando Aplicacao Silverlight Fora do Browser](http://viniciusquaiato.com/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser.jpg "Instalando Aplicação Silverlight Fora do Browser")](http://viniciusquaiato.com/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser.jpg)
+Agora é preciso instalar nossa aplicação. Para isso basta iniciar a mesma, com F5 no Visual Studio. Quando a página abrir, basta clicar com o botão direito na página, como mostra a imagem abaixo:
+
+[![Instalando Aplicacao Silverlight Fora do Browser](/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser.jpg "Instalando Aplicação Silverlight Fora do Browser")](/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser.jpg)
 
 
 
-[![Instalando Aplicacao Silverlight Fora do Browser 2](http://viniciusquaiato.com/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser-2.jpg "Instalando Aplicação Silverlight Fora do Browser 2")](http://viniciusquaiato.com/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser-2.jpg)
+[![Instalando Aplicacao Silverlight Fora do Browser 2](/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser-2.jpg "Instalando Aplicação Silverlight Fora do Browser 2")](/images_posts/Instalando-Aplicacao-Silverlight-Fora-do-Browser-2.jpg)
 
 
 
-E como resultado temos:[![Aplicacao Silverlight rodando fora do browser](http://viniciusquaiato.com/images_posts/Aplicacao-Silverlight-rodando-fora-do-browser.jpg "Aplicacao Silverlight rodando fora do browser")](http://viniciusquaiato.com/images_posts/Aplicacao-Silverlight-rodando-fora-do-browser.jpg)
+E como resultado temos:
+
+[![Aplicacao Silverlight rodando fora do browser](/images_posts/Aplicacao-Silverlight-rodando-fora-do-browser.jpg "Aplicacao Silverlight rodando fora do browser")](/images_posts/Aplicacao-Silverlight-rodando-fora-do-browser.jpg)
 
 
 
-E aqui podemos ver o arquivo gerado:[![Arquivo gerado pelo silverlight](http://viniciusquaiato.com/images_posts/Arquivo-gerado-pelo-silverlight.jpg "Arquivo gerado pelo silverlight")](http://viniciusquaiato.com/images_posts/Arquivo-gerado-pelo-silverlight.jpg)
+E aqui podemos ver o arquivo gerado:
+
+[![Arquivo gerado pelo silverlight](/images_posts/Arquivo-gerado-pelo-silverlight.jpg "Arquivo gerado pelo silverlight")](/images_posts/Arquivo-gerado-pelo-silverlight.jpg)
 
 Bom é isso aê pessoal. [Quem quiser a solução Silverlight + C# pode ser baixada aqui.](http://www.viniciusquaiato.com/files/codesamples/silverlight4/acessandoArquivos.rar)Qualquer dúvida, é só entrar em contato.
 

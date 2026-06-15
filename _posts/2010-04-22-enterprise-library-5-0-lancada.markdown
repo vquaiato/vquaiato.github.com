@@ -29,11 +29,13 @@ tags:
 ---
 
 
-[![Enterprise Library 5.0](http://viniciusquaiato.com/images_posts/pnp_logo-300x81.gif "Enterprise Library 5.0")](http://viniciusquaiato.com/images_posts/pnp_logo.gif)
+[![Enterprise Library 5.0](/images_posts/pnp_logo-300x81.gif "Enterprise Library 5.0")](/images_posts/pnp_logo.gif)
 
 
 
-Fala galera!Dia 20 de abril foi lançada a versão final da [Enterprise Library 5.0](http://entlib.codeplex.com/), mais conhecida como EntLib.A Enterprise Library é uma coleção de módulos([Application Blocks](http://msdn.microsoft.com/en-us/practices/default.aspx)) reutilizáveis que auxiliam no desenvolvimento de aplicações corporativas visando suprir algumas necessidades comuns a estas aplicações.Existem diversos Application Blocks, como podem ser vistos na imagem abaixo ([retirada do blog do Luciando Condé](http://blogs.msdn.com/conde/archive/2010/01/11/breve-enterprise-library-5-0.aspx)):[![Application Blocks EntLib 5.0](http://viniciusquaiato.com/images_posts/image_thumb.png "Application Blocks EntLib 5.0")](http://viniciusquaiato.com/images_posts/image_thumb.png)
+Fala galera!Dia 20 de abril foi lançada a versão final da [Enterprise Library 5.0](http://entlib.codeplex.com/), mais conhecida como EntLib.A Enterprise Library é uma coleção de módulos([Application Blocks](http://msdn.microsoft.com/en-us/practices/default.aspx)) reutilizáveis que auxiliam no desenvolvimento de aplicações corporativas visando suprir algumas necessidades comuns a estas aplicações.Existem diversos Application Blocks, como podem ser vistos na imagem abaixo ([retirada do blog do Luciando Condé](http://blogs.msdn.com/conde/archive/2010/01/11/breve-enterprise-library-5-0.aspx)):
+
+[![Application Blocks EntLib 5.0](/images_posts/image_thumb.png "Application Blocks EntLib 5.0")](/images_posts/image_thumb.png)
 
 - Cache
 - Criptografia

@@ -12,7 +12,9 @@ tags:
   slug: windows-azure
   autoslug: windows-azure
 ---
-[![](http://viniciusquaiato.com/images_posts/Cumulus_clouds_in_fair_weather-150x150.jpg "Cumulus_clouds_in_fair_weather")](http://viniciusquaiato.com/images_posts/Cumulus_clouds_in_fair_weather.jpeg)Armazenamento de informações é algo bastante comum na maioria das aplicações.O [Windows Azure](http://viniciusquaiato.com/blog/category/windows-azure/) fornece algumas formas de armazenamento de dados(Tables, Queues e Blobs, conhecidos como Azure Storage Services, que abordaremos mais pra frente) e um Local Storage que veremos agora.
+[![](/images_posts/Cumulus_clouds_in_fair_weather-150x150.jpg "Cumulus_clouds_in_fair_weather")](/images_posts/Cumulus_clouds_in_fair_weather.jpeg)
+
+Armazenamento de informações é algo bastante comum na maioria das aplicações.O [Windows Azure](http://viniciusquaiato.com/blog/category/windows-azure/) fornece algumas formas de armazenamento de dados(Tables, Queues e Blobs, conhecidos como Azure Storage Services, que abordaremos mais pra frente) e um Local Storage que veremos agora.
 
 ## Windows Azure Local Storage
 Local Storage é uma área de armazenamento temporária. É um local de armazenamento temporário no filesystem.É muito importante que não armazenemos informações que sejam/necessite ser permanentes no Local Storage, pois elas não serão mantidas permanentemente.
@@ -22,23 +24,32 @@ Cada role instance pode ter diversos Local Storages configurados. O tamanho limi
 
 ### Definindo Local Storage via XML 
 Para definir o Local Storage através do arquivo ServiceDefinition.csdef basta incluirmos o código abaixo dentro de webrole:
-{% highlight csharp %}
-<localresources>  <localstorage name="LocalFiles" cleanonrolerecycle="false" sizeinmb="10" /></localresources>
+{% highlight xml %}
+<LocalResources>
+  <LocalStorage name="LocalFiles" cleanOnRoleRecycle="false" sizeInMB="10" />
+</LocalResources>
 {% endhighlight %}
 É um código bastante simples. Definimos neste exemplo que teremos uma Local Storage, chamado LocalFiles. Que possui um tamanho de 10MB. O outro atributo, cleanOnRoleRecycle diz respeito a limpar o storage quando o role é reciclado, e isso pode ocorrer em caso de uma falha, um upgrade ou ainda quando você mesmo faça um recicle do role.Se quiséssemos definir mais de um stora bastaria adicionar uma outra linha com a definição, veja:
-{% highlight csharp %}
-<localresources>  <localstorage name="LocalFiles" cleanonrolerecycle="false" sizeinmb="10" />  <localstorage name="LocalTextFiles" cleanonrolerecycle="false" sizeinmb="5" /></localresources>
+{% highlight xml %}
+<LocalResources>
+  <LocalStorage name="LocalFiles" cleanOnRoleRecycle="false" sizeInMB="10" />
+  <LocalStorage name="LocalTextFiles" cleanOnRoleRecycle="false" sizeInMB="5" />
+</LocalResources>
 {% endhighlight %}
 Bem simples, não?
 
 ### Definindo Local Storage via interface Visual Studio
 
 
-Para realizarmos esta definição diretamente dentro do Visual Studio basta um duplo click sobre o role no projeto Azure, uma tela como a seguinte será aberta:[![Windows Azure Local Storage Visual Studio](http://viniciusquaiato.com/images_posts/Windows-Azure-Local-Storage-Visual-Studio-300x175.png "Windows Azure Local Storage Visual Studio")](http://viniciusquaiato.com/images_posts/Windows-Azure-Local-Storage-Visual-Studio.png)
+Para realizarmos esta definição diretamente dentro do Visual Studio basta um duplo click sobre o role no projeto Azure, uma tela como a seguinte será aberta:
+
+[![Windows Azure Local Storage Visual Studio](/images_posts/Windows-Azure-Local-Storage-Visual-Studio-300x175.png "Windows Azure Local Storage Visual Studio")](/images_posts/Windows-Azure-Local-Storage-Visual-Studio.png)
 
 
 
-Nesta aba podemos configurar os Local Storage que queremos. Podemos adicionar ou remover, e estas alterações serão refletidas no xml do arquivo ServiceDefinition.csdef.[![Definindo Windows Azure Local Storage Visual Studio](http://viniciusquaiato.com/images_posts/Definindo-Windows-Azure-Local-Storage-Visual-Studio-300x175.png "Definindo Windows Azure Local Storage Visual Studio")](http://viniciusquaiato.com/images_posts/Definindo-Windows-Azure-Local-Storage-Visual-Studio.png)
+Nesta aba podemos configurar os Local Storage que queremos. Podemos adicionar ou remover, e estas alterações serão refletidas no xml do arquivo ServiceDefinition.csdef.
+
+[![Definindo Windows Azure Local Storage Visual Studio](/images_posts/Definindo-Windows-Azure-Local-Storage-Visual-Studio-300x175.png "Definindo Windows Azure Local Storage Visual Studio")](/images_posts/Definindo-Windows-Azure-Local-Storage-Visual-Studio.png)
 
 
 
@@ -58,11 +69,13 @@ return View();
 
 
 {% endhighlight %}
-O único código diferente nesta listagem está na **_linha 3_** onde chamamos o método [GetLocalResource](http://msdn.microsoft.com/en-us/library/microsoft.windowsazure.serviceruntime.roleenvironment.getlocalresource.aspx) da classe [RoleEnvironment](http://msdn.microsoft.com/en-us/library/ee773173.aspx) informando o nome do Local Storage que definimos.Depois disso tudo que fazemos é verificar se um arquivo existe, e caso não exista criamos e depois exebimos seu conteúdo na View.Executei a aplicação em mais de um role, e como podemos ver abaixo apenas 2 arquivos são criados, um para cada role, e o load balancer decide qual role iremos acessar em cada request.Se ficarmos atualizando a página veremos os 2 valores dos arquivos se alternando.[![Acessando Windows Azure Local Storage](http://viniciusquaiato.com/images_posts/Acessando-Windows-Azure-Local-Storage-300x184.png "Acessando Windows Azure Local Storage")](http://viniciusquaiato.com/images_posts/Acessando-Windows-Azure-Local-Storage.png)
+O único código diferente nesta listagem está na **_linha 3_** onde chamamos o método [GetLocalResource](http://msdn.microsoft.com/en-us/library/microsoft.windowsazure.serviceruntime.roleenvironment.getlocalresource.aspx) da classe [RoleEnvironment](http://msdn.microsoft.com/en-us/library/ee773173.aspx) informando o nome do Local Storage que definimos.Depois disso tudo que fazemos é verificar se um arquivo existe, e caso não exista criamos e depois exebimos seu conteúdo na View.Executei a aplicação em mais de um role, e como podemos ver abaixo apenas 2 arquivos são criados, um para cada role, e o load balancer decide qual role iremos acessar em cada request.Se ficarmos atualizando a página veremos os 2 valores dos arquivos se alternando.
+
+[![Acessando Windows Azure Local Storage](/images_posts/Acessando-Windows-Azure-Local-Storage-300x184.png "Acessando Windows Azure Local Storage")](/images_posts/Acessando-Windows-Azure-Local-Storage.png)
 
 
 
-[![Acessando Windows Azure Local Storage2](http://viniciusquaiato.com/images_posts/Acessando-Windows-Azure-Local-Storage2-300x184.png "Acessando Windows Azure Local Storage2")](http://viniciusquaiato.com/images_posts/Acessando-Windows-Azure-Local-Storage2.png)
+[![Acessando Windows Azure Local Storage2](/images_posts/Acessando-Windows-Azure-Local-Storage2-300x184.png "Acessando Windows Azure Local Storage2")](/images_posts/Acessando-Windows-Azure-Local-Storage2.png)
 
 
 

@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![neurônios](http://viniciusquaiato.com/images_posts/neurônios-150x150.jpg "neurônios")](http://viniciusquaiato.com/images_posts/neurônios.jpg)
+[![neurônios](/images_posts/neurônios-150x150.jpg "neurônios")](/images_posts/neurônios.jpg)
 
 Mostrei como utilizar o [MVC Scaffolding neste por aqui](http://viniciusquaiato.com/blog/mvc-scaffolding/). O MVC Scaffolding nos permite criar código para tarefas repetitivas e sem muito valor de negócio. Aquele código mais de infra e simples: controllers básicos, views, repositórios, etc. [Confira lá](http://viniciusquaiato.com/blog/mvc-scaffolding/) para entender um pouco mais.Desta vez vou mostrar um pouco como utilizar o MVC Scaffolding com relacionamentos entre classes do nosso model.
 
@@ -61,11 +61,15 @@ Se as classes acima precisam de explicação: [http://bit.ly/hvQQ7f](http://bit.
 {% highlight csharp %}
 Scaffold Controller ReceitaScaffold Controller Categoria
 {% endhighlight %}
-Isso irá criar nossos controllers, contextos do EF4 e views.[![MVC Scaffolding relacionamento simples](http://viniciusquaiato.com/images_posts/scaffolding-relacionamento-simples-177x300.png "MVC Scaffolding relacionamento simples")](http://viniciusquaiato.com/images_posts/scaffolding-relacionamento-simples.png)
+Isso irá criar nossos controllers, contextos do EF4 e views.
+
+[![MVC Scaffolding relacionamento simples](/images_posts/scaffolding-relacionamento-simples-177x300.png "MVC Scaffolding relacionamento simples")](/images_posts/scaffolding-relacionamento-simples.png)
 
 
 
-Agora podemos ver na view de criação de uma receita que o MVC Scaffolding já nos colocou um dropdown para selecionarmos a qual categoria esta receita pertence:[![MVC Scaffolding view com relacionamento](http://viniciusquaiato.com/images_posts/MVC-Scaffolding-view-282x300.png "MVC Scaffolding view com relacionamento")](http://viniciusquaiato.com/images_posts/MVC-Scaffolding-view.png)
+Agora podemos ver na view de criação de uma receita que o MVC Scaffolding já nos colocou um dropdown para selecionarmos a qual categoria esta receita pertence:
+
+[![MVC Scaffolding view com relacionamento](/images_posts/MVC-Scaffolding-view-282x300.png "MVC Scaffolding view com relacionamento")](/images_posts/MVC-Scaffolding-view.png)
 
 
 
@@ -126,11 +130,13 @@ Aqui apenas uma alteração na **_linha 8_** onde criamos uma propriedade do tip
 {% highlight csharp %}
 Scaffold Controller Receita -ForceScaffold Controller Categoria -Force
 {% endhighlight %}
-Com isso temos como resultado:[![MVC Scaffolding index views](http://viniciusquaiato.com/images_posts/MVc-Scaffolding-index-views-300x227.png "MVC Scaffolding index views")](http://viniciusquaiato.com/images_posts/MVc-Scaffolding-index-views.png)
+Com isso temos como resultado:
+
+[![MVC Scaffolding index views](/images_posts/MVc-Scaffolding-index-views-300x227.png "MVC Scaffolding index views")](/images_posts/MVc-Scaffolding-index-views.png)
 
 
 
-[![MVC Scaffolding index views 2](http://viniciusquaiato.com/images_posts/MVc-Scaffolding-index-views-2-300x227.png "MVC Scaffolding index views 2")](http://viniciusquaiato.com/images_posts/MVc-Scaffolding-index-views-2.png)
+[![MVC Scaffolding index views 2](/images_posts/MVc-Scaffolding-index-views-2-300x227.png "MVC Scaffolding index views 2")](/images_posts/MVc-Scaffolding-index-views-2.png)
 
 
 

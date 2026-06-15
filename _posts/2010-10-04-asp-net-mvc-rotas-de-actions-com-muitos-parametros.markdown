@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/rota-150x150.jpg "Rotas ASP.NET MVC")](http://viniciusquaiato.com/images_posts/rota.jpg)
+[![](/images_posts/rota-150x150.jpg "Rotas ASP.NET MVC")](/images_posts/rota.jpg)
 
 O padrão do [ASP.NET MVC](http://asp.net/mvc) para tratamento de rotas é trabalhar respondendo: _"controller/action/id"_. Isto quer dizer que por padrão nossos projetos ASP.NET MVC respondem a requisições do tipo: _"produtos/detalhes/10"_ ou _"vendas/cancelar/23"_.
 
@@ -35,7 +35,7 @@ public class EstudioController : Controller{
 
 Se simplesmente acessarmos a url no browser, obteremos:
 
-[![Erro de rota: recurso não encontrado](http://viniciusquaiato.com/images_posts/erro-de-rota-300x152.png "Erro de rota: recurso não encontrado")](http://viniciusquaiato.com/images_posts/erro-de-rota.png)
+[![Erro de rota: recurso não encontrado](/images_posts/erro-de-rota-300x152.png "Erro de rota: recurso não encontrado")](/images_posts/erro-de-rota.png)
 
 ## Adicionando uma rota no Global.asax
 Para que possamos realizar a chamada a este recurso, e receber em nossa action os valores desejados, precisamos adicionar uma rota em nossa tabela de rotas. A configuração de rotas no ASP.NET MVC é feita no arquivo Global.asax, de uma maneira bastante simples. Nosso arquivo Global.asax deve estar assim:
@@ -66,7 +66,7 @@ Com a adição desta rota, conseguimos responder então ao nosso recurso e chega
 ## Resultado
 Desta forma passamos a compreender um pouco mais como é que funciona o framework MVC no ASP.NET. Temos rotas mapeadas a serem respondidas, e isso não é assim apenas no ASP.NET, é assim também no Rails, um dos mais conhecidos frameworks MVC para web. Ter conhecimento e saber do potencial que temos ao trabalhar com as rotas com toda certeza nos ajudará a criar aplicações mais interessantes com o ASP.NET MVC. Criei uma View simples apenas para renderizar o resultado da nossa action, e aqui segue o resultado:
 
-[![Rota funcionando](http://viniciusquaiato.com/images_posts/rota-funcionando-300x158.png "Rota funcionando")](http://viniciusquaiato.com/images_posts/rota-funcionando.png)
+[![Rota funcionando](/images_posts/rota-funcionando-300x158.png "Rota funcionando")](/images_posts/rota-funcionando.png)
 
 É isso galera, em breve veremos um pouco mais sobre como trabalhar com rotas no ASP.NET MVC.Veja aqui um overview sobre rotas no ASP.NET MVC: [http://www.asp.net/mvc/tutorials/asp-net-mvc-routing-overview-cs](http://www.asp.net/mvc/tutorials/asp-net-mvc-routing-overview-cs)
 

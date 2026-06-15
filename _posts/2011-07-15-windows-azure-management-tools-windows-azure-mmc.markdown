@@ -20,34 +20,40 @@ Fala galera, beleza? Aproveitando as [dicas que já dei sobre como acessar o Sto
 ## Instalando o Windows Azure MMC
 
 
-A instalação é batsante simples, baixe o arquivo em: [http://wapmmc.codeplex.com/](http://wapmmc.codeplex.com/).Após baixar e executar alguns arquivos serão extraídos para a pasta de sua escolha. Entre nesta pasta e execute o arquivo **_StartHere.cmd_**. Este arquivo que começará de fato com a instalação:[![Instalando Windows Azure MMC](http://viniciusquaiato.com/images_posts/AzureMMC_2011-07-14_19-04-11-300x182.png "Instalando Windows Azure MMC")](http://viniciusquaiato.com/images_posts/AzureMMC_2011-07-14_19-04-11.png)
+A instalação é batsante simples, baixe o arquivo em: [http://wapmmc.codeplex.com/](http://wapmmc.codeplex.com/).Após baixar e executar alguns arquivos serão extraídos para a pasta de sua escolha. Entre nesta pasta e execute o arquivo **_StartHere.cmd_**. Este arquivo que começará de fato com a instalação:
+
+[![Instalando Windows Azure MMC](/images_posts/AzureMMC_2011-07-14_19-04-11-300x182.png "Instalando Windows Azure MMC")](/images_posts/AzureMMC_2011-07-14_19-04-11.png)
 
 
 
-.O processo de instalação é bastante simples e executará sozinho:[![Configuration Wizard - Windows Azure Management Tools](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-43-52-300x193.png "Configuration Wizard - Windows Azure Management Tools")](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-43-52.png)
+.O processo de instalação é bastante simples e executará sozinho:
+
+[![Configuration Wizard - Windows Azure Management Tools](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-43-52-300x193.png "Configuration Wizard - Windows Azure Management Tools")](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-43-52.png)
 
 
 
-[![Configuration Wizard - Windows Azure Management Tools](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-00-300x193.png "Configuration Wizard - Windows Azure Management Tools")](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-00.png)
+[![Configuration Wizard - Windows Azure Management Tools](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-00-300x193.png "Configuration Wizard - Windows Azure Management Tools")](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-00.png)
 
 
 
-[![Configuration Wizard - Windows Azure Management Tools](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-14-300x193.png "Configuration Wizard - Windows Azure Management Tools")](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-14.png)
+[![Configuration Wizard - Windows Azure Management Tools](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-14-300x193.png "Configuration Wizard - Windows Azure Management Tools")](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-14.png)
 
 
 
-[![Configuration Wizard - Windows Azure Management Tools](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-29-300x193.png "Configuration Wizard - Windows Azure Management Tools")](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-29.png)
+[![Configuration Wizard - Windows Azure Management Tools](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-29-300x193.png "Configuration Wizard - Windows Azure Management Tools")](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-44-29.png)
 
 
 
-[![Configuration Wizard - Windows Azure Management Tools](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-49-07-300x193.png "Configuration Wizard - Windows Azure Management Tools")](http://viniciusquaiato.com/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-49-07.png)
+[![Configuration Wizard - Windows Azure Management Tools](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-49-07-300x193.png "Configuration Wizard - Windows Azure Management Tools")](/images_posts/Configuration-Wizard-Windows-Azure-Management-Tools_2011-07-14_14-49-07.png)
 
 
 
 ## Abrindo o Windows Azure Management Tools - Windows Azure MMC
 
 
-Pronto agora estamos com o Windows Azure MMC instalado. Utilize o ícone criado no desktop para acessá-lo.[![Windows Azure Management Tools - Windows Azure MMC](http://viniciusquaiato.com/images_posts/WindowsAzureMmc-Console-Root_2011-07-14_14-50-47-300x205.png "Windows Azure Management Tools - Windows Azure MMC")](http://viniciusquaiato.com/images_posts/WindowsAzureMmc-Console-Root_2011-07-14_14-50-47.png)
+Pronto agora estamos com o Windows Azure MMC instalado. Utilize o ícone criado no desktop para acessá-lo.
+
+[![Windows Azure Management Tools - Windows Azure MMC](/images_posts/WindowsAzureMmc-Console-Root_2011-07-14_14-50-47-300x205.png "Windows Azure Management Tools - Windows Azure MMC")](/images_posts/WindowsAzureMmc-Console-Root_2011-07-14_14-50-47.png)
 
 É isso aê. Logo mais publico sobre como usar a ferramenta.
 

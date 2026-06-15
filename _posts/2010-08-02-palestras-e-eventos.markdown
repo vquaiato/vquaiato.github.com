@@ -35,7 +35,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/calendar-300x224.jpg "Celendar")](http://viniciusquaiato.com/images_posts/calendar.jpg)
+[![](/images_posts/calendar-300x224.jpg "Celendar")](/images_posts/calendar.jpg)
 
 Fala galera.Comunidade é algo realmente incrível. Ficarei um pouco afastado aqui do blog, por alguns dias apenas, pois estou montando nada menos que 5 palestras (possívelmente sejam 7).
 

@@ -16,7 +16,7 @@ tags:
 ---
 
 
-[![Blocos e Procs](http://viniciusquaiato.com/images_posts/132243417_39300a8258_m.jpg "Blocos e Procs")](http://viniciusquaiato.com/images_posts/132243417_39300a8258_m.jpg)
+[![Blocos e Procs](/images_posts/132243417_39300a8258_m.jpg "Blocos e Procs")](/images_posts/132243417_39300a8258_m.jpg)
 
 Já falamos um pouco sobre métodos, ["tipagem"](http://viniciusquaiato.com/blog/ironruby-basics-para-net-lovers-i/), [arrays e hash](http://viniciusquaiato.com/blog/ironruby-basics-para-net-lovers-ii/) no Ruby/IronRuby.Em .Net estamos acostumados a trabalhar com [delegates](http://msdn.microsoft.com/en-us/library/ms173171(VS.80).aspx) e [lambdas](http://msdn.microsoft.com/en-us/library/bb397687.aspx). Isto nos permite passar trechos de códigos como parâmetros para métodos e então operar com estes trechos de código.Esse comportamento nos permite realizar abstrações interessantes e escrever códigos interessantes. Não vou entrar nos detalhes, há muita informação sobre isso no google.
 
@@ -62,16 +62,71 @@ O que acontece no código acima é que o método _[each](http://ruby-doc.org/cor
 
 ### Proc.new
 Os blocks são bastante interessantes, e são uma das coisas que chamam por aí de "rubismo", que oferece um jeito "rubista" de resolver as coisas. Sintaxe simples, elegante, etc.No entanto, não conseguimos reaproveitar os blocks em vários lugares, precisamos reescrever o block toda vez. E aí que surge a [Proc](http://ruby-doc.org/core/classes/Proc.html).Relacionando com C#, poderia dizer que a Proc é um objeto contendo um delegate. Uma referência para uma função a ser executada. Vejamos:
-{% highlight csharp %}
-nomes = ["vinicius","janynne"]caixa_alta = Proc.new do |texto|    texto.upcaseendnomes.each  do |nome|     puts caixa_alta.call nomeend
+{% highlight ruby %}
+nomes = ["vinicius", "janynne"]
+
+caixa_alta = Proc.new do |texto|
+  texto.upcase
+end
+
+nomes.each do |nome|
+  puts caixa_alta.call nome
+end
 {% endhighlight %}
 O código não ficou muito diferente do trabalho com block. Criamos uma Proc expecificando qual código ela executa. E no corpo do each fazemos a chamada do método _[call](http://ruby-doc.org/core/classes/Proc.html#M001553)_ da nossa Proc.Agora vamos fazer diferente:
-{% highlight csharp %}
-class Telefone  attr_accessor :ddd,:numero  def initialize(ddd,numero)    @ddd = ddd    @numero = numero  endendclass Agenda  @telefones  def initialize    @telefones = []  end  def add_telefone(ddd, numero)    @telefones.push Telefone.new ddd,numero  end  def listar(bloco)    @telefones.each do |telefone|      bloco.call telefone    end  endendseparado_por_virgula = Proc.new do |tel|  puts tel.ddd + "," + tel.numeroendseparado_por_hifen = Proc.new do |tel|  puts tel.ddd + "-" + tel.numeroendagenda = Agenda.newagenda.add_telefone '011','12345678'agenda.add_telefone '011','00001111'agenda.listar separado_por_hifenagenda.listar separado_por_virgula
+{% highlight ruby %}
+class Telefone
+  attr_accessor :ddd, :numero
+
+  def initialize(ddd, numero)
+    @ddd = ddd
+    @numero = numero
+  end
+end
+
+class Agenda
+  @telefones
+
+  def initialize
+    @telefones = []
+  end
+
+  def add_telefone(ddd, numero)
+    @telefones.push Telefone.new ddd, numero
+  end
+
+  def listar(bloco)
+    @telefones.each do |telefone|
+      bloco.call telefone
+    end
+  end
+end
+
+separado_por_virgula = Proc.new do |tel|
+  puts tel.ddd + "," + tel.numero
+end
+
+separado_por_hifen = Proc.new do |tel|
+  puts tel.ddd + "-" + tel.numero
+end
+
+agenda = Agenda.new
+agenda.add_telefone '011', '12345678'
+agenda.add_telefone '011', '00001111'
+agenda.listar separado_por_hifen
+agenda.listar separado_por_virgula
 {% endhighlight %}
 Novidade nesse código podemos ver na _**linha 2**_ onde usamos o _[attr_accessor](http://ruby-doc.org/core/classes/Module.html#M001681)_ para criar getters e setters para nossas propriedades ddd e numero.Da _**linha 19**_ até a _**linha 24**_ defini um método listas que recebe um parametro, um bloco. A idéia é que passemos para ele um block, uma Proc, etc. Depois crio duas Procs uma que recebe um objeto Telefone e exibe ele separado por vírgula e outra que exibe separado por hifen. Então chamo o método listar da classe Agenda passando as Procs.Bem simples, como deve ser mesmo.Com as Procs podemos por exemplo passar mais de uma para um método:
-{% highlight csharp %}
-def listar(bloco1,bloco2)  @telefones.each do |telefone|    bloco1.call telefone    bloco2.call telefone  endendagenda.listar(separado_por_hifen, separado_por_virgula)agenda.listar(separado_por_virgula, separado_por_hifen)
+{% highlight ruby %}
+def listar(bloco1, bloco2)
+  @telefones.each do |telefone|
+    bloco1.call telefone
+    bloco2.call telefone
+  end
+end
+
+agenda.listar(separado_por_hifen, separado_por_virgula)
+agenda.listar(separado_por_virgula, separado_por_hifen)
 {% endhighlight %}
 Interessante não é?Bem, vou deixar a parte de lambdas para um post futuro, para não tornar esse muito mais extenso, pois farei as comparações entre as diferenças entre lambdas e Procs.E mostrarei também como criar os eventos por exemplo de botões em uma aplicação [Windows Forms](http://viniciusquaiato.com/blog/sharpdevelop-ide-para-trabalhar-com-ironruby/) e [WPF com IronRuby](http://viniciusquaiato.com/blog/ironruby-rodando-ruby-dentro-do-net/).Espero que tenham gostado, e aguardo feedbacks, dúvidas, etc.
 

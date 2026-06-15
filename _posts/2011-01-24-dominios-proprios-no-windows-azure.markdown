@@ -23,14 +23,14 @@ Não há nenhuma configuração que você precise fazer no Windows Azure para ut
 ## Configurando uma entrada CNAME
 Não é possível configurar uma entrada do tipo A no DNS do nosso domínio pois não temos um IP fornecido pelo Azure, e não podemos colocar o DNS que ele nos fornece como uma entrada A.Vamos então criar uma entrada CNAME mapeando para www.Meu domínio está registrado no Godaddy, mas no seu gerenciador de DNS deve ser algo parecido com isso:
 
-[![Criando entrada CNAME para www](http://viniciusquaiato.com/images_posts/cname-www-300x102.png "Criando entrada CNAME para www")](http://viniciusquaiato.com/images_posts/cname-www.png)
+[![Criando entrada CNAME para www](/images_posts/cname-www-300x102.png "Criando entrada CNAME para www")](/images_posts/cname-www.png)
 
 Feito isso estamos dizendo que o subdomain www irá apontar para nossa aplicação no Windows Azure.
 
 ## Removendo o www da url
 Eu não gosto de digitar www e nem http, mas da forma como configuramos o www é a única maneira de acessar no aplicação. Se digitarmos sem o www teremos um erro. Vamos então fazer um redirecionamento da raíz do nosso domínio para www, simples não? Assim quando acessarmos o endereço sem o www teremos um redirect automático para a entrada www que aponta para o Windows Azure. Êta!
 
-[![Redirecionando domínio para www](http://viniciusquaiato.com/images_posts/forward-300x140.png "Redirecionando domínio para www")](http://viniciusquaiato.com/images_posts/forward.png)
+[![Redirecionando domínio para www](/images_posts/forward-300x140.png "Redirecionando domínio para www")](/images_posts/forward.png)
 
 
 ## Propagação das mudanças

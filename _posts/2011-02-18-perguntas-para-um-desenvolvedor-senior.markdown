@@ -17,7 +17,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/pressure-150x150.jpg "pressure")](http://viniciusquaiato.com/images_posts/pressure.jpg)
+[![](/images_posts/pressure-150x150.jpg "pressure")](/images_posts/pressure.jpg)
 
 Estas perguntas foram [publicadas pelo Scott Hanselman aqui](http://www.hanselman.com/blog/NewInterviewQuestionsForSeniorSoftwareEngineers.aspx), e estou copiando-as aqui, pois realmente são muito boas.Se você se acha mesmo um desenvolvedor senior, imagine-se numa entrevista sendo indagado sobre elas e respondendo sem gaguejar e sem googlar (como você deve estar fazendo agora):- What is SOLID?
 - Why is the Single Responsibility Principle important?

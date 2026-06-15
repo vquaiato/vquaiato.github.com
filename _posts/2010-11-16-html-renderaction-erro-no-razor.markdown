@@ -23,7 +23,7 @@ Este código resulta no seguinte erro:
 	Compiler Error Message: CS1502: The best overloaded method match for 'System.Web.WebPages.WebPageExecutingBase.Write(System.Web.WebPages.HelperResult)' has some invalid arguments
 </blockquote>
 
-[![Compilation Error - Html.RenderAction](http://viniciusquaiato.com/images_posts/Compilation-Error-Html.RenderAction-300x252.png "Compilation Error - Html.RenderAction")](http://viniciusquaiato.com/images_posts/Compilation-Error-Html.RenderAction.png)
+[![Compilation Error - Html.RenderAction](/images_posts/Compilation-Error-Html.RenderAction-300x252.png "Compilation Error - Html.RenderAction")](/images_posts/Compilation-Error-Html.RenderAction.png)
 
 Isso acontece por que se observarmos o método RenderAction é void, e no Razor quando utilizamos o @ estamos pedindo para que o conteúdo seja escrito no response. Mas não é possível escrever um conteúdo void. A saída para isso é utilizar:
 {% highlight csharp %}

@@ -24,19 +24,27 @@ Powershell. Já disse isso antes: corra estudar um pouco de powershell, é bacan
 {% highlight csharp %}
 List-Package -Remote | Out-GridView
 {% endhighlight %}
-Isto quer dizer que a saída do comando List-Package será jogada para o commando Out-GridView, produzindo o seguinte resultado:[![NuGet com out-gridview cmdlet](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview-300x171.png "NuGet com out-gridview cmdlet")](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview.png)
+Isto quer dizer que a saída do comando List-Package será jogada para o commando Out-GridView, produzindo o seguinte resultado:
+
+[![NuGet com out-gridview cmdlet](/images_posts/NuGet_com_out-gridview-300x171.png "NuGet com out-gridview cmdlet")](/images_posts/NuGet_com_out-gridview.png)
 
 
 
-Wow! Incrível!E nesse grid podemos brincar filtrando pacotes NuGet por nome:[![NuGet com out-gridview cmdlet filtrando por nome](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview_e_filtro-300x171.png "NuGet com out-gridview cmdlet filtrando por nome")](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview_e_filtro.png)
+Wow! Incrível!E nesse grid podemos brincar filtrando pacotes NuGet por nome:
+
+[![NuGet com out-gridview cmdlet filtrando por nome](/images_posts/NuGet_com_out-gridview_e_filtro-300x171.png "NuGet com out-gridview cmdlet filtrando por nome")](/images_posts/NuGet_com_out-gridview_e_filtro.png)
 
 
 
-Nice and clever!Adicionando critérios para filtros de pacotes do NuGet no GridView:[![NuGet com out-gridview adicionando critérios para filtros](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview_e_filtro_adicionando_criterios-300x171.png "NuGet com out-gridview adicionando critérios para filtros")](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview_e_filtro_adicionando_criterios.png)
+Nice and clever!Adicionando critérios para filtros de pacotes do NuGet no GridView:
+
+[![NuGet com out-gridview adicionando critérios para filtros](/images_posts/NuGet_com_out-gridview_e_filtro_adicionando_criterios-300x171.png "NuGet com out-gridview adicionando critérios para filtros")](/images_posts/NuGet_com_out-gridview_e_filtro_adicionando_criterios.png)
 
 
 
-Feito isso podemos filtrar pelos critérios que adicionamos:[![NuGet com out-gridview filtrando por critérios](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview_e_filtro_por_criterios-300x171.png "NuGet com out-gridview filtrando por critérios")](http://viniciusquaiato.com/images_posts/NuGet_com_out-gridview_e_filtro_por_criterios.png)
+Feito isso podemos filtrar pelos critérios que adicionamos:
+
+[![NuGet com out-gridview filtrando por critérios](/images_posts/NuGet_com_out-gridview_e_filtro_por_criterios-300x171.png "NuGet com out-gridview filtrando por critérios")](/images_posts/NuGet_com_out-gridview_e_filtro_por_criterios.png)
 
 É isso aê galera. NuGet + Powershell podem ser bem bacanas se usados juntos e com sabedoria.O [Out-GridView](http://technet.microsoft.com/en-us/library/ff730930.aspx) **não** faz parte do NuGet e sim do PowerShell. Sendo assim funciona com qualquer saída de comando.
 

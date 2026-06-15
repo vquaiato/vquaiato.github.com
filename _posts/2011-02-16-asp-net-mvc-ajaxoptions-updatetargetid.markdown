@@ -41,7 +41,9 @@ return PartialView("PartialNomes", nomeFormatado);
 
 
 {% endhighlight %}
-Não existe nenhum segredo nessa action. Ela recebe 2 parâmetros e tudo que faz é renderizar uma Partial View com os parâmetros em capital case.Como resultado teremos uma página com um form que será executado com ajax:[![ASP.NET MVC Ajax.BeginForm](http://viniciusquaiato.com/images_posts/Ajax-BeginForm-300x243.png "ASP.NET MVC Ajax.BeginForm")](http://viniciusquaiato.com/images_posts/Ajax-BeginForm.png)
+Não existe nenhum segredo nessa action. Ela recebe 2 parâmetros e tudo que faz é renderizar uma Partial View com os parâmetros em capital case.Como resultado teremos uma página com um form que será executado com ajax:
+
+[![ASP.NET MVC Ajax.BeginForm](/images_posts/Ajax-BeginForm-300x243.png "ASP.NET MVC Ajax.BeginForm")](/images_posts/Ajax-BeginForm.png)
 
 É isso galera, essa é uma das maneiras de carregar dados do servidor em uma div específica utilizando o helper Ajax.BeginForm do ASP.NET MVC em conjunto com o JQuery.
 

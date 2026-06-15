@@ -30,34 +30,43 @@ Bom pessoal, pudemos ver os benefícios e alguns usos de Inversão de Controle e
 Vamos usar como exemplo estas classes e interfaces:
 {% highlight csharp %}
 
-public interface ILogger{
-void RegistrarMensagem(string mensagem);
-    }
-
-
-public class SqlLogger : ILogger{
-
-public void RegistrarMensagem(string mensagem)    {        //abre conexão SQL        //Executa insert da mensagem    }
+public interface ILogger
+{
+    void RegistrarMensagem(string mensagem);
 }
 
-
-public class EnviadorDeEmails{
-
-public ILogger Logger { get;
-    set;
+public class SqlLogger : ILogger
+{
+    public void RegistrarMensagem(string mensagem)
+    {
+        //abre conexão SQL
+        //executa insert da mensagem
     }
-
-public EnviadorDeEmails(ILogger logger)    {        this.Logger = logger;
-    }
-
-public void EnviarEmail(string email, string mensagem)    {        //Envia email        //registra envio        this.Logger.RegistrarMensagem(string.Format("Email enviado para {
 }
-", email));
+
+public class EnviadorDeEmails
+{
+    public ILogger Logger { get; set; }
+
+    public EnviadorDeEmails(ILogger logger)
+    {
+        this.Logger = logger;
+    }
+
+    public void EnviarEmail(string email, string mensagem)
+    {
+        //Envia email
+        //registra envio
+        this.Logger.RegistrarMensagem(string.Format("Email enviado para {0}", email));
     }
 }
 
 {% endhighlight %}
-Adicione as seguintes referências ao seu projeto: _Microsoft.Practices.ObjectBuilder2.dll_ e _Microsoft.Practices.Unity.dll_ que se encontram na pasta que você "instalou" o Unity, como pode ser visto na figura abaixo:![Incluindo Dlls do Unity](http://viniciusquaiato.com/images_posts/Incluindo-Dlls.jpg "Incluindo Dlls do Unity")As classes acima são bem simples, no final das contas o que faremos é com que o Unity crie um EnviadorDeEmails com a dependência de ILogger injetada e resolvida, ou seja, que ele crie um EnviadorDeEmails passando para ele um SqlLogger. Para isso vamos "ensinar" ao Unity como resolver a interface ILogger, como pode ser visto no código abaixo:
+Adicione as seguintes referências ao seu projeto: _Microsoft.Practices.ObjectBuilder2.dll_ e _Microsoft.Practices.Unity.dll_ que se encontram na pasta que você "instalou" o Unity, como pode ser visto na figura abaixo:
+
+![Incluindo Dlls do Unity](/images_posts/Incluindo-Dlls.jpg "Incluindo Dlls do Unity")
+
+As classes acima são bem simples, no final das contas o que faremos é com que o Unity crie um EnviadorDeEmails com a dependência de ILogger injetada e resolvida, ou seja, que ele crie um EnviadorDeEmails passando para ele um SqlLogger. Para isso vamos "ensinar" ao Unity como resolver a interface ILogger, como pode ser visto no código abaixo:
 {% highlight csharp %}
 
 var unityContainer = new UnityContainer();
@@ -76,7 +85,6 @@ var unityContainer = new UnityContainer();
 var enviadorEmails = unityContainer.Resolve<enviadordeemails>();
     Assert.IsInstanceOfType(enviadorEmails.Logger, typeof(SqlLogger));
     }
-</enviadordeemails>
 {% endhighlight %}
 O grande segredo aí está na _**linha 7**_ onde dizemos para o Unity construir nosso EnviadorDeEmails. O Unity percebe que existe uma dependência no construtor do EnviadorDeEmails, e baseado na configuração que fizemos ele sabe como resolver esta dependência. Na _**linha 9**_ apenas verificamos se de fato o ILogger utilizado é o SqlLogger, e executando o teste obtemos sucesso.E notem que neste caso utilizamos o constructor injection pois a classe EnviadorDeEmails possui um construtor com uma dependência para uma interface, que o Unity conhece.
 
@@ -84,14 +92,16 @@ O grande segredo aí está na _**linha 7**_ onde dizemos para o Unity construir 
 Poderíamos dizer que a dependência não deve ser resolvida via construtor, mas sim diretamente na propriedade, para isso alteraríamos a classe EnviadorDeEmails assim:
 {% highlight csharp %}
 
-public class EnviadorDeEmails{    [Dependency]
-public ILogger Logger { get;
-    set;
-    }
+public class EnviadorDeEmails
+{
+    [Dependency]
+    public ILogger Logger { get; set; }
 
-public void EnviarEmail(string email, string mensagem)    {        //Envia email        //registra envio        this.Logger.RegistrarMensagem(string.Format("Email enviado para {
-}
-", email));
+    public void EnviarEmail(string email, string mensagem)
+    {
+        //Envia email
+        //registra envio
+        this.Logger.RegistrarMensagem(string.Format("Email enviado para {0}", email));
     }
 }
 
@@ -102,18 +112,21 @@ A única diferença aqui foi a utilização do DependencyAttribute na _**linha 3
 A outra forma que o Unity tem para injetar nossas dependências é através da chamada de um método. Por exemplo, imaginem que temos um método Initialize na nossa classe, que é responsável por criar os objetos que nossa classe precisa. Podemos fazer com que o Unity execute este método resolvendo todas as dependências.Vejamos o código da classe EnviadorDeEmails utilizando um Method Call Injection:
 {% highlight csharp %}
 
-public class EnviadorDeEmails{
+public class EnviadorDeEmails
+{
+    public ILogger Logger { get; set; }
 
-public ILogger Logger { get;
-    set;
+    public void EnviarEmail(string email, string mensagem)
+    {
+        //Envia email
+        //registra envio
+        this.Logger.RegistrarMensagem(string.Format("Email enviado para {0}", email));
     }
 
-public void EnviarEmail(string email, string mensagem)    {        //Envia email        //registra envio        this.Logger.RegistrarMensagem(string.Format("Email enviado para {
-}
-", email));
-    }
     [InjectionMethod]
-public void Inicializador(ILogger logger)    {        this.Logger = logger;
+    public void Inicializador(ILogger logger)
+    {
+        this.Logger = logger;
     }
 }
 

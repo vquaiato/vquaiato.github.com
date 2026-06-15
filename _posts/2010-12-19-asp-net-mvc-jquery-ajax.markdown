@@ -16,7 +16,7 @@ tags:
   autoslug: asp.net-mvc
 ---
 
-[![](http://viniciusquaiato.com/images_posts/ajax-300x236.jpg "ajax")](http://viniciusquaiato.com/images_posts/ajax.jpg)
+[![](/images_posts/ajax-300x236.jpg "ajax")](/images_posts/ajax.jpg)
 
 Atualmente aplicação web é quase sinônimo de Ajax. Não tem como criar uma boa aplicação sem Ajax.Se você acha que é possível é por que provavelmente você é egoísta ao ponto de não pensar em quem usa sua aplicação.
 
@@ -46,11 +46,11 @@ public class HomeController : Controller {
         if(Session["products"] == null)
             Session["products"] = new SomeRepo().AllProducts().ToList();
 
-        return View(Session["products"] as List&lt;product&gt;);
+        return View(Session["products"] as List<Product>);
     }
 
     public ActionResult AddProduct(Product newProduct) {
-        var products = Session["products"] as List&lt;product&gt;;
+        var products = Session["products"] as List<Product>;
         products.Add(newProduct);
 
         return RedirectToAction("Index");
@@ -62,7 +62,7 @@ Este controller está funcionando perfeitamente sem Ajax. É importante que tudo
 (estou usando a session como um repositório fake para o exemplo, ok?)
 
 {% highlight html %}
-@model IEnumerable<aspnetmvc_jquery_ajax.controllers.product>
+@model IEnumerable<ASPNETMVC_Jquery_Ajax.Controllers.Product>
 
 <h2>Products</h2>
 
@@ -79,7 +79,7 @@ Este controller está funcionando perfeitamente sem Ajax. É importante que tudo
     @foreach (var item in Model) {
         <tr>
             <td>@item.Description</td>
-            <td>@String.Format("{:F}", item.Price)</td>
+            <td>@String.Format("{0:F}", item.Price)</td>
         </tr>
     }
 
@@ -112,7 +112,7 @@ Esta função recebe configurações através de chave-valor. A primeira informa
 
 {% highlight csharp linenos %}
 public ActionResult AddProduct(Product newProduct){
-    var products = Session["products"] as List<product>;
+    var products = Session["products"] as List<Product>;
     products.Add(newProduct);
 
     if(Request.IsAjaxRequest())
@@ -127,10 +127,10 @@ Repare na **_linha 5_** adicionamos uma verificação para saber se a chamada pa
 A Partial View retornada e muito simples, responsável por renderizar uma única linha da tabela de produtos:
 
 {% highlight html %}
-@model IEnumerable<aspnetmvc_jquery_ajax.controllers.product>
+@model ASPNETMVC_Jquery_Ajax.Controllers.Product
 <tr>
     <td>@Model.Description</td>
-    <td>@String.Format("{:F}", Model.Price)</td>
+    <td>@String.Format("{0:F}", Model.Price)</td>
 </tr>
 {% endhighlight %}
 
@@ -164,7 +164,7 @@ Podemos melhorar um pouco as coisas exibindo uma sinalização de que a requisi�
 
 {% highlight csharp %}
 <div id="progress" style="display: none;">
-    <img src="progresso.gif" />
+    <img src="/images_posts/asp.net-mvc-executando-jquery-load-exibindo-progress.png" alt="Processando" />
 </div>
 {% endhighlight %}
 
@@ -212,9 +212,9 @@ function config_add_products() {
 }
 {% endhighlight %}
 
-[![Processando ajax com ASP NET MVC e Jquery](http://viniciusquaiato.com/images_posts/Processando-ajax-com-ASP-NET-MVC-e-Jquery-300x197.png "Processando ajax com ASP NET MVC e Jquery")](http://viniciusquaiato.com/images_posts/Processando-ajax-com-ASP-NET-MVC-e-Jquery.png)
+[![Processando ajax com ASP NET MVC e Jquery](/images_posts/Processando-ajax-com-ASP-NET-MVC-e-Jquery-300x197.png "Processando ajax com ASP NET MVC e Jquery")](/images_posts/Processando-ajax-com-ASP-NET-MVC-e-Jquery.png)
 
-[![Ajax com ASP NET MVC e Jquery](http://viniciusquaiato.com/images_posts/Ajax-com-ASP-NET-MVC-e-Jquery-300x197.png "Ajax com ASP NET MVC e Jquery")](http://viniciusquaiato.com/images_posts/Ajax-com-ASP-NET-MVC-e-Jquery.png)
+[![Ajax com ASP NET MVC e Jquery](/images_posts/Ajax-com-ASP-NET-MVC-e-Jquery-300x197.png "Ajax com ASP NET MVC e Jquery")](/images_posts/Ajax-com-ASP-NET-MVC-e-Jquery.png)
 
 ## Resumo
 É muito simples trabalhar com Ajax usando Jquery no ASP.NET MVC. É preciso ter um pouco de conhecimento da API do Jquery, mas isto não é problema já que a própria documentação possui exemplos e descrições muito bem feitos.

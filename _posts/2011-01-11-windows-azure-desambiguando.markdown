@@ -14,7 +14,7 @@ tags:
 ---
 
 
-[![Windows Azure](http://viniciusquaiato.com/images_posts/azure-150x150.png "Windows Azure")](http://viniciusquaiato.com/images_posts/azure.png)
+[![Windows Azure](/images_posts/azure-150x150.png "Windows Azure")](/images_posts/azure.png)
 
 Muito temos [falado sobre Windows Azure](http://viniciusquaiato.com/blog/category/windows-azure/). O ponto é que Windows Azure possui dois significados distintos que é importante termos conhecimento de ambos para que fique mais fácil compreender algumas coisas.Vamos então desambiguar um pouco o termo [Windows Azure](http://azure.com) para que depois possamos deixar mais claro o que é o Fabric e o Fabric Controller.De uma forma grosseira podemos dizer que existem dois significados para Windows Azure.
 

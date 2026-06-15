@@ -28,22 +28,26 @@ Global Filters são filtros que podemos definir para todos os nossos controllers
 Vamos criar um filtro que interceptará todas as nossas actions, acrescentando no nosso response a data e hora em que a execução da action começou, e o tempo total de execução da action.Para isso precisamos criar uma classe que herde de [ActionFilterAttribute](http://msdn.microsoft.com/en-us/library/system.web.mvc.actionfilterattribute.aspx), veja:
 {% highlight csharp %}
 
-public class MeuGlobalFilter : ActionFilterAttribute{    
+public class MeuGlobalFilter : ActionFilterAttribute
+{
+    private Stopwatch tempoDoRequest = new Stopwatch();
 
-private Stopwatch tempoDoRequest = new Stopwatch();
-    
-public override void OnActionExecuting(ActionExecutingContext filterContext)    {        filterContext.HttpContext            .Response.Write(string.Format("Execução começou em: {
-}
-", DateTime.Now));
-    base.OnActionExecuting(filterContext);
-    tempoDoRequest.Start();
+    public override void OnActionExecuting(ActionExecutingContext filterContext)
+    {
+        filterContext.HttpContext.Response.Write(
+            string.Format("Execução começou em: {0}", DateTime.Now));
+
+        base.OnActionExecuting(filterContext);
+        tempoDoRequest.Start();
     }
-    
-public override void OnActionExecuted(ActionExecutedContext filterContext)    {        base.OnActionExecuted(filterContext);
-    tempoDoRequest.Stop();
-    filterContext.HttpContext            .Response.Write(string.Format("<br />Tempo de execução: {
-}
-<br /><br />", tempoDoRequest.Elapsed));
+
+    public override void OnActionExecuted(ActionExecutedContext filterContext)
+    {
+        base.OnActionExecuted(filterContext);
+        tempoDoRequest.Stop();
+
+        filterContext.HttpContext.Response.Write(
+            string.Format("<br />Tempo de execução: {0}<br /><br />", tempoDoRequest.Elapsed));
     }
 }
 
@@ -59,7 +63,9 @@ static void RegisterGlobalFilters(GlobalFilterCollection filters){    filters.Ad
 
 
 {% endhighlight %}
-Bastante simples não?!E quando executarmos nossa aplicação:[![executando aplicacao com globalfilters asp.net mvc 3](http://viniciusquaiato.com/images_posts/executando-aplicacao-com-globalfilters-300x181.png "executando aplicacao com globalfilters asp.net mvc 3")](http://viniciusquaiato.com/images_posts/executando-aplicacao-com-globalfilters.png)
+Bastante simples não?!E quando executarmos nossa aplicação:
+
+[![executando aplicacao com globalfilters asp.net mvc 3](/images_posts/executando-aplicacao-com-globalfilters-300x181.png "executando aplicacao com globalfilters asp.net mvc 3")](/images_posts/executando-aplicacao-com-globalfilters.png)
 
 
 

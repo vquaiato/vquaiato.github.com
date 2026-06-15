@@ -57,7 +57,9 @@ protected void Page_Load(object sender, EventArgs e){    System.Diagnostics.Trac
 
 
 {% endhighlight %}
-No Page_Load dentro do meu WebRole eu faço 3 chamadas para os métodos da classe Trace passando informações a serem armazenadas de acordo com seu tipo.Para verificar os logs estou utilizando o [Azure Storage Explorer](http://viniciusquaiato.com/blog/azure-storage-explorer-e-cerebrata-cloud-storage-studio/)[![Logs Windows Azure Diagnostics](http://viniciusquaiato.com/images_posts/Log-Windows-Azure-Diagnostics-300x177.png "Logs Windows Azure Diagnostics")](http://viniciusquaiato.com/images_posts/Log-Windows-Azure-Diagnostics.png)
+No Page_Load dentro do meu WebRole eu faço 3 chamadas para os métodos da classe Trace passando informações a serem armazenadas de acordo com seu tipo.Para verificar os logs estou utilizando o [Azure Storage Explorer](http://viniciusquaiato.com/blog/azure-storage-explorer-e-cerebrata-cloud-storage-studio/)
+
+[![Logs Windows Azure Diagnostics](/images_posts/Log-Windows-Azure-Diagnostics-300x177.png "Logs Windows Azure Diagnostics")](/images_posts/Log-Windows-Azure-Diagnostics.png)
 
 Como podemos ver a table para os logs é criada automaticamente bem como os dados são transferidos para ela no intervalo especificado.
 

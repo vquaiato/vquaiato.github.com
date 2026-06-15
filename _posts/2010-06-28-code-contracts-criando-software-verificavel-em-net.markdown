@@ -30,7 +30,7 @@ tags:
   slug: preconditions
   autoslug: preconditions
 ---
-![Code Contracts](http://viniciusquaiato.com/images_posts/dd491992.codecontracts_projecten-us-150x150.png "Code Contracts")
+![Code Contracts](/images_posts/dd491992.codecontracts_projecten-us-150x150.png "Code Contracts")
 [Code Contracts](http://msdn.microsoft.com/en-us/devlabs/dd491992.aspx) é o equivalente no .NET a [Design by Contract](http://en.wikipedia.org/wiki/Design_by_contract). Infelizmente o termo Design by Contract é uma marca registrada.
 
 Estes contratos nos permitem escrever software de uma forma verificável, onde podemos garantir pré-condições, pós-condições e invariantes.
@@ -52,7 +52,7 @@ Vamos iniciar um novo projeto de testes.
 Após criar a solution, clique com o botão direito no projeto, e vá em properties. Na tela que abrirá, selecione a aba Code Contracts e habilite os campos conforme abaixo:
 
 
-[![Habilitando Code Contracts no projeto](http://viniciusquaiato.com/images_posts/Habilitando-300x237.jpg "Habilitando Code Contracts no projeto")](http://viniciusquaiato.com/images_posts/Habilitando.jpg)
+[![Habilitando Code Contracts no projeto](/images_posts/Habilitando-300x237.jpg "Habilitando Code Contracts no projeto")](/images_posts/Habilitando.jpg)
 
 
 Caso você não possua essa opção, faça o download e instale a ferramenta [neste link](http://msdn.microsoft.com/en-us/devlabs/dd491992.aspx) (utilize a versão premium).
@@ -75,7 +75,9 @@ return valor / divisor;
 
 
 {% endhighlight %}
-Podemos ver na **_linha 3_** que estamos realizando uma chamada para o método estático _[Requires](http://msdn.microsoft.com/en-us/library/system.diagnostics.contracts.contract.requires.aspx)_. É com este método que garantimos pré-condições. Ou seja, neste caso é uma pré-condição que o parâmetro divisor seja maior que 0. Agora, qual a diferença com relação a um _if(divisor < 0) throw new ArgumentExceptio_n? Repare na imagem abaixo:[![Verificações esdtáticas com Code Contracts](http://viniciusquaiato.com/images_posts/Code-Contracts-cheking-300x94.jpg "Verificações esdtáticas com Code Contracts")](http://viniciusquaiato.com/images_posts/Code-Contracts-cheking.jpg)
+Podemos ver na **_linha 3_** que estamos realizando uma chamada para o método estático _[Requires](http://msdn.microsoft.com/en-us/library/system.diagnostics.contracts.contract.requires.aspx)_. É com este método que garantimos pré-condições. Ou seja, neste caso é uma pré-condição que o parâmetro divisor seja maior que 0. Agora, qual a diferença com relação a um _if(divisor < 0) throw new ArgumentExceptio_n? Repare na imagem abaixo:
+
+[![Verificações esdtáticas com Code Contracts](/images_posts/Code-Contracts-cheking-300x94.jpg "Verificações esdtáticas com Code Contracts")](/images_posts/Code-Contracts-cheking.jpg)
 
  Veja que o compilador nos alerta que um contrato foi violado. Isto não pode ser feito com ifs.Vamos criar um método para ver como funciona a pós-condição.Verificamos uma pós-condição utilizando o método [Ensures](http://msdn.microsoft.com/en-us/library/system.diagnostics.contracts.contract.ensures.aspx). Para isso vou utilizar o seguinte código:
 {% highlight csharp %}
@@ -105,7 +107,9 @@ var compra = new Compra();
 
 
 {% endhighlight %}
-E o resultado será o seguinte:[![Pós-condição falhando com Code Contracts](http://viniciusquaiato.com/images_posts/poscondition-failed-300x139.jpg "Pós-condição falhando com Code Contracts")](http://viniciusquaiato.com/images_posts/poscondition-failed.jpg)
+E o resultado será o seguinte:
+
+[![Pós-condição falhando com Code Contracts](/images_posts/poscondition-failed-300x139.jpg "Pós-condição falhando com Code Contracts")](/images_posts/poscondition-failed.jpg)
 
 Haverá uma falha pois dissemos que quando o método terminasse de executar a propriedade _TotalComDesconto _deveria ser maior que 0.Vamos alterar o método de cálculo para que satisfaça a pós-condição:
 {% highlight csharp %}
@@ -147,7 +151,9 @@ var usuario = new Ususario();
 
 
 {% endhighlight %}
-E o resultado:[![Invariante falhando com Code Contracts](http://viniciusquaiato.com/images_posts/invariant-300x139.jpg "Invariante falhando com Code Contracts")](http://viniciusquaiato.com/images_posts/invariant.jpg)
+E o resultado:
+
+[![Invariante falhando com Code Contracts](/images_posts/invariant-300x139.jpg "Invariante falhando com Code Contracts")](/images_posts/invariant.jpg)
 
 Existem outras funcionalidades presentes no Code Contracts ([veja manual do usuário](http://research.microsoft.com/en-us/projects/contracts/userdoc.pdf)), e vale bastante estudá-las e entender como podem nos auxiliar.Particularmente a clareza que temos no código, deixando bem separado o que são condicionais e o que são regras, é muito atraente pra mim.Há a possibilidade de gerar documentação com as informações dos contratos por exemplo.A possibilidade de checagem estática é muito válida, pois nos possibilita encontrar chamadas inválidas muito antes de que elas possam causar sérios problemas. Enfim, é uma ferramenta e tecnologia que devemos olhar com bastante atenção.
 

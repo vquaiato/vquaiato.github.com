@@ -20,7 +20,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/sopa-de-letras-150x150.jpg "sopa de letras")](http://viniciusquaiato.com/images_posts/sopa-de-letras.jpg)
+[![](/images_posts/sopa-de-letras-150x150.jpg "sopa de letras")](/images_posts/sopa-de-letras.jpg)
 
 Eu não imaginava que existissem tantas dúvidas sobre o que cada uma das "letrinhas" do MVC significam e fazem. Mas essa pergunta apareceu na minha timeline semana passada e também na lista .NET Architects, e em ambos os locais eu vi respostas, digamos, estranhas.
 
@@ -42,7 +42,9 @@ Os Controllers são responsáveis por receber as interações entre os usuários
 ## Os diagramas
 
 
-Vejo diversos diagramas sobre o padrão MVC na internet, em livros, etc. Confesso que não gosto da maioria deles. Eles dão a impressão de que a View conhece o Controller, que o Model conhece a View: é confuso!Acho que a representação que eu mais gosto é esta aqui obtida do [Patterns & Practices](http://msdn.microsoft.com/en-us/library/ff649643.aspx):[![Representação MVC](http://viniciusquaiato.com/images_posts/Diagrama.gif "Representação MVC")](http://viniciusquaiato.com/images_posts/Diagrama.gif)
+Vejo diversos diagramas sobre o padrão MVC na internet, em livros, etc. Confesso que não gosto da maioria deles. Eles dão a impressão de que a View conhece o Controller, que o Model conhece a View: é confuso!Acho que a representação que eu mais gosto é esta aqui obtida do [Patterns & Practices](http://msdn.microsoft.com/en-us/library/ff649643.aspx):
+
+[![Representação MVC](/images_posts/Diagrama.gif "Representação MVC")](/images_posts/Diagrama.gif)
 
 Eu gosto deste diagrama pois:- A View só conhece o Model;
     - O Controller conhece a View e o Model;

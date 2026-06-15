@@ -61,11 +61,11 @@ public ActionResult Cadastrar(){
 
 Resultados:
 
-[![MVC + Jquery submit form assíncrono](http://viniciusquaiato.com/images_posts/submit-assincrono-mvc-jquery-300x189.png "MVC + Jquery submit form assíncrono")](http://viniciusquaiato.com/images_posts/submit-assincrono-mvc-jquery.png)
+[![MVC + Jquery submit form assíncrono](/images_posts/submit-assincrono-mvc-jquery-300x189.png "MVC + Jquery submit form assíncrono")](/images_posts/submit-assincrono-mvc-jquery.png)
 
-[![MVC + Jquery submit form assíncrono](http://viniciusquaiato.com/images_posts/submit-assincrono-mvc-jquery-erro-300x189.png "MVC + Jquery submit form assíncrono")](http://viniciusquaiato.com/images_posts/submit-assincrono-mvc-jquery-erro.png)
+[![MVC + Jquery submit form assíncrono](/images_posts/submit-assincrono-mvc-jquery-erro-300x189.png "MVC + Jquery submit form assíncrono")](/images_posts/submit-assincrono-mvc-jquery-erro.png)
 
-[![](http://viniciusquaiato.com/images_posts/Firebug-300x191.png "Firebug")](http://viniciusquaiato.com/images_posts/Firebug.png)
+[![](/images_posts/Firebug-300x191.png "Firebug")](/images_posts/Firebug.png)
 
 Em outro post mostrarei como fazer com que o formulário funcione com ou sem JavaScript.
 

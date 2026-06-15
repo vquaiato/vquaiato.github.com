@@ -42,13 +42,58 @@ Depois que colocamos o serviço para rodar podemos testá-lo. Após os testes po
 Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |Get-Deployment -Slot staging |Move-Deployment |Get-OperationStatus -WaitToComplete
 {% endhighlight %}
 Quando promovemos um deploy para produção, acabamos ficando com uma instância de staging ativa. Se mantivermos a mesma seremos cobrados por essa alocação. Para que não sejamos cobrados precisamos parar o serviço em staging e então deletá-lo. Para isso utilizaremos os dois scripts abaixo em conjunto:
-{% highlight csharp %}
-Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate | Get-Deployment -Slot staging |Set-DeploymentStatus suspended |Get-OperationStatus -WaitToCompleteGet-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate | Get-Deployment -Slot staging |Remove-Deployment |Get-OperationStatus -WaitToComplete
+{% highlight powershell %}
+Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |
+  Get-Deployment -Slot staging |
+  Set-DeploymentStatus suspended |
+  Get-OperationStatus -WaitToComplete
+
+Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |
+  Get-Deployment -Slot staging |
+  Remove-Deployment |
+  Get-OperationStatus -WaitToComplete
 {% endhighlight %}
 Pronto! Isso é tudo que você precisa fazer para "automatizar" seu deploy com o Windows Azure.Eu criei um script powershell que já faz tudo isso e é possível chamá-lo com passagem de parâmetros, isso deve facilitar um pouco as coisas.[O script completo está no gist](https://gist.github.com/817052)(github) e aqui:
-{% highlight csharp %}
-Param($S,$I,$Cert,$L,$P,$Cfg)$start = Get-Date$service_name = $S$subscription_id = $I$certificate = $Cert$label = $L$package = $P$config_file = $Cfgif(-not(Get-PSSnapin AzureManagementToolsSnapIn)){    Add-PSSnapin AzureManagementToolsSnapIn}
-New-Deployment -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate -Slot staging -Package $package -Configuration $config_file -Label $label |Get-OperationStatus -WaitToCompleteGet-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate | Get-Deployment -Slot staging |Set-DeploymentStatus running |Get-OperationStatus -WaitToCompleteGet-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |Get-Deployment -Slot staging |Move-Deployment |Get-OperationStatus -WaitToCompleteGet-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate | Get-Deployment -Slot staging |Set-DeploymentStatus suspended |Get-OperationStatus -WaitToCompleteGet-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate | Get-Deployment -Slot staging |Remove-Deployment |Get-OperationStatus -WaitToComplete$end = Get-Date"Deploy finished in " + ($end-$start).TotalSeconds + " secs."
+{% highlight powershell %}
+Param($S, $I, $Cert, $L, $P, $Cfg)
+
+$start = Get-Date
+$service_name = $S
+$subscription_id = $I
+$certificate = $Cert
+$label = $L
+$package = $P
+$config_file = $Cfg
+
+if (-not(Get-PSSnapin AzureManagementToolsSnapIn)) {
+  Add-PSSnapin AzureManagementToolsSnapIn
+}
+
+New-Deployment -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate -Slot staging -Package $package -Configuration $config_file -Label $label |
+  Get-OperationStatus -WaitToComplete
+
+Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |
+  Get-Deployment -Slot staging |
+  Set-DeploymentStatus running |
+  Get-OperationStatus -WaitToComplete
+
+Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |
+  Get-Deployment -Slot staging |
+  Move-Deployment |
+  Get-OperationStatus -WaitToComplete
+
+Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |
+  Get-Deployment -Slot staging |
+  Set-DeploymentStatus suspended |
+  Get-OperationStatus -WaitToComplete
+
+Get-HostedService -ServiceName $service_name -SubscriptionId $subscription_id -Certificate $certificate |
+  Get-Deployment -Slot staging |
+  Remove-Deployment |
+  Get-OperationStatus -WaitToComplete
+
+$end = Get-Date
+"Deploy finished in " + ($end - $start).TotalSeconds + " secs."
 {% endhighlight %}
 O uso deste script é algo mais ou menos assim:
 {% highlight csharp %}

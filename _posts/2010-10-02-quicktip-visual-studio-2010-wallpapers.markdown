@@ -32,18 +32,20 @@ tags:
 ---
 
 
-Fala galera, dica rápida de um site com diversos wallpapers do Visual Studio 2010.Divirtam-se:[http://vs2010wallpapers.com/](http://vs2010wallpapers.com/)[![](http://viniciusquaiato.com/images_posts/tumblr_l73nikTHix1qbkusho1_500-150x150.jpg "VS2010 WP1")](http://viniciusquaiato.com/images_posts/tumblr_l73nikTHix1qbkusho1_500.jpg)
+Fala galera, dica rápida de um site com diversos wallpapers do Visual Studio 2010.Divirtam-se:[http://vs2010wallpapers.com/](http://vs2010wallpapers.com/)
+
+[![](/images_posts/tumblr_l73nikTHix1qbkusho1_500-150x150.jpg "VS2010 WP1")](/images_posts/tumblr_l73nikTHix1qbkusho1_500.jpg)
 
 
 
-[![](http://viniciusquaiato.com/images_posts/tumblr_l36gljzzkm1qbkusho1_500-150x150.jpg "VS2010 WP2")](http://viniciusquaiato.com/images_posts/tumblr_l36gljzzkm1qbkusho1_500.jpg)
+[![](/images_posts/tumblr_l36gljzzkm1qbkusho1_500-150x150.jpg "VS2010 WP2")](/images_posts/tumblr_l36gljzzkm1qbkusho1_500.jpg)
 
 
 
-[![](http://viniciusquaiato.com/images_posts/tumblr_l1zlbzevgg1qbkusho1_500-150x150.jpg "VS2010 WP3")](http://viniciusquaiato.com/images_posts/tumblr_l1zlbzevgg1qbkusho1_500.jpg)
+[![](/images_posts/tumblr_l1zlbzevgg1qbkusho1_500-150x150.jpg "VS2010 WP3")](/images_posts/tumblr_l1zlbzevgg1qbkusho1_500.jpg)
 
 
 
-[![](http://viniciusquaiato.com/images_posts/tumblr_l6yc7trb6N1qbkusho1_500-150x150.jpg "VS2010 WP4")](http://viniciusquaiato.com/images_posts/tumblr_l6yc7trb6N1qbkusho1_500.jpg)
+[![](/images_posts/tumblr_l6yc7trb6N1qbkusho1_500-150x150.jpg "VS2010 WP4")](/images_posts/tumblr_l6yc7trb6N1qbkusho1_500.jpg)
 
 Abraços,Vinicius Quaiato

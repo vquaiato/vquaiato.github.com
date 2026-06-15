@@ -1,4 +1,3 @@
-pygments: true
-markdown: rdiscount
+highlighter: rouge
+markdown: kramdown
 permalink: /blog/:title
-

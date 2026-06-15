@@ -23,7 +23,7 @@ tags:
 ---
 
 
-[![](http://viniciusquaiato.com/images_posts/REM-Losing-My-Religion-300x225.jpg "REM - Losing My Religion")](http://viniciusquaiato.com/images_posts/REM-Losing-My-Religion.jpg)
+[![](/images_posts/REM-Losing-My-Religion-300x225.jpg "REM - Losing My Religion")](/images_posts/REM-Losing-My-Religion.jpg)
 
 Fala galera. Estou sumido hein? Vamos lá...Como alguns devem saber é comum vermos posts do tipo ["por que troquei o .NET pelo Ruby"](http://whatupdave.com/post/1170718843/leaving-net), [aqui](http://osherove.com/blog/2010/12/30/hire-me-as-your-ruby-intern-for-a-year.html) e [aqui](http://just3ws.posterous.com/why-are-altnet-developers-moving-towards-ruby). Mas hoje eu quero dizer o **por que eu não estou deixando o .NET/C#**.
 
